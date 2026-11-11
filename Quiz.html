@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giochi dei Marchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: una colonna da telefono. Stile sala giochi: blocchi di colore pieni, tasti spessi che si premono. */
+:root{
+  --bg:#1b1340; --card:#2a1f5c; --ink:#fff7e8; --muted:#b9add9; --line:#43358a;
+  --accent:#ffd23f; --on-accent:#1b1340; --good:#3be0a4; --bad:#ff5d73;
+  --pink:#ff4f9a; --aqua:#2ed3c6; --deep:#0e0926;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 0%,rgba(255,79,154,.22),transparent 42%),radial-gradient(circle at 100% 18%,rgba(46,211,198,.18),transparent 40%);background-repeat:no-repeat}
+main{max-width:520px;margin:0 auto;padding:26px 18px 44px;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,10.5vw,2.9rem);line-height:1.02;margin:0;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-family:var(--display);font-weight:600;font-size:1.18rem;line-height:1.3;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted);max-width:38ch}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.topics{display:flex;flex-direction:column;gap:14px}
+.topic{display:grid;grid-template-columns:16px 1fr auto;gap:14px;align-items:stretch;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:0 16px 0 0;min-height:74px;overflow:hidden;box-shadow:0 5px 0 var(--deep);transition:transform .08s ease,box-shadow .08s ease}
+.topic.game{grid-template-columns:62px 1fr auto}
+.topic:active,.cta:active,.opt:not(:disabled):active,.keys button:not(:disabled):active,.mc:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.strand{background:var(--g)}
+.num{display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--deep);background:var(--accent)}
+.topic.game:nth-child(2) .num{background:var(--pink)}
+.topic.game:nth-child(3) .num{background:var(--aqua)}
+.topic.game:nth-child(4) .num{background:var(--good)}
+.topic.game:nth-child(5) .num{background:var(--bad)}
+.topic.game:nth-child(6) .num{background:var(--ink)}
+.topic.game:nth-child(7) .num{background:var(--pink)}
+.barR{display:flex;align-items:center;gap:8px}
+.chip{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--deep);background:var(--good);padding:6px 10px;border-radius:999px}
+.timer.low span{background:var(--bad)}
+.turn{font-family:var(--display);font-weight:700;font-size:.86rem;padding:10px 14px;border-radius:12px;color:var(--deep)}
+.turn.p1{background:var(--aqua)} .turn.p2{background:var(--pink);color:#fff}
+.win{font-size:1.7rem;font-weight:800;color:var(--accent)}
+.stmt{font-size:1.3rem;min-height:5.2em}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vfb{border:0;border-radius:18px;min-height:112px;font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--deep);box-shadow:0 6px 0 var(--deep);transition:transform .08s ease,box-shadow .08s ease}
+.vfb.t{background:var(--good)} .vfb.f{background:var(--bad)}
+.vfb:active{transform:translateY(5px);box-shadow:0 1px 0 var(--deep)}
+.note .good{color:var(--good)} .note .bad{color:var(--bad)}
+.review{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--line);padding-top:18px}
+.review p{display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.review span{color:var(--muted)} .review b{color:var(--good);font-weight:700}
+.topic .t{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:13px 0}
+.topic .name{font-family:var(--display);font-size:1.05rem;font-weight:700;line-height:1.15}
+.topic .sub{font-size:.85rem;color:var(--muted)}
+.topic .best{align-self:center;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.topic .best b{display:block;color:var(--ink);font-family:var(--display);font-size:.95rem;letter-spacing:0}
+.note{font-size:.82rem;color:var(--muted)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.bar .score{font-family:var(--display);font-size:1.05rem;font-weight:800;background:var(--accent);color:var(--on-accent);padding:7px 14px;border-radius:999px}
+.link{background:none;border:0;padding:8px 0;color:var(--muted);font-weight:600;font-size:.9rem}
+.link::before{content:"‹ ";color:var(--accent);font-weight:800}
+.link.plain{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:inherit}
+.link.plain::before{content:none}
+.swatches{display:flex;gap:5px}
+.swatches i{flex:1;height:12px;background:var(--line);border-radius:999px}
+.swatches i.ok{background:var(--good)} .swatches i.ko{background:var(--bad)} .swatches i.now{background:var(--accent)}
+.timer{height:8px;background:var(--line);overflow:hidden;border-radius:999px}
+.timer span{display:block;height:100%;background:var(--pink);width:100%;transform-origin:left;border-radius:999px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;min-height:56px;display:flex;gap:12px;align-items:center;font-weight:500;box-shadow:0 4px 0 var(--deep);transition:transform .08s ease,box-shadow .08s ease}
+.opt .k{font-family:var(--display);font-weight:800;font-size:.8rem;text-transform:uppercase;color:var(--deep);background:var(--aqua);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:rgba(59,224,164,.18)} .opt.ok .k{background:var(--good)}
+.opt.ko{border-color:var(--bad);background:rgba(255,93,115,.18)} .opt.ko .k{background:var(--bad)}
+.opt.dim{opacity:.45}
+.fb{border-radius:16px;background:var(--card);border:2px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{border-color:var(--good)} .fb.ko{border-color:var(--bad)}
+.fb strong{font-family:var(--display);font-weight:700;font-size:.92rem}
+.fb.ok strong{color:var(--good)} .fb.ko strong{color:var(--bad)}
+.fb span{color:var(--muted);font-size:.93rem}
+.fb span:empty{display:none}
+.cta{background:var(--accent);color:var(--on-accent);border:0;border-radius:16px;padding:16px 18px;font-family:var(--display);font-weight:700;font-size:.92rem;width:100%;box-shadow:0 5px 0 #b58a00;transition:transform .08s ease,box-shadow .08s ease}
+.cta.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--deep)}
+.big{font-family:var(--display);font-weight:800;font-size:4rem;line-height:1;color:var(--accent);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.stats b{font-family:var(--display);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.row{display:flex;flex-direction:column;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--deep);border-radius:999px;padding:5px}
+.seg button{background:none;border:0;border-radius:999px;padding:11px 6px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.sub2{font-size:.85rem;color:var(--muted)}
+/* Coppie */
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mem.c4{grid-template-columns:repeat(4,1fr);gap:7px}
+.mc{min-height:96px;padding:8px;border-radius:14px;border:2px solid var(--deep);background:var(--pink);background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.5px);background-size:14px 14px;color:transparent;font-size:.82rem;font-weight:500;line-height:1.2;display:grid;place-items:center;text-align:center;box-shadow:0 4px 0 var(--deep);transition:transform .08s ease,box-shadow .08s ease}
+.mc.up{background:var(--ink);background-image:none;color:var(--bg)}
+.mc.term.up{font-family:var(--display);font-weight:700;font-size:.8rem;background:var(--accent)}
+.mc.done{background:var(--good);color:var(--deep);border-color:var(--good)} .mc.term.done{background:var(--good)}
+.mc{hyphens:auto;overflow-wrap:break-word}
+.mem.c4 .mc{font-size:.68rem;padding:4px;min-height:88px;border-radius:12px} .mem.c4 .mc.term.up{font-size:.6rem;letter-spacing:-.02em}
+/* Parola segreta */
+.word{display:flex;flex-wrap:wrap;gap:7px 5px;justify-content:center;padding:6px 0}
+.word span{width:1.75em;height:2.1em;background:var(--card);border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem}
+.word span.sp{border:0;background:none;width:.6em} .word span.miss{color:var(--bad);border-color:var(--bad)}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.keys button{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:46px;font-weight:700;box-shadow:0 3px 0 var(--deep);transition:transform .08s ease,box-shadow .08s ease}
+.keys button.hit{background:var(--good);border-color:var(--good);color:var(--deep);box-shadow:none}
+.keys button.no{opacity:.28;box-shadow:none}
+.lives{display:flex;gap:5px}
+.lives i{width:16px;height:16px;background:var(--pink);border-radius:50%} .lives i.off{background:var(--line)}
+/* Al volo */
+.arena{position:relative;height:440px;overflow:hidden;background:var(--deep);border:2px solid var(--line);border-radius:20px;touch-action:none}
+.arena.flash{border-color:var(--bad)}
+.drop{position:absolute;top:0;left:0;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 15px;font-weight:700;font-size:.92rem;white-space:nowrap;will-change:transform;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.drop.ok{background:var(--good)} .drop.ko{background:var(--bad);color:#fff}
+.target{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.target h2 em{color:var(--accent);font-style:normal}
+.enter{animation:in .3s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes in{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}.topic,.cta,.opt,.mc,.keys button{transition:none}}
+
+/* Premio: token 3D di bronzo (Facile), argento (Media) e oro (Difficile) con il logo Ryan Cosmesi */
+.m-oro{--hi:#fff8d6;--c1:#f9dc78;--c2:#e3ad2c;--c3:#b97f0b;--c4:#e9bd4a;--c5:#8f5d02;--r1:#b07a0c;--r2:#ffe9a3;--r3:#c98f17;--rd:rgba(110,68,0,.65);--sh:rgba(90,52,0,.45);--tx:#7a4b00;--lh:#fff4c6;--l1:#6b4200;--l2:#9c6a08;--l3:#5a3600;
+  --e1:#7a4c00;--e2:#e9b83e;--e3:#fff0b0;--e4:#d49a18;--e5:#6e4300;--t1:#fff3c0;--t2:#f7d468;--t3:#d39b1c;--t4:#fbe08a;--t5:#a86e06;--glow:255,203,72;--lab:#f7d468}
+.m-argento{--hi:#ffffff;--c1:#eef1f5;--c2:#c3c9d2;--c3:#8a929e;--c4:#d5dae1;--c5:#5f6670;--r1:#8a929e;--r2:#ffffff;--r3:#aab1bb;--rd:rgba(60,66,76,.6);--sh:rgba(40,46,56,.4);--tx:#464d58;--lh:#ffffff;--l1:#3e444d;--l2:#6b737e;--l3:#343a42;
+  --e1:#5c636d;--e2:#c8ced6;--e3:#ffffff;--e4:#a9b0ba;--e5:#535a63;--t1:#ffffff;--t2:#e3e7ec;--t3:#9aa2ad;--t4:#f1f3f6;--t5:#6b737e;--glow:205,218,236;--lab:#dfe4ea}
+.m-bronzo{--hi:#ffe2c4;--c1:#f0b27a;--c2:#c97a3c;--c3:#8e4f1f;--c4:#d9925a;--c5:#5e3010;--r1:#8e4f1f;--r2:#ffd0a6;--r3:#b06a33;--rd:rgba(70,34,8,.65);--sh:rgba(60,28,6,.45);--tx:#5a2d0c;--lh:#ffe0c2;--l1:#4a230a;--l2:#7a4119;--l3:#3c1c06;
+  --e1:#5e3010;--e2:#d08a50;--e3:#ffd8b0;--e4:#b06a33;--e5:#4f280b;--t1:#ffe2c4;--t2:#f0b27a;--t3:#b8692e;--t4:#f5c08e;--t5:#7a3f14;--glow:232,140,70;--lab:#f0b27a}
+.prize{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.prize .eyebrow{color:var(--lab)}
+.prize-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 28%,rgba(var(--glow),.34),rgba(var(--glow),.07) 36%,transparent 62%),var(--deep)}
+.goldtxt{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,12vw,3.3rem);line-height:1;letter-spacing:-.03em;margin:0;
+  background:linear-gradient(180deg,var(--t1) 0%,var(--t2) 30%,var(--t3) 58%,var(--t4) 76%,var(--t5) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.prize h2{font-size:1.25rem}
+.prize .lead{margin:0 auto}
+.prize .lead b{color:var(--lab)}
+.prize .row{width:100%;margin-top:6px}
+.stage{position:relative;width:100%;height:330px;display:grid;place-items:center;perspective:1100px}
+.rays{pointer-events:none;position:absolute;width:420px;height:420px;left:50%;top:50%;margin:-210px 0 0 -210px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(var(--glow),.22) 0deg 7deg,transparent 7deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:rays 24s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.tilt{transform-style:preserve-3d;transform:rotateX(9deg)}
+.coin{--d:240px;--t:20px;position:relative;width:var(--d);height:var(--d);transform-style:preserve-3d;animation:spin 5s linear infinite}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.coin .edge{position:absolute;left:calc((var(--d) - var(--w)) / 2);top:calc((var(--d) - var(--t)) / 2);width:var(--w);height:var(--t);
+  background:linear-gradient(90deg,var(--e1),var(--e2) 40%,var(--e3) 50%,var(--e4) 62%,var(--e5));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:radial-gradient(circle at 34% 28%,var(--hi) 0%,var(--c1) 16%,var(--c2) 42%,var(--c3) 66%,var(--c4) 82%,var(--c5) 100%);
+  box-shadow:inset 0 0 0 7px var(--r1),inset 0 0 0 9px var(--r2),inset 0 0 0 15px var(--r3),inset 0 0 0 16px var(--rd),inset 0 -14px 26px var(--sh),inset 0 12px 22px rgba(255,255,255,.45)}
+.face.front{transform:translateZ(calc(var(--t) / 2))}
+.face.back{transform:rotateY(180deg) translateZ(calc(var(--t) / 2))}
+.face::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 46%,rgba(255,255,255,0) 58%);background-size:260% 100%;animation:sheen 5s linear infinite;mix-blend-mode:soft-light}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+.face .ring{position:absolute;inset:0;width:100%;height:100%}
+.face .ring text{font-family:var(--display);font-weight:700;font-size:12px;fill:var(--tx)}
+.face .disc{position:absolute;inset:24%;border-radius:50%;box-shadow:inset 0 2px 3px var(--rd),0 1px 0 rgba(255,255,255,.7)}
+.face .logo{position:absolute;left:20%;right:20%;top:50%;aspect-ratio:600/254;transform:translateY(-50%)}
+.face .logo i{position:absolute;inset:0;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.face .logo .hl{background:var(--lh);transform:translate(.8px,1.4px);opacity:.9}
+.face .logo .dk{background:linear-gradient(180deg,var(--l1),var(--l2) 55%,var(--l3))}
+.c3d{position:relative;width:var(--s);height:var(--s);display:grid;place-items:center}
+.c3d .c3dcanvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.c3d.on>.tilt{display:none}
+.cshadow{position:absolute;left:50%;bottom:4px;width:200px;height:22px;margin-left:-100px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);animation:cshadow 5s linear infinite}
+@keyframes cshadow{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.22)}}
+/* Collezione nella schermata iniziale */
+.tkcard{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px 16px 14px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(135deg,#2b1d08,#140d03 60%,#2a1c06) padding-box,linear-gradient(135deg,#fff0b0,#c98f17 30%,#6e4300 55%,#f7d468 80%,#a86e06) border-box;border:1.5px solid transparent;
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,236,160,.18)}
+.tkcard::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,rgba(255,203,72,.22),transparent 50%);pointer-events:none}
+.tkhead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tkeye{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#d9b45a}
+.tktitle{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.1;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff3c0 0%,#f7d468 38%,#d39b1c 70%,#f5d67a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tkrow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tkslot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tkcoin{width:72px;height:72px;display:grid;place-items:center;perspective:500px}
+.tkcoin .coin{animation-duration:4.5s}
+.tkslot:nth-child(2) .coin{animation-delay:-1.5s} .tkslot:nth-child(3) .coin{animation-delay:-3s}
+.tkcoin .face{box-shadow:inset 0 0 0 2px var(--r1),inset 0 0 0 3px var(--r2),inset 0 0 0 5px var(--r3),inset 0 -4px 8px var(--sh),inset 0 4px 7px rgba(255,255,255,.45)}
+.tkcoin .disc,.tkcoin .ring{display:none}
+.tkcoin .logo{left:16%;right:16%}
+.tkslot.zero .tkcoin{opacity:.32;filter:grayscale(.6)}
+.tkslot b{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--lab)}
+.tkslot small{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#cdbb92}
+.tksub{position:relative;font-size:.82rem;color:#cdbb92}
+.pvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(0,0,0,.35);border-radius:999px;padding:5px;width:100%}
+.pvtabs button{background:none;border:0;border-radius:999px;padding:11px 6px;font-weight:700;color:var(--muted)}
+.pvtabs button[aria-pressed="true"]{background:var(--lab);color:#1a1003}
+
+.reg{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,.28);border:1.5px solid rgba(var(--glow),.45);border-radius:18px;padding:16px;margin-top:4px}
+.reg .eyebrow{color:var(--lab)}
+.reg label{font-size:.78rem;font-weight:700;color:var(--muted);margin-top:2px}
+.reg input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
+.reg input:focus-visible{outline:none;border-color:var(--lab)}
+.reg .cta{margin-top:6px}
+.reg p{margin:0}
+.regcode{font-size:.82rem;color:var(--muted)} .regcode b{color:var(--lab);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.regerr{color:var(--bad);font-size:.85rem} .regerr:empty{display:none}
+.reg.done{gap:6px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){
+  .coin{animation:wobble 6s ease-in-out infinite}
+  @keyframes wobble{0%,100%{transform:rotateY(-28deg)}50%{transform:rotateY(28deg)}}
+  .rays,.face::after,.cshadow{animation:none}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const GAMES = {
+  quiz:{name:"Quiz", sub:"8 domande a tempo, sempre diverse"},
+  coppie:{name:"Coppie", sub:"Gira le carte e abbina nome e funzione"},
+  parola:{name:"Parola segreta", sub:"Indovina il nome lettera per lettera"},
+  volo:{name:"Al volo", sub:"Tocca solo i nomi del marchio giusto"},
+  surv:{name:"Sopravvivenza", sub:"Tre vite, domande senza fine, tempo che cala"},
+  lampo:{name:"Vero o Falso lampo", sub:"Più risposte che puoi prima che scada il tempo"},
+  duel:{name:"Sfida a due", sub:"Un telefono, due giocatori, 5 domande a testa"}
+};
+const BANKGAMES = ["quiz","surv","lampo","duel"], QUIZLIKE = ["quiz","surv","duel"];
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+let AC = null, sound = true, LP = [];
+try{sound=localStorage.getItem("giochimarchi-suoni")!=="no"}catch(e){}
+/* Vibrazione: Android usa navigator.vibrate; iPhone (iOS 18+) non lo ha, quindi si usa
+   l'interruttore nascosto di Safari, che dà un colpetto aptico quando viene azionato. */
+function hapticTap(){
+  const l=document.createElement("label"), i=document.createElement("input");
+  l.setAttribute("aria-hidden","true"); l.style.display="none";
+  i.type="checkbox"; i.setAttribute("switch",""); l.appendChild(i);
+  document.head.appendChild(l); l.click(); document.head.removeChild(l);
+}
+function haptic(ok){
+  let done=false;
+  try{done=!!(navigator.vibrate&&navigator.vibrate(ok?15:[40,50,40]))}catch(e){}
+  if(done) return;
+  try{hapticTap(); if(!ok) setTimeout(()=>{try{hapticTap()}catch(e){}},110)}catch(e){}
+}
+function fx(ok){
+  if(sound) haptic(ok);
+  if(!sound) return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime;
+    (ok?[[660,0],[990,.09]]:[[196,0],[147,.12]]).forEach(([f,d])=>{
+      const o=AC.createOscillator(), g=AC.createGain(); o.type=ok?"triangle":"sawtooth"; o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(ok?.18:.08,t+d+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d+.16);
+      o.connect(g); g.connect(AC.destination); o.start(t+d); o.stop(t+d+.18);
+    });
+  }catch(e){}
+}
+const TOPICS = {
+  nevitaly:{name:"Nevitaly", sub:"Cute, lunghezze e rituali da salone", g:"linear-gradient(#5f7f52,#b9c78a)"},
+  cotril:{name:"Cotril", sub:"Linee care, colore e tecnici", g:"linear-gradient(#b98a3e,#ecd9a3)"},
+  jalyd:{name:"Jalyd Professional", sub:"Colorazioni e trattamenti", g:"linear-gradient(#8e3b23,#e09a5c)"},
+  mix:{name:"Mix", sub:"Tutti e tre i marchi insieme", g:"linear-gradient(#5f7f52,#b98a3e,#8e3b23)"}
+};
+const BRANDS = ["nevitaly","cotril","jalyd"];
+// d: 1 facile · 2 media · 3 difficile
+// q: domanda · a: opzioni (la prima è quella giusta, vengono mescolate) · e: spiegazione
+const Q = {
+nevitaly:[
+ {d:1,q:"A quale società appartiene il marchio Nevitaly?",a:["Pettenon Cosmetics","Davines","Alfaparf Milano","Kemon"],e:"Nevitaly è un marchio di Pettenon Cosmetics SpA SB."},
+ {d:1,q:"Completa il titolo del sito: «La vera bellezza parte dalle…»",a:["radici","punte","lunghezze","mani"],e:"«La vera bellezza parte dalle radici» è il messaggio di apertura del sito."},
+ {d:1,q:"A cosa è dedicata la linea Oilisthic.?",a:["Alla cura della cute, con oli essenziali","Alla decolorazione","Allo styling a caldo","Alla permanente"],e:"Oilisthic. è un rituale olistico per la cute con oli essenziali ed estratti naturali."},
+ {d:1,q:"Quale linea Nevitaly è dedicata allo styling?",a:["Nev.Style","Nev.Blonde","Nev.Oxydant","Synuosa"],e:"Nev.Style è la linea styling del marchio."},
+ {d:1,q:"Quale di queste NON è una linea Nevitaly?",a:["Glow One","Shimmer.","Floressence","Niu_Tech"],e:"Glow One è una colorazione Cotril. Le altre tre sono linee Nevitaly."},
+ {d:1,q:"A quale servizio è dedicata Nev.Blonde?",a:["Decolorazione","Permanente","Barba","Piega"],e:"Nev.Blonde è il sistema di decolorazione del marchio."},
+ {d:2,q:"In quale comune si trova la sede legale indicata sul sito Nevitaly?",a:["San Martino di Lupari (PD)","Milano","Parma","Bologna"],e:"La sede è in Via del Palù a San Martino di Lupari, provincia di Padova."},
+ {d:2,q:"A quale ingrediente si ispira Nat.Infusion?",a:["Infusioni di tè","Olio di argan","Cheratina","Acqua termale"],e:"Nat.Infusion propone trattamenti per le lunghezze con infusioni di tè."},
+ {d:2,q:"Quali sono le tre parole chiave del brand?",a:["nature. ethics. vision.","colore. forza. luce.","arte. scienza. moda.","acqua. aria. terra."],e:"«nature. ethics. vision.» compare tra i messaggi del sito."},
+ {d:2,q:"Come si chiama la proposta di formazione per i saloni?",a:["Best Kept Secret","Master Class Pro","Salon Academy","Color Lab"],e:"La formazione Nevitaly si presenta come «Best Kept Secret»."},
+ {d:2,q:"Quante linee di prodotto elenca il sito Nevitaly?",a:["11","5","8","20"],e:"Le linee sono 11, da Oilisthic. a Synuosa."},
+ {d:2,q:"Per quali capelli è pensata la linea Shimmer.?",a:["Opachi e spenti","Ricci e crespi","Grassi","Sottili e radi"],e:"Shimmer. è descritta come un rituale di luce per capelli opachi e spenti."},
+ {d:3,q:"Di cosa è priva la decolorazione Nev.Blonde?",a:["Fragranze","Acqua","Pigmenti","Oli"],e:"Nev.Blonde è un sistema di decolorazione efficace e privo di fragranze."},
+ {d:3,q:"Quale coppia di prodotti appartiene a Nev.Blonde?",a:["Clay Rapid Lightener e Ice 9 Tones Lightener","Blue Moon e White Pearl","Kontrast e Deco System","Glow Zero e Glow Tech"],e:"Sono i due schiarenti della linea. Blue Moon e White Pearl sono Cotril, Kontrast e Deco System sono Jalyd."},
+ {d:3,q:"Quale servizio da salone propone la linea Shimmer.?",a:["Laminazione","Stiratura alla cheratina","Permanente","Tonalizzazione"],e:"Shimmer. offre un servizio di laminazione efficace dalla prima applicazione."},
+ {d:3,q:"Di cosa si prende cura la linea Precious.?",a:["Capelli e corpo","Solo barba","Solo cute","Unghie e mani"],e:"Precious. è un'esperienza sensoriale per capelli e corpo, con Hair & Body Cleanser, Protective Oil e Restoring Mask."},
+ {d:3,q:"Quale holding esercita direzione e coordinamento su Pettenon Cosmetics?",a:["AGF88 Holding","Hair Biologic System","Cotril SpA","Beauty Application"],e:"In fondo al sito è indicata AGF88 Holding S.r.l."},
+ {d:3,q:"Che cos'è Synuosa?",a:["Un sistema ondulante","Una colorazione diretta","Uno shampoo antigiallo","Un olio da barba"],e:"Synuosa è un sistema ondulante per tutti i tipi di capelli: sostegno, volume, movimento e forma."},
+ {d:3,q:"Cosa celebra la cerimonia a cui si ispira Nat.Infusion?",a:["Armonia e purezza","Forza e potere","Fuoco e luce","Giovinezza e velocità"],e:"Il sito parla di un rituale ispirato a un'antica cerimonia che celebra armonia e purezza."}
+],
+cotril:[
+ {d:1,q:"Che tipo di linea è Timeless di Cotril?",a:["Anti-age","Anti-forfora","Solare","Per bambini"],e:"Timeless punta a preservare la bellezza dei capelli contrastandone l'invecchiamento."},
+ {d:1,q:"Quale linea Cotril è pensata per i capelli biondi?",a:["Icy Blond","Cool Brunette","Nutro","Curl"],e:"Icy Blond è la linea per capelli biondi."},
+ {d:1,q:"A chi si rivolge Cool Brunette?",a:["Capelli castani","Capelli grigi","Capelli ricci","Cute sensibile"],e:"Cool Brunette è per capelli castani e neutralizza i riflessi aranciati."},
+ {d:1,q:"Per quali capelli è indicata la linea Hydra?",a:["Secchi e disidratati","Grassi","Fini e piatti","Decolorati biondi"],e:"Hydra è la linea idratante."},
+ {d:1,q:"Quale linea è il nutriente di Cotril?",a:["Nutro","Volume","Freedom","Beach"],e:"Nutro nutre i capelli secchi, crespi e spenti."},
+ {d:1,q:"A quali capelli è dedicata Colorlife?",a:["Capelli colorati","Capelli ricci","Capelli maschili","Capelli fini"],e:"Colorlife protegge e prolunga la vita del colore."},
+ {d:2,q:"Qual è la funzione della linea K-Smooth?",a:["Lisciante anticrespo","Volumizzante","Schiarente","Fissante forte"],e:"K-Smooth è la linea lisciante per capelli ricci, mossi e ribelli."},
+ {d:2,q:"Quale di questi nomi appartiene all'area Colore & Tecnici del sito?",a:["Glow One","Regeneration","Scalp Care","Colorlife"],e:"Glow One sta in Colore & Tecnici con Glow Zero, Glow Gel, Glow Cream e Glow Tech."},
+ {d:2,q:"In quale città si trovano i Cotril Salons?",a:["Milano","Roma","Napoli","Firenze"],e:"I saloni Cotril sono a Milano, uno in Piazza San Babila."},
+ {d:2,q:"Che cos'è Glow Blast?",a:["Una colorazione diretta pronta all'uso","Uno shampoo secco","Una lacca","Un olio solare"],e:"Glow Blast è la colorazione diretta pronta all'uso."},
+ {d:2,q:"A quali capelli è dedicata la linea Regeneration?",a:["Danneggiati e stressati","Grassi","Bianchi","Fini"],e:"Regeneration agisce sulla struttura più interna del capello ed è indicata come best seller."},
+ {d:2,q:"Di cosa si occupa la linea Scalp Care?",a:["Prevenzione e trattamento della cute","Protezione solare","Colore temporaneo","Fissaggio della piega"],e:"Scalp Care è la gamma dedicata alla cute."},
+ {d:3,q:"Quale ingrediente di Timeless è descritto come un «botox naturale»?",a:["Bakuchiol","Carbocisteina","Olio di cocco","Collagene marino"],e:"Il bakuchiol, di origine vegetale, rimpolpa ed elasticizza il capello."},
+ {d:3,q:"Quale acqua antiossidante contiene Timeless?",a:["Acqua di riso fermentata","Acqua di rose","Acqua di mare","Acqua di cocco"],e:"L'acqua di riso fermentata rallenta l'invecchiamento del capello."},
+ {d:3,q:"Da quale pianta arrivano le proteine di Timeless?",a:["Quinoa","Soia","Grano","Riso"],e:"Timeless unisce acido ialuronico, proteine di quinoa e nettare di lampone."},
+ {d:3,q:"Di quale sostanza sono prive le formule K-Smooth?",a:["Formaldeide","Cheratina idrolizzata","Olio di cocco","Carbocisteina"],e:"K-Smooth è senza SLS, SLES, glutine e formaldeide. Le altre tre sono tra i suoi attivi."},
+ {d:3,q:"Quale di questi NON è uno dei tre servizi K-Smooth?",a:["Riccio Definito","Liscio Perfetto","Riduzione del Volume","Anti-Crespo Disciplinante"],e:"I tre servizi sono Liscio Perfetto, Riduzione del Volume e Anti-Crespo Disciplinante."},
+ {d:3,q:"Quale di queste NON è una decolorazione Cotril?",a:["Ice 9 Tones","Blue Moon","Sombras","White Pearl"],e:"Ice 9 Tones Lightener è di Nevitaly. Le decolorazioni Cotril sono Blue Moon, Sombras e White Pearl."},
+ {d:3,q:"Quale prodotto Regeneration sigilla le doppie punte con effetto specchio?",a:["Mirror Effect Split Ends Spray","Repairing Intensive Fluid","Everyday Repairing Dry Serum","Preparing Shampoo"],e:"È lo spray sigillante a effetto specchio della linea."}
+],
+jalyd:[
+ {d:1,q:"Che tipo di colorazione è Color Head?",a:["In olio, senza ammoniaca","In polvere","In schiuma","Henné puro"],e:"Color Head è una colorazione in olio ammonia free."},
+ {d:1,q:"Cosa promette Color & Color?",a:["Copertura 100% dei capelli bianchi","Colore che dura un solo lavaggio","Effetto permanente riccio","Stiratura senza piastra"],e:"Color & Color è una colorazione in crema permanente con copertura totale dei bianchi."},
+ {d:1,q:"Che cos'è omeOrganic?",a:["Una linea head spa per cute e capelli","Una tosatrice","Una linea unghie","Un phon ionico"],e:"omeOrganic è la proposta head spa con estratti naturali."},
+ {d:1,q:"A chi si rivolge Jalyd Professional?",a:["Ai parrucchieri","Ai dentisti","Ai tatuatori","Ai fotografi"],e:"Jalyd è un fornitore di prodotti professionali per parrucchieri."},
+ {d:1,q:"Quale di questi NON è un prodotto Jalyd?",a:["Icy Blond","Color Head","Color Cream","J The Colour"],e:"Icy Blond è una linea Cotril."},
+ {d:1,q:"Che tipo di colorazione è Color Cream?",a:["In crema, ad ossidazione","Spray temporaneo","In polvere","Henné"],e:"Color Cream è una colorazione in crema ad ossidazione, intensa e duratura."},
+ {d:2,q:"Da quale anno è attiva Hair Biologic System, la casa di Jalyd?",a:["1975","1958","1990","2004"],e:"Il sito parla di «Hair Biologic System since 1975»."},
+ {d:2,q:"Fino a quanti toni schiarisce Color Head?",a:["4 toni","1 tono","2 toni","9 toni"],e:"Color Head schiarisce il colore naturale fino a quattro toni."},
+ {d:2,q:"Quali ingredienti attivi caratterizzano J The Colour?",a:["Olio di jojoba e vitamina C","Cheratina e collagene","Olio di cocco e miele","Caffeina e mentolo"],e:"J The Colour unisce olio di jojoba, vitamina C e acidi della frutta."},
+ {d:2,q:"Cosa fa Kontrast, nella gamma Color & Color?",a:["Decolora e colora in un unico gesto","Fissa la piega","Rimuove il colore","Protegge la cute"],e:"Kontrast serve per mèches colorate ed effetti parziali in un solo passaggio."},
+ {d:2,q:"Quali estratti bio nutrono il capello in Color Head?",a:["Jojoba e macadamia","Lino e ortica","Tè verde e ginseng","Camomilla e malva"],e:"Gli estratti bio di jojoba e macadamia nutrono e rigenerano."},
+ {d:2,q:"Quale olio viene definito «olio miracoloso» nelle colorazioni Jalyd?",a:["Jojoba","Ricino","Oliva","Mandorla"],e:"«Jojoba, olio miracoloso» compare sia in J The Colour sia in Color Cream."},
+ {d:3,q:"Come si chiama la formula di pigmenti di Color Cream?",a:["Pigment Plus","Color Lock","Ultra Tone","Chroma Max"],e:"Color Cream usa la formula Pigment Plus, con pigmenti ultra puri."},
+ {d:3,q:"Quante tonalità naturali conta Color Head?",a:["8","10","12","24"],e:"Color Head ha 8 tonalità naturali. J The Colour ne ha 10."},
+ {d:3,q:"Quanti intensificatori di colore ha Color Head?",a:["7","1","8","10"],e:"8 tonalità naturali, 7 intensificatori e 1 superschiarente."},
+ {d:3,q:"Quanti colori concentrati ha J The Colour?",a:["8","7","10","1"],e:"J The Colour: 10 tonalità naturali, 8 colori concentrati, 1 superschiarente."},
+ {d:3,q:"Quali acidi lavorano con la vitamina C in J The Colour?",a:["Alfaidrossiacidi","Acidi grassi omega 3","Acido ialuronico","Acido salicilico"],e:"Gli alfaidrossiacidi (AHA), cioè gli acidi della frutta, danno energia e brillantezza al colore."},
+ {d:3,q:"Nella cartella Color & Color, che nuance è la 7/833?",a:["Zafferano","Zenzero","Sabbia del Deserto","Dattero"],e:"7/833 è Zafferano. Zenzero è 7/334, Sabbia del Deserto 7/3/3, Dattero 6/76."},
+ {d:3,q:"Nella cartella Color & Color, che nuance è la 4/68?",a:["Chiodo di Garofano","Caffè","Castagna","Cioccolato"],e:"4/68 è Chiodo di Garofano. Caffè è 4/3/1, Castagna 5/3/1, Cioccolato 6/3/1."},
+ {d:3,q:"Come si chiama la società dietro Jalyd Professional?",a:["Hair Biologic System","Pettenon Cosmetics","Cotril SpA","AGF88 Holding"],e:"Jalyd Professional è un marchio di Hair Biologic System srl."}
+]};
+// Coppie: [nome, funzione, d]
+const PAIRS = {
+nevitaly:[["Oilisthic.","Rituale per la cute",1],["Nev.Style","Linea styling",1],["Pettenon","La società del marchio",1],["Radici","Da dove parte la vera bellezza",1],
+ ["Nat.Infusion","Infusioni di tè",2],["Best Kept Secret","Formazione per saloni",2],["Nev.Blonde","Sistema di decolorazione",2],["Shimmer.","Rituale di luce",2],["11","Linee di prodotto sul sito",2],["nature. ethics. vision.","Le tre parole del brand",2],
+ ["Synuosa","Sistema ondulante",3],["Precious.","Capelli e corpo",3],["AGF88 Holding","Direzione e coordinamento",3],["Clay Rapid Lightener","Schiarente Nev.Blonde",3],["Laminazione","Il servizio di Shimmer.",3],["Armonia e purezza","La cerimonia di Nat.Infusion",3],["San Martino di Lupari","Sede legale",3],["Protective Oil","Olio della linea Precious.",3]],
+cotril:[["Icy Blond","Capelli biondi",1],["Cool Brunette","Capelli castani",1],["Hydra","Idratante",1],["Nutro","Nutriente",1],["Curl","Capelli ricci",1],["Colorlife","Capelli colorati",1],
+ ["Timeless","Anti-age",2],["K-Smooth","Lisciante anticrespo",2],["Regeneration","Capelli danneggiati",2],["Scalp Care","Cura della cute",2],["Glow Blast","Colore diretto pronto all'uso",2],["Volume","Capelli piatti e fini",2],
+ ["Bakuchiol","Il «botox naturale» di Timeless",3],["Acqua di riso fermentata","Antiossidante di Timeless",3],["Carbocisteina","Attivo di K-Smooth",3],["Blue Moon","Decolorazione",3],["Liscio Perfetto","Servizio K-Smooth",3],["Mirror Effect","Spray per doppie punte",3],["Glow One","Colore & Tecnici",3],["Milano","La città dei saloni",3]],
+jalyd:[["Color Head","Colore in olio senza ammoniaca",1],["Color & Color","100% capelli bianchi",1],["omeOrganic","Head spa",1],["Jalyd Professional","Color, Care & Styling",1],
+ ["J The Colour","Jojoba e vitamina C",2],["Kontrast","Decolora e colora insieme",2],["Color Cream","Formula Pigment Plus",2],["1975","Anno di nascita di Hair Biologic System",2],["4 toni","Schiaritura massima di Color Head",2],["Macadamia","Estratto bio di Color Head",2],
+ ["7/833","Zafferano",3],["6/3/1","Cioccolato",3],["5/3/1","Castagna",3],["4/68","Chiodo di Garofano",3],["7/334","Zenzero",3],["6/76","Dattero",3],["2/1","Nero Blu",3],["AHA","Acidi della frutta in J The Colour",3]]
+};
+// Parola segreta: [parola, indizio, d]
+const WORDS = {
+nevitaly:[["RADICI","La vera bellezza parte da qui",1],["PETTENON","La società a cui appartiene il marchio",1],["SHIMMER","Una linea che richiama il luccichio",1],["STYLING","Nev.Style è dedicata a questo",1],["CUTE","Oilisthic. se ne prende cura",1],
+ ["OILISTHIC","Il rituale olistico per la cute",2],["SYNUOSA","Il sistema ondulante",2],["FLORESSENCE","Una linea dal nome fiorito",2],["PRECIOUS","La linea per capelli e corpo",2],["NEV.BLONDE","Il sistema di decolorazione",2],
+ ["LAMINAZIONE","Il servizio da salone di Shimmer.",3],["NAT.INFUSION","Trattamenti con infusioni di tè",3],["CLAY RAPID LIGHTENER","Uno schiarente di Nev.Blonde",3],["SAN MARTINO DI LUPARI","Il comune della sede legale",3],["ARMONIA","La cerimonia di Nat.Infusion la celebra, con la purezza",3],["FRAGRANZE","Nev.Blonde ne è priva",3]],
+cotril:[["HYDRA","Idrata i capelli secchi",1],["NUTRO","La linea nutriente",1],["MILANO","La città dei Cotril Salons",1],["CURL","La linea per i ricci",1],["VOLUME","Per capelli piatti e fini",1],
+ ["TIMELESS","La linea anti-age",2],["COLORLIFE","Per i capelli colorati",2],["REGENERATION","Per capelli danneggiati e stressati",2],["ICY BLOND","Per capelli biondi",2],["COOL BRUNETTE","Per capelli castani",2],["K-SMOOTH","Lisciante anticrespo",2],
+ ["BAKUCHIOL","Il «botox naturale» di Timeless",3],["CARBOCISTEINA","Un attivo di K-Smooth",3],["QUINOA","Le sue proteine sono in Timeless",3],["BLUE MOON","Una decolorazione",3],["SOMBRAS","Una decolorazione",3],["WHITE PEARL","Una decolorazione",3],["OXYCREAM","Un tecnico dell'area colore",3]],
+jalyd:[["JOJOBA","L'«olio miracoloso»",1],["COLOR HEAD","Colorazione in olio senza ammoniaca",1],["COLOR CREAM","Colorazione in crema ad ossidazione",1],["HEAD SPA","Quello che propone omeOrganic",1],["ARGAN","Un attivo bio di Color Head",1],
+ ["KONTRAST","Decolora e colora in un gesto",2],["MACADAMIA","Estratto bio di Color Head, con la jojoba",2],["PIGMENT PLUS","La formula di Color Cream",2],["VITAMINA C","In J The Colour, con l'olio di jojoba",2],["OMEORGANIC","La linea head spa",2],["J THE COLOUR","Colorazione in olio con acidi della frutta",2],
+ ["ZAFFERANO","La nuance 7/833 di Color & Color",3],["CHIODO DI GAROFANO","La nuance 4/68 di Color & Color",3],["ALFAIDROSSIACIDI","Gli acidi di J The Colour",3],["JOINEX","Una delle linee del catalogo",3],["SLEEK PROCESS","Una delle linee del catalogo",3],["DECO SYSTEM","Una delle linee del catalogo",3],["LIGHTON","Una delle linee del catalogo",3]]
+};
+// Al volo: nomi per livello [facili, medi, difficili]
+const NAMES = {
+nevitaly:[["Nev.Style","Nev.Blonde","Nev.Oxydant","Niu_Tech","Nat.Infusion"],["Oilisthic.","Precious.","Shimmer.","Floressence","Shine_On","Synuosa"],["Clay Rapid Lightener","Ice 9 Tones Lightener","Nev.Color","Nev.Lab"]],
+cotril:[["Icy Blond","Cool Brunette","K-Smooth","Hydra","Nutro"],["Timeless","Colorlife","Glow One","Glow Blast","Regeneration","Oxycream"],["Blue Moon","Sombras","White Pearl","Glow Zero","Glow Tech","Soon","Scalp Care"]],
+jalyd:[["Color Head","J The Colour","Color Cream","Color & Color","Color Energy"],["LightON","Deco System","Joinex","Sleek Process","Kontrast","Energy Cream"],["Infinity Ré-vive","Biocomplex","Biophorma","omeOrganic","Pigment Plus"]]
+};
+
+const ROUND = 8, VOLO_TIME = 45;
+const LEVELS = {
+  facile:{name:"Facile", n:1, lt:75, pen:2, sub:"Domande semplici e più tempo", mult:1, secs:30, opts:3, pairs:4, err:8, speed:.72},
+  media:{name:"Media", n:2, lt:60, pen:3, sub:"Domande da chi conosce il catalogo", mult:1.5, secs:20, opts:4, pairs:6, err:6, speed:1},
+  difficile:{name:"Difficile", n:3, lt:45, pen:4, sub:"Ingredienti, numeri e dettagli tecnici", mult:2, secs:12, opts:4, pairs:8, err:4, speed:1.38}
+};
+let level = "media";
+try{const l=localStorage.getItem("giochimarchi-livello"); if(LEVELS[l]) level=l}catch(e){}
+const app = document.getElementById("app");
+let S = {screen:"home"};
+let tick = null, deadline = 0, raf = 0, V = null, lock = false;
+
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (g,t,l) => "giochimarchi-"+g+"-"+t+"-"+l;
+const best = (g,t,l=level) => {try{return +localStorage.getItem(key(g,t,l))||0}catch(e){return 0}};
+const saveBest = (g,t,l,v) => {try{if(v>best(g,t,l))localStorage.setItem(key(g,t,l),v)}catch(e){}};
+const poolOf = (D,topic) => topic==="mix" ? BRANDS.flatMap(k=>D[k].map(x=>({x,from:TOPICS[k].name,brand:k}))) : D[topic].map(x=>({x,from:TOPICS[topic].name,brand:topic}));
+const byLevel = (items,n,dOf) => {const l=LEVELS[level].n;return shuffle(shuffle(items).sort((a,b)=>Math.abs(dOf(a)-l)-Math.abs(dOf(b)-l)).slice(0,n))};
+const dbNames = b => DB[b].lines.flatMap(L=>(L.p||[]).filter(x=>!(x[2]||"").includes("k")&&x[0].length<=22&&x[0]!=="Water Wax").map(x=>x[0]));
+const namesFor = brand => {const l=LEVELS[level].n, N=NAMES[brand];return l===1?N[0]:l===2?N[0].concat(N[1]):N[1].concat(N[2],dbNames(brand))};
+/* ===== Archivio dati per il generatore di domande =====
+   Linea: n nome · rev 1 se i nomi dei prodotti contengono il nome della linea · g 1 se il nome è generico
+   desc descrizione · ing attivi · frag profumazione · p prodotti [nome, funzione, flag]
+   flag "x": non usare nei modelli sulla linea · "k": non usare nel modello sul marchio */
+const DB = {
+cotril:{label:"Cotril", lines:[
+ {n:"Hydra",rev:1,desc:"la linea idratante per capelli disidratati, spenti e crespi",frag:"note dolci di caramello, zucchero a velo e caffelatte alla vaniglia",
+  p:[["Hydra Infinity Milk","latte spray multifunzione per idratare e modellare"],["Hydra Moisturizing Shampoo"],["Hydra Moisturizing Mask"],["Hydra Moisturizing Mousse"]]},
+ {n:"Nutro",rev:1,desc:"la linea nutriente per capelli secchi, crespi e opachi",ing:["mix di 12 oli da noci, semi, erbe e frutti","olio di Crambe abyssinica","proteine del riso"],
+  p:[["Nutro High Nourishing Miracle Shampoo"],["Nutro Pre-Wash High Nourishing Butter","burro pre-shampoo per un impacco anticrespo in salone"],["Nutro High Nourishing Miracle Mask"],["Nutro Miracle Potion","lozione nutriente"],["Nutro Overnight High Nourishing Serum","siero nutriente da notte"],["Nutro High Nourishing Miracle Oil"]]},
+ {n:"Regeneration",rev:1,desc:"la linea per capelli danneggiati da servizi tecnici e decolorazioni",ing:["fitocomplesso di 3 amminoacidi e peptidi","fitocheratina vegetale da riso e soia","olio di pesca"],frag:"note avvolgenti di pesca",
+  p:[["Regeneration Preparing Shampoo"],["Regeneration Repairing Shampoo"],["Regeneration Repairing Treatment"],["Regeneration Repairing Intensive Fluid","fluido ricostruttore"],["Regeneration Everyday Repairing Dry Serum","siero riparatore secco"],["Regeneration Mirror Effect Split Ends Spray","spray sigillante per doppie punte a effetto specchio"],["Regeneration Repairing Hair Mist"]]},
+ {n:"Volume",rev:1,desc:"la linea per capelli fini e privi di volume",ing:["collagene","olio di semi di cotone","carbocisteina","pantenolo","estratto di zenzero"],frag:"note vanigliate, fiorite e fruttate",
+  p:[["Volume Shampoo Solido"],["Volume Shampoo"],["Volume Conditioner"],["Volume Roots Spray"]]},
+ {n:"Curl",rev:1,desc:"la linea per capelli ricci e mossi",ing:["estratto di bamboo","burro vegetale","Curl Complex"],frag:"la fragranza Blue Garden",
+  p:[["Curl Shampoo Solido"],["Curl Shampoo"],["Curl Conditioner"],["Curl Spray Ravviva Ricci"],["Curl Maschera Monouso"]]},
+ {n:"Colorlife",rev:1,desc:"la linea che mantiene vivace il colore dei capelli colorati",ing:["tecnologia anti color fading","polimero termo-protettivo attivato dal calore","attivo acidificante che riequilibra il pH"],frag:"fico, albicocca e ribes nero",
+  p:[["Colorlife Illuminating and Protective Shampoo"],["Colorlife Multi-Benefit Spray"],["Colorlife Protective Conditioner"]]},
+ {n:"Cool Brunette",rev:1,desc:"la linea anti-arancio per capelli castani",ing:["pigmento blu","estratto di dattero","olio di semi di papavero","estratto di pompelmo","vitamine E e B5"],frag:"note fruttate con scia dolce e legnosa",
+  p:[["Cool Brunette Anti-Orange Shampoo"],["Cool Brunette Anti-Orange Mask"],["Cool Brunette Intense Anti-Orange Shampoo"],["Cool Brunette Intense Anti-Orange Mask"]]},
+ {n:"Icy Blond",rev:1,desc:"la linea antigiallo per capelli biondi, decolorati o grigi",ing:["estratto di caviale","mirtillo nero ecobio","olio di tsubaki","pantenolo","vitamina E"],frag:"note delicate di mirtillo",
+  p:[["Icy Blond Purple Shampoo"],["Icy Blond Extra Purple Shampoo"],["Icy Blond Purple Conditioner"],["Icy Blond Deep Reinforcing Mask","maschera ristrutturante rinforzante"],["Icy Blond Deep Reinforcing Serum","siero rinforzante senza risciacquo"],["Icy Blond Purple Mousse","mousse antigiallo condizionante"]]},
+ {n:"Freedom",rev:1,desc:"la linea no-gender per la cura quotidiana di cute, capelli e corpo",ing:["Rice Complex da tre varietà di riso","chelante naturale biodegradabile","estratto di tè nero e aloe"],frag:"note agrumate e legnose, lavanda e geranio",
+  p:[["Freedom Hair & Body Cleanser"],["Freedom Hydrating Cream","crema corpo idratante ultra-leggera"],["Freedom Multi-Action Daily Conditioner"],["Freedom Multi-Action Daily Leave-in"],["Freedom Multi-Action Daily Shampoo"],["Freedom Refreshing Hair Mist","spray rinfrescante che neutralizza gli odori"]]},
+ {n:"Beach",rev:1,desc:"la linea solare per capelli e cute",ing:["alga rossa","acqua di cocco","estratto fermentato di fico d'India","olio cellulare da staminali di olivo selvatico"],frag:"un floreale fresco che ricorda le sere d'estate",
+  p:[["Beach Hair & Body Shampoo","detergente 2 in 1 per capelli e corpo"],["Beach After Sun Recovery Mask","maschera riparatrice dopo il sole"],["Beach Sun Protective Milk","latte protettivo per capelli esposti al sole"]]},
+ {n:"Scalp Care",desc:"la linea unisex per il cuoio capelluto",ing:["germogli di erba medica e di lino","olio cellulare da staminali di olivo selvatico"],
+  p:[["Balance Sebum Normalizing Scalp Lotion","lozione normalizzante del sebo"],["Balance Sebum Normalizing Shampoo","shampoo normalizzante del sebo"],["Life Anti-Hair Loss Densifying Shampoo","shampoo anticaduta densificante"],["Life Anti-Hair Loss Intensive Scalp Lotion","lozione intensiva anticaduta"],["Life Densifying Intensive Scalp Lotion","lozione intensiva densificante"],["Purity Anti-Dandruff Micro-Peeling","scrub antiforfora per il cuoio capelluto"],["Purity Purifying Shampoo For Dry Scalp","shampoo antiforfora per cute secca"],["Purity Purifying Shampoo For Oily Scalp","shampoo antiforfora per cute grassa"],["Purity Anti-Dandruff Scalp Lotion","lozione antiforfora"],["Sense Calming Lotion","lozione calmante per cute sensibile"],["Sense Calming Pre-Shampoo","pre-shampoo calmante per cute sensibile"],["Sense Calming Shampoo","shampoo calmante per cute sensibile"],["Sos Scalp Detoxifying Clay","argilla detossinante per il cuoio capelluto"]]},
+ {n:"Styling",g:1,desc:"i prodotti per modellare prima e dopo l'asciugatura",
+  p:[["Absolute","gel a tenuta molto forte"],["Adrenalin","lacca forte senza gas"],["Clay","pasta modellante dal finish opaco naturale"],["Crystal","spray dal finish lucido in edizione limitata"],["Curl Cream","crema per definire i ricci"],["Dress","fluido modellante"],["Dust","polvere per dare volume"],["Extra Volume","mousse volumizzante e texturizzante"],["Freedom","pasta modellante dal finish naturale","xk"],["Gale","lacca extra forte con gas"],["Firewall","spray termoprotettore"],["Splash","spray volumizzante leggero in edizione limitata"],["Glue","colla per fissaggio estremo"],["Helmet","pasta texturizzante dal finish lucido"],["Instant Beauty","leave-in extra condizionante"],["Mat","crema modellante dal finish opaco"],["Mud","argilla modellante dal finish opaco"],["Ocean","spray per beach waves"],["Oil Non Oil","lozione idratante e texturizzante"],["Pomade","cera acquosa dal finish lucido"],["Primer","spray preparatore protettivo"],["Red Carpet","crema illuminante protettiva"],["Revamp","crema per un controllo naturale"],["Shape","mousse per un controllo medio"],["Shine","spray lucidante"],["Spaghetti","crema per un liscio perfetto"],["Spider","pasta fibrosa dal finish naturale"],["Texture","spray volumizzante"],["Umbrella","spray anti-umidità"],["Untitled","crema corporizzante"],["Velvet","crema ultra lisciante"],["Volume","lacca naturale senza gas","xk"],["Wind","lacca forte con gas"],["Work It","crema fibrosa dal finish naturale"],["Yo","prodotto che amplifica i ricci"]]},
+ {n:"Timeless",rev:1,desc:"la linea anti-age",ing:["acido ialuronico","proteine di quinoa","nettare di lampone","bakuchiol","acqua di riso fermentata"],frag:"muschio bianco e mughetto",
+  p:[["Timeless Anti-age Shampoo"],["Timeless Anti-age Mask"],["Timeless Anti-age Water","trattamento levigante anti-age"],["Timeless Anti-age Elixir","elisir di bellezza a effetto specchio"],["Timeless Anti-age Complex","trattamento intensivo idratante e illuminante"]]},
+ {n:"K-Smooth",rev:1,desc:"la linea lisciante per capelli ricci, mossi e ribelli",ing:["olio di cocco","estratto di canna da zucchero","cheratina idrolizzata","carbocisteina","blend di amminoacidi"],frag:"note agrumate e dolci",
+  p:[["K-Smooth Pre-Treatment Shampoo"],["K-Smooth Supreme Keratin Shampoo"],["K-Smooth Supreme Keratin Mask"],["K-Smooth Intense Hydrating Mask","maschera intensiva districante"],["K-Smooth Long Lasting Smoothing Fluid"],["K-Smooth Supreme Serum","siero setificante"]]},
+ {n:"Make Up",rev:1,desc:"le maschere coloranti temporanee in sette nuance",ing:["olio di Pequi","proteine vegetali rinforzanti"],
+  p:[["Make Up Beige Powder"],["Make Up Coffee Bronzer"],["Make Up Glowy Golden Blonde"],["Make Up Purple Blush"],["Make Up Red Lipstick"],["Make Up Shimmer Copper"],["Make Up Sunlight Blonde"]]},
+ {n:"Decolorazioni",g:1,p:[["Blue Moon","polvere blu che schiarisce fino a 9 livelli"],["Sombras","polvere ultra compatta per schiariture a mano libera"],["White Pearl","polvere bianca per una schiaritura progressiva fino a 7 livelli"]]},
+ {n:"Glow One",desc:"la colorazione permanente con Oil Transport System"},
+ {n:"Glow Zero",desc:"la colorazione permanente senza ammoniaca",ing:["attivi biologici italiani da scarti di colture certificate ICEA"]},
+ {n:"Glow Gel",desc:"la colorazione demi-permanente a pH acido, tono su tono leggero",ing:["monoetanolammina"]},
+ {n:"Glow Cream",desc:"la colorazione in crema tono su tono che copre i primi capelli bianchi",ing:["gomma di Guar"]},
+ {n:"Glow Tech",desc:"la colorazione permanente senza resorcina"},
+ {n:"Soon",desc:"la colorazione permanente con posa di 10 minuti",ing:["coenzima Q10","olio di argan","olio di macadamia"]},
+ {n:"Glow Blast",desc:"la colorazione a pigmento diretto, pronta all'uso e senza attivatore",ing:["olio di Marula","olio di Sapote","olio di tsubaki"]},
+ {n:"Oxycream",desc:"l'ossidante cosmetico in crema"},
+ {n:"Wave",desc:"la permanente delicata senza ammoniaca e acido tioglicolico",ing:["cisteina"]}
+]},
+nevitaly:{label:"Nevitaly", lines:[
+ {n:"Oilisthic.",desc:"il rituale olistico per la cute con oli essenziali",
+  p:[["Scalp Respect Gentle Scrub"],["Scalp Respect Cleanser"],["Scalp Respect Peeling"],["Scalp Awake Cleanser"],["Scalp Awake Energising Lotion"],["Scalp Awake Superactive Lotion"],["Scalp Awake Tonic"],["Scalp Purity Pre-wash Peeling"],["Scalp Purity Cleanser"],["Scalp Balance Pre-wash Clay"],["Scalp Balance Cleanser"],["Purity & Balance Lotion"],["Scalp Soothing Cleanser"],["Scalp Soothing Tonic"]]},
+ {n:"Nat.Infusion",desc:"i trattamenti per le lunghezze con infusioni di tè",
+  p:[["Hydra Source Shampoo"],["Hydra Source Mask"],["Hydra Source Leave-in"],["Repair Sublime Pre-wash"],["Repair Sublime Shampoo"],["Repair Sublime Mask"],["Repair Sublime Bond Locker"],["Color Sublime Shampoo"],["Color Sublime Conditioner"],["Color Sublime Mask"],["Color Sublime Mousse"],["Blonde Sublime Shampoo"],["Blonde Sublime Conditioner"],["Filler Sublime Shampoo"],["Filler Sublime Conditioner"],["Filler Sublime Mask"],["Filler Sublime Leave-in"],["Filler Sublime Lotion"],["Curl Sublime Shampoo"],["Curl Sublime Conditioner"],["Curl Sublime Mask"],["Curl Sublime Leave-in"],["Curl Sublime Booster"]]},
+ {n:"Precious.",desc:"l'esperienza sensoriale per capelli e corpo",p:[["Hair & Body Cleanser"],["Protective Oil"],["Restoring Mask"]]},
+ {n:"Shimmer.",desc:"il rituale di luce per capelli opachi e spenti"},
+ {n:"Nev.Style",desc:"la gamma styling compatta e versatile, ispirata alla natura",
+  p:[["Nutricare Oil"],["Flawless Spray"],["Primer Beauty"],["Lifting-up Spray"],["Volume Style Mousse"],["Ever Fixing"],["Fixing Hairspray"],["Shaping Gel"],["Water Wax"]]},
+ {n:"Niu_Tech",p:[["Naturali profondi (famiglia di nuance)",0,"k"],["Naturali marroni (famiglia di nuance)",0,"k"],["Cioccolato (famiglia di nuance)",0,"k"],["Cenere profondo (famiglia di nuance)",0,"k"],["Cenere perla (famiglia di nuance)",0,"k"],["Viola (famiglia di nuance)",0,"k"],["Mogano (famiglia di nuance)",0,"k"],["No red (famiglia di nuance)",0,"k"],["Rame profondo (famiglia di nuance)",0,"k"],["Dorato rame (famiglia di nuance)",0,"k"],["Lampone (famiglia di nuance)",0,"k"],["Booster (famiglia di nuance)",0,"k"],["Superschiarenti (famiglia di nuance)",0,"k"],["Moka dorati (famiglia di nuance)",0,"k"],["Moka beige (famiglia di nuance)",0,"k"]]},
+ {n:"Floressence"},
+ {n:"Shine_On",p:[["Rosso rame (famiglia di nuance)",0,"k"],["Perla cenere (famiglia di nuance)",0,"k"],["Rosa mogano (famiglia di nuance)",0,"k"],["Marrone oliva (famiglia di nuance)",0,"k"],["Mogano viola (famiglia di nuance)",0,"k"],["Rame vivo (famiglia di nuance)",0,"k"]]},
+ {n:"Nev.Blonde",desc:"il sistema di decolorazione privo di fragranze",p:[["Clay Rapid Lightener"],["Ice 9 Tones Lightener"]]},
+ {n:"Nev.Oxydant",desc:"gli attivatori in crema per colorazione e decolorazione"},
+ {n:"Synuosa",desc:"il sistema ondulante per tutti i tipi di capelli"}
+]},
+jalyd:{label:"Jalyd", lines:[
+ {n:"J The Colour",desc:"la colorazione in olio con acidi della frutta e vitamina C",ing:["vitamina C","alfaidrossiacidi"]},
+ {n:"Color Head",desc:"la colorazione in olio senza ammoniaca",ing:["argan bio 100% organico","macadamia bio 100% organico","estratto naturale di aloe"]},
+ {n:"Color Cream",desc:"la colorazione in crema ad ossidazione con formula Pigment Plus",ing:["acido di frutta liofilizzato","collagene"]},
+ {n:"Color & Color",desc:"la colorazione in crema che copre il 100% dei capelli bianchi"},
+ {n:"LightON",desc:"la crema che decolora e pigmenta con una sola applicazione"},
+ {n:"Infinity Ré-vive",desc:"lo spray colore senza risciacquo che ravviva i riflessi",ing:["equiseto","germe di grano","cheratina"]},
+ {n:"Color Energy",desc:"l'emulsione ossidante in crema, in cinque concentrazioni"},
+ {n:"Energy Cream",desc:"l'addensante neutro per colorazioni in crema o in gel"},
+ {n:"Joinex",desc:"il trattamento protettivo multifunzione che ristruttura la cheratina",ing:["18 aminoacidi","acido jaluronico","proteine vegetali"]},
+ {n:"Sleek Process",desc:"il sistema lisciante con shampoo preparatore a pH 8.5",ing:["acido gliossilico"]},
+ {n:"Twist&Twist",desc:"il sistema di ondulazione con neutralizzante"},
+ {n:"Deco System",desc:"le polveri decoloranti",
+  p:[["Deco Balayage 7","miscela compatta per mano libera che schiarisce fino a 7 livelli"],["Deco Protect 9","polvere che schiarisce fino a 9 livelli idratando e condizionando"],["Power Blond Blu","polvere celeste dal risultato biondissimo, con proteine del mais"],["Bleaching Sand","polvere non volatile al profumo di mela, con aloe e calendula"],["Flash Lighting System","schiarente a bassa percentuale di perossido al profumo di lavanda"],["Free Hand Blond Hair"],["Sugar Blond Hair"]]},
+ {n:"Biocomplex",desc:"la linea di trattamento con Alga Wakame, Ginseng e Bamboo",ing:["alga Wakame","ginseng","bacche di mirtillo","ceramide A2","estratti termali","betaina"],
+  p:[["Biominoil","olio mineralizzante"],["Eleven Fluid","maschera intensiva spray senza risciacquo"],["Hydrating Conditioner",0,"k"],["Istant Repair"],["Nourishing Shampoo",0,"k"],["Restructuring Spray"],["Tonlight Shampoo","shampoo antigiallo"],["Repairing Cream"]]},
+ {n:"Biophorma",desc:"la linea styling e finishing",
+  p:[["Drops of Silk","setificante"],["Foam Brushing"],["Foam Fix"],["Hair Spray No Gas"],["Power Spray"],["Shine Spray Gloss"],["Water Wax"],["XGum"],["Curly Chaos","pasta modellante"],["Molding"],["Straight System Fluid"]]},
+ {n:"Lady J",ing:["estratto di perla"],p:[["Curly Fluid"],["Scented"],["X BoTo-c"]]},
+ {n:"Intensive",p:[["Retinol-H"],["Shampoo Energizzante",0,"k"]]},
+ {n:"omeOrganic",desc:"la head spa con estratti naturali made in Italy",ing:["olio di oliva e olio di Marula","cellule staminali vegetali di Laminaria Digitata"],
+  p:[["Daily Hair Bath","bagno delicato per uso frequente"],["Daily Mask"],["Curly Restore","fluido ristrutturante senza risciacquo per capelli ricci"],["Solubre Oils","miscela di preziosi oli vegetali"],["Oils & Keratin","maschera per capelli sfibrati, aridi e danneggiati"],["Hydrating Hair Bath"],["Omeogenesi","trattamento preventivo anticaduta urto e mantenimento"]]}
+],
+pal:[
+ {n:"Color & Color",s:[["2/1","Nero Blu"],["3/0","Castano Scuro"],["4/0","Castano"],["4/2","Castano Viola"],["4/3/1","Caffè"],["4/4","Castano Rame"],["4/64","Castano Rosso Rame"],["4/68","Chiodo di Garofano"],["5/1","Castano Chiaro Cenere"],["5/2","Castano Chiaro Viola"],["5/22","Castano Chiaro Viola Extreme"],["5/3","Castano Chiaro Dorato"],["5/3/1","Castagna"],["5/6","Castano Chiaro Rosso"],["5/62","Castano Chiaro Rosso Viola"],["5/66","Castano Chiaro Rosso Extreme"],["6/1","Biondo Scuro Cenere"],["6/3","Biondo Scuro Dorato"],["6/3/1","Cioccolato"],["6/3/3","Ombra"],["6/34","Biondo Scuro Dorato Ramato"],["6/6","Biondo Scuro Rosso"],["6/76","Dattero"],["7/1","Biondo Cenere"],["7/3","Biondo Dorato"],["7/3/3","Sabbia del Deserto"],["7/334","Zenzero"],["7/34","Biondo Dorato Ramato"],["7/6","Biondo Rosso"],["7/64","Biondo Rosso Rame"],["7/833","Zafferano"],["8/0","Biondo Chiaro"],["8/1","Biondo Chiaro Cenere"],["8/3","Biondo Chiaro Dorato"],["8/3/3","Tropicale"],["8/6","Biondo Chiarissimo Rosso"],["9/0","Biondo Chiarissimo"],["9/1","Biondo Chiarissimo Cenere"],["9/3/3","Riflesso Solare"],["9/34","Biondo Chiarissimo Dorato Ramato"],["J1/0","Nero"],["J5/0","Castano Chiaro"],["J6/0","Biondo Scuro"],["J7/0","Biondo"],["J10/0","Biondo Platino"],["S1/0","Biondo Ultra Chiaro"],["S1/2","Superschiarente Perlato"],["S1/3","Biondo Ultra Chiaro Dorato"]],
+  x:["Kontrast Rame","Kontrast Rosso","Kontrast Rosso Rame","Kontrast Rosso Viola"]},
+ {n:"J The Colour",s:[["1N","Nero"],["2N","Bruno"],["3N","Castano scuro"],["4N","Castano"],["5N","Castano chiaro"],["6N","Biondo scuro"],["7N","Biondo"],["8N","Biondo chiaro"],["9N","Biondo chiarissimo"],["10N","Biondo platino"],["C1","Cenere"],["C2","Dorato"],["C3","Mogano"],["C4","Rame"],["C5","Viola"],["C6","Rosso"],["C7","Arancio"]],d:["C1","C2","C3","C4","C5","C6","C7"]},
+ {n:"Color Head",s:[["1N","Nero"],["3N","Castano scuro"],["4N","Castano"],["5N","Castano chiaro"],["6N","Biondo scuro"],["7N","Biondo"],["8N","Biondo chiaro"],["10N","Biondo platino"],["IC1","Cenere"],["IC2","Dorato"],["IC3","Mogano"],["IC4","Rame"],["IC5","Viola"],["IC6","Rosso"],["IC8","Grigio"],["SN","Superschiarente naturale"]],d:["IC1","IC2","IC3","IC4","IC5","IC6","IC8","SN"]},
+ {n:"Color Cream",s:[["1/0","Nero"],["3/0","Castano Scuro"],["3/5","Mogano Scuro"],["4/0","Castano"],["4/3/1","Caffè"],["4/4","Castano Rame"],["4/5","Mogano"],["4/68","Toffee"],["5/0","Castano Chiaro"],["5/1","Castano Chiaro Cenere"],["5/3","Castano Chiaro Dorato"],["7/8","Noce"],["8/0","Biondo Chiaro"],["8/1","Biondo Chiaro Cenere"],["8/3","Biondo Chiaro Dorato"],["8/33","Biondo Chiaro Dorato Intenso"],["8/38","Vaniglia"],["8/6","Biondo Chiaro Rosso"],["9/0","Biondo Chiarissimo"],["9/1","Biondo Chiarissimo Cenere"],["9/33","Biondo Chiarissimo Dorato Intenso"],["10/0","Biondo Platino"],["900","Biondo Ultra Chiaro"],["902","Biondo Ultra Chiaro Perlato"]],d:["900","902"],
+  x:["Crazy Colour Limone","Crazy Colour Mandarino","Crazy Colour Menta","Crazy Colour Miele","Crazy Colour Prugna","Crazy Colour Uva"]},
+ {n:"LightON",s:[["01","Platino"],["011","Antracite"],["02","Ametista"],["026","Geranio"],["03","Miele"],["032","Sabbia"],["038","Giada"],["04","Biondo Irlandese"],["06","Rosso Ciliegia"],["07","Noce"],["08","Blu Oceano"],["081","Ardesia"]],all:1},
+ {n:"Infinity Ré-vive",s:[],x:["Infinity Ré-vive Chocolate","Infinity Ré-vive Honey","Infinity Ré-vive Gold","Infinity Ré-vive Grape","Infinity Ré-vive Ribes","Infinity Ré-vive Silver"],nox:1}
+]}
+};
+
+/* Domande scritte a mano aggiunte a quelle già presenti in Q */
+Q.cotril.push(
+ {d:3,q:"Quante nuance conta Glow One?",a:["106","83","42","46"],e:"Glow One ha 106 nuance."},
+ {d:3,q:"Quante nuance conta Glow Tech?",a:["83","106","42","15"],e:"Glow Tech ha 83 nuance."},
+ {d:3,q:"Quante nuance conta Glow Gel?",a:["42","83","106","7"],e:"Glow Gel ha 42 nuance, da usare da sole o miscelate."},
+ {d:3,q:"Soon conta 9 serie. Quante nuance in totale?",a:["46","42","83","106"],e:"Soon ha 9 serie per 46 nuance."},
+ {d:2,q:"Quante nuance ha la colorazione diretta Glow Blast?",a:["15","7","42","46"],e:"Glow Blast ha 15 nuance miscelabili tra loro."},
+ {d:2,q:"In quante nuance esistono le maschere Make Up?",a:["7","15","5","12"],e:"Le maschere coloranti Make Up sono sette."},
+ {d:3,q:"Qual è il tempo di posa promesso da Soon?",a:["10 minuti","20 minuti","35 minuti","45 minuti"],e:"Soon promette un colore perfetto in soli 10 minuti."},
+ {d:3,q:"Qual è il rapporto di miscelazione di Glow Gel?",a:["1:1","1:2","1:1,5","1:3"],e:"Glow Gel è una demi-permanente 1:1."},
+ {d:3,q:"Qual è il rapporto di miscelazione di Glow Cream?",a:["1:2","1:1","1:1,5","1:3"],e:"Glow Cream si miscela 1:2."},
+ {d:3,q:"Fino a che percentuale di capelli bianchi copre Glow Cream?",a:["40%","70%","100%","10%"],e:"Glow Cream copre i primi capelli bianchi, fino al 40%."},
+ {d:3,q:"Fino a quanti livelli schiarisce Blue Moon?",a:["9","7","5","4"],e:"Blue Moon schiarisce fino a 9 livelli. White Pearl fino a 7."},
+ {d:3,q:"Fino a quanti livelli schiarisce White Pearl?",a:["7","9","5","3"],e:"White Pearl schiarisce in modo progressivo fino a 7 livelli."},
+ {d:2,q:"Di cosa è priva la colorazione Glow Zero?",a:["Ammoniaca","Pigmenti","Oli","Proteine"],e:"Glow Zero è una permanente senza ammoniaca e senza p-fenilendiammina."},
+ {d:3,q:"Di quale colorazione Glow Tech è il rilancio?",a:["Color Tech","Glow One","Soon","Colorlife"],e:"Glow Tech rilancia Color Tech, senza resorcina."},
+ {d:2,q:"A cosa serve Glow Blast Clear?",a:["A diluire le nuance per ottenere toni pastello","A fissare il colore","A decolorare","A coprire i bianchi"],e:"Glow Blast Clear diluisce l'intensità delle nuance."},
+ {d:3,q:"Come si chiama il complesso di Glow One?",a:["Oil Transport System","K-PLEX","RE-PLEX Technology","Curl Complex"],e:"Glow One usa l'Oil Transport System, un complesso di due molecole."},
+ {d:3,q:"Quale tecnologia caratterizza White Pearl?",a:["RE-PLEX Technology","K-PLEX","Oil Transport System","Color Saver"],e:"RE-PLEX è un complesso a base di acido ialuronico fermentato. Blue Moon e Sombras usano K-PLEX."},
+ {d:3,q:"Quale complesso condizionante hanno Blue Moon e Sombras?",a:["K-PLEX","RE-PLEX Technology","Rice Complex","Curl Complex"],e:"Blue Moon e Sombras contengono K-PLEX."},
+ {d:3,q:"Che profumazione copre l'odore ammoniacale in Blue Moon?",a:["Violetta","Mela","Lavanda","Pesca"],e:"Blue Moon è profumata alla violetta."},
+ {d:3,q:"Quanti oli compongono il mix della linea Nutro?",a:["12","3","7","18"],e:"Nutro usa un mix di 12 oli da noci, semi, erbe e frutti."},
+ {d:2,q:"Quanti prodotti ha la linea solare Beach?",a:["Tre: prima, durante e dopo il sole","Uno solo","Sette","Dodici"],e:"Beach ha tre prodotti per prima, durante e dopo l'esposizione."},
+ {d:3,q:"Di che colore è il pigmento di Cool Brunette?",a:["Blu","Viola","Verde","Rosso"],e:"Il pigmento blu neutralizza i riflessi arancio e rame."},
+ {d:2,q:"Di che colore è il pigmento antigiallo di Icy Blond?",a:["Viola","Blu","Verde","Arancio"],e:"Shampoo, conditioner e mousse Icy Blond sono Purple."},
+ {d:3,q:"Da quante varietà di riso nasce il Rice Complex di Freedom?",a:["Tre","Una","Cinque","Dodici"],e:"Il Rice Complex viene da tre varietà di riso."},
+ {d:3,q:"Da cosa protegge il Rice Complex di Freedom, oltre allo stress ambientale?",a:["Dalla luce blu","Dal cloro","Dalla salsedine","Dal calore della piastra"],e:"Protegge dallo stress ambientale e dalla luce blu."},
+ {d:3,q:"Quale di queste linee Cotril è vegana e senza siliconi?",a:["Cool Brunette","Glow One","Soon","Wave"],e:"Cool Brunette ha formule vegane, senza SLES, SLS, siliconi e parabeni."},
+ {d:2,q:"Quante linee di decolorazione elenca il sito Cotril?",a:["Tre","Una","Sei","Dieci"],e:"Blue Moon, Sombras e White Pearl."},
+ {d:3,q:"Quale colorazione Cotril è pensata per chi si avvicina al colore per la prima volta?",a:["Glow Gel","Glow One","Glow Tech","Soon"],e:"Glow Gel è una demi-permanente leggera, senza schiaritura."},
+ {d:3,q:"Dove si usa Cotril secondo il sito, oltre che nei saloni?",a:["Set cinematografici e backstage di moda","Ospedali","Palestre","Aeroporti"],e:"Il sito cita set cinematografici, camerini teatrali e backstage di moda."}
+);
+Q.nevitaly.push(
+ {d:2,q:"Come sono le formule Nevitaly?",a:["Vegane","Con cheratina animale","Con cera d'api","Con latte"],e:"Formule vegane, senza ingredienti di origine animale."},
+ {d:3,q:"Secondo quale standard Nevitaly calcola la naturalità dei prodotti?",a:["ISO 16128","ISO 9001","ISO 14001","ISO 22716"],e:"La naturalità è calcolata secondo ISO 16128 e riportata su ogni prodotto."},
+ {d:3,q:"Secondo quali criteri è valutata la biodegradabilità?",a:["OECD","FDA","ICEA","UNI"],e:"La biodegradabilità è valutata secondo criteri OECD."},
+ {d:3,q:"Di cosa sono fatti i flaconi «a mattoncino» Nevitaly?",a:["Plastica 100% riciclata","Vetro","Alluminio","Bioplastica di mais"],e:"I flaconi a mattoncino sono in plastica 100% riciclata."},
+ {d:2,q:"Cosa indica la dicitura «Free from» in etichetta?",a:["Gli ingredienti esclusi dal prodotto","La data di scadenza","Il paese di origine","Il tipo di capello"],e:"L'etichetta elenca gli ingredienti esclusi da ogni prodotto."},
+ {d:3,q:"Quale strumento si usa nella formazione tricologica Nevitaly?",a:["La tricocamera","La lampada di Wood","La termocamera","Il microscopio elettronico"],e:"La formazione tricologica prevede consulenza e analisi con la tricocamera."},
+ {d:2,q:"Quali sono le due dimensioni del percorso formativo?",a:["Metodo e Tecnica","Teoria e Pratica","Colore e Taglio","Base e Avanzato"],e:"Metodo è la filosofia del servizio, Tecnica gli strumenti pratici."},
+ {d:2,q:"Quale di queste frasi è della sezione Education?",a:["Formarsi per distinguersi","Tagliare per crescere","Il colore prima di tutto","Vendere di più, lavorare meno"],e:"«Formarsi per distinguersi» e «Oltre l'estetica, il benessere»."},
+ {d:3,q:"Da quanto tempo Nev.Lab fa ricerca in laboratorio biocosmetico?",a:["Da oltre quarant'anni","Da cinque anni","Da dieci anni","Da oltre cent'anni"],e:"La pagina Nev.Lab parla di oltre quarant'anni."},
+ {d:3,q:"Quale di questi attivi skincare NON è citato da Nev.Lab per la cute?",a:["Retinolo","Zinco PCA","Acido glicolico","Alghe marine"],e:"Nev.Lab cita zinco PCA, acido glicolico, acido ialuronico e alghe marine."},
+ {d:3,q:"Su cosa è stato tra i primi a specializzarsi Nev.Lab?",a:["Oli essenziali e alfa-idrossiacidi","Cheratina e formaldeide","Henné e erbe tintorie","Siliconi e polimeri"],e:"Oli essenziali e AHA, con attenzione alle anomalie della cute."},
+ {d:2,q:"Quali sono i tre pilastri delle formule Nevitaly?",a:["Oli essenziali, infusioni di tè e attivi skincare","Cheratina, collagene e argan","Acqua, sale e zucchero","Siliconi, cere e polimeri"],e:"Oli essenziali, infusioni di tè e attivi skincare."},
+ {d:2,q:"Che cosa sono i prodotti Nev.Oxydant?",a:["Attivatori in crema","Shampoo solidi","Lacche","Oli da barba"],e:"Nev.Oxydant lavora con tutte le colorazioni e decolorazioni Nevitaly."},
+ {d:3,q:"Quale di questi volumi NON esiste in Nev.Oxydant?",a:["15 VOL","5 VOL","20 VOL","40 VOL"],e:"I volumi sono 5, 10, 20, 30 e 40."},
+ {d:2,q:"Quante esigenze copre la gamma Nevitaly secondo il sito?",a:["14","3","7","30"],e:"14 esigenze: 4 per la cute, 8 per le lunghezze, più colore e trattamenti professionali."},
+ {d:3,q:"Quante delle 14 esigenze riguardano la cute?",a:["4","2","8","10"],e:"4 per la cute, 8 per le lunghezze."},
+ {d:3,q:"Quante delle 14 esigenze riguardano le lunghezze?",a:["8","4","2","12"],e:"8 per le lunghezze, 4 per la cute."},
+ {d:1,q:"Qual è il profilo Instagram ufficiale del marchio?",a:["nevitaly_official","nevitaly.hair","nev_italia","pettenon_pro"],e:"Instagram e YouTube: nevitaly_official."},
+ {d:3,q:"Quale gamma Nat.Infusion comprende un «Bond Locker»?",a:["Repair Sublime","Color Sublime","Filler Sublime","Curl Sublime"],e:"Repair Sublime: Pre-wash, Shampoo, Mask e Bond Locker."},
+ {d:3,q:"Quale gamma Nat.Infusion comprende una mousse?",a:["Color Sublime","Hydra Source","Blonde Sublime","Repair Sublime"],e:"Color Sublime ha shampoo, conditioner, mask e mousse."},
+ {d:3,q:"Quale gamma Nat.Infusion comprende una «Lotion»?",a:["Filler Sublime","Curl Sublime","Hydra Source","Color Sublime"],e:"Filler Sublime: shampoo, conditioner, mask, leave-in e lotion."},
+ {d:3,q:"Quale gamma Nat.Infusion comprende un «Booster»?",a:["Curl Sublime","Filler Sublime","Blonde Sublime","Hydra Source"],e:"Curl Sublime chiude con il Booster."},
+ {d:3,q:"Quale gamma Nat.Infusion NON ha una maschera?",a:["Blonde Sublime","Hydra Source","Curl Sublime","Color Sublime"],e:"Blonde Sublime ha solo shampoo e conditioner."},
+ {d:3,q:"Quante gamme «Sublime» conta Nat.Infusion?",a:["Cinque","Due","Tre","Otto"],e:"Repair, Color, Blonde, Filler e Curl Sublime, più Hydra Source."},
+ {d:3,q:"Quale gamma Oilisthic. comprende la «Superactive Lotion»?",a:["Scalp Awake","Scalp Respect","Scalp Purity","Scalp Soothing"],e:"Scalp Awake: Cleanser, Energising Lotion, Superactive Lotion e Tonic."},
+ {d:3,q:"Quale gamma Oilisthic. comprende il «Gentle Scrub»?",a:["Scalp Respect","Scalp Awake","Scalp Balance","Scalp Soothing"],e:"Scalp Respect: Gentle Scrub, Cleanser e Peeling."},
+ {d:3,q:"Quale gamma Oilisthic. comprende un «Pre-wash Clay»?",a:["Scalp Balance","Scalp Purity","Scalp Awake","Scalp Respect"],e:"Scalp Balance: Pre-wash Clay e Cleanser."},
+ {d:3,q:"Quale gamma Oilisthic. comprende un «Pre-wash Peeling»?",a:["Scalp Purity","Scalp Balance","Scalp Soothing","Scalp Awake"],e:"Scalp Purity: Pre-wash Peeling e Cleanser."},
+ {d:3,q:"Quanti prodotti elenca la linea Oilisthic.?",a:["14","5","23","9"],e:"Oilisthic. conta 14 prodotti. Nat.Infusion 23, Nev.Style 9."},
+ {d:3,q:"Quanti prodotti elenca la linea Nat.Infusion?",a:["23","14","9","5"],e:"Nat.Infusion conta 23 prodotti."},
+ {d:3,q:"Quanti prodotti elenca la gamma Nev.Style?",a:["9","14","23","3"],e:"Nev.Style conta 9 prodotti."},
+ {d:2,q:"Quali prodotti compongono la linea Shimmer.?",a:["Shampoo, Mask, Fluid e Cream","Solo uno shampoo","Gel, cera e lacca","Polvere e attivatore"],e:"Shimmer. ha quattro prodotti: Shampoo, Mask, Fluid e Cream."}
+);
+Q.jalyd.push(
+ {d:3,q:"Quante nuance conta Color Cream, esclusi i Crazy Colour?",a:["49","16","19","106"],e:"Color Cream: 49 nuance e 6 Crazy Colour."},
+ {d:2,q:"Quanti Crazy Colour ha Color Cream?",a:["6","2","12","20"],e:"Limone, Mandarino, Menta, Miele, Prugna e Uva."},
+ {d:3,q:"Quale di questi NON è un Crazy Colour?",a:["Fragola","Menta","Prugna","Mandarino"],e:"I Crazy Colour sono Limone, Mandarino, Menta, Miele, Prugna e Uva."},
+ {d:3,q:"In che formato è venduto Color & Color?",a:["100 ml","60 ml","250 ml","1000 ml"],e:"Color & Color è in tubo da 100 ml."},
+ {d:3,q:"In che formato è venduto LightON?",a:["60 ml","100 ml","150 ml","500 ml"],e:"LightON è da 60 ml."},
+ {d:3,q:"In che formato è venduto Color Energy?",a:["1000 ml","100 ml","250 ml","60 ml"],e:"Color Energy è in flacone da 1000 ml."},
+ {d:3,q:"In che formato è venduto J The Colour?",a:["2 x 250 ml","2 x 60 ml","100 ml","1000 ml"],e:"J The Colour: 2 x 250 ml. Color Cream: 2 x 60 ml."},
+ {d:3,q:"In che formato è venduto Color Cream?",a:["2 x 60 ml","2 x 250 ml","100 ml","150 ml"],e:"Color Cream: 2 x 60 ml."},
+ {d:3,q:"In che formato sono gli spray Infinity Ré-vive?",a:["150 ml","60 ml","500 ml","1000 ml"],e:"Infinity Ré-vive è uno spray da 150 ml."},
+ {d:3,q:"A che percentuale di perossido corrisponde Color Energy 30 volumi?",a:["9%","3%","6%","12%"],e:"30 volumi corrispondono al 9% di perossido di idrogeno."},
+ {d:2,q:"In quante concentrazioni esiste Color Energy?",a:["Cinque","Due","Tre","Otto"],e:"5, 10, 20, 30 e 40 volumi."},
+ {d:3,q:"Quanti aminoacidi contiene Joinex?",a:["18","3","11","24"],e:"Joinex: proteine vegetali, 18 aminoacidi e acido jaluronico."},
+ {d:3,q:"Che pH ha lo shampoo preparatore Sleek Process?",a:["8.5","5.5","7","3.5"],e:"È uno shampoo alcalinizzante a pH 8.5 che apre le cuticole."},
+ {d:3,q:"Fino a quanti livelli schiarisce Deco Balayage?",a:["7","9","4","5"],e:"Deco Balayage 7, Deco Protect 9."},
+ {d:3,q:"Fino a quanti livelli schiarisce Deco Protect?",a:["9","7","4","6"],e:"Deco Protect schiarisce fino a 9 livelli."},
+ {d:3,q:"Di che colore è la polvere decolorante «dust free» al profumo di mela?",a:["Verde","Celeste","Lilla","Bianca"],e:"Verde alla mela, celeste la extra blonde, lilla alla lavanda la ammonia free."},
+ {d:3,q:"Di che colore è la polvere decolorante «ammonia free» alla lavanda?",a:["Lilla","Verde","Celeste","Rosa"],e:"La polvere lilla profuma di lavanda e ha bassa percentuale di perossido."},
+ {d:3,q:"Da quale cereale arrivano le proteine di Power Blond Blu?",a:["Mais","Riso","Avena","Grano saraceno"],e:"Proteine estratte dal mais ed estratto di aloe."},
+ {d:3,q:"Da cosa arriva il pigmento viola antigiallo di Biocomplex?",a:["Bacche di mirtillo","Violetta","Uva","Barbabietola"],e:"Il pigmento viola delle bacche di mirtillo neutralizza i riflessi gialli."},
+ {d:2,q:"Qual è il pool nutritivo di Biocomplex?",a:["Alga Wakame, Ginseng e Bamboo","Argan, Jojoba e Macadamia","Mela, Lavanda e Aloe","Caviale, Perla e Oro"],e:"Alga Wakame, Ginseng e Bamboo."},
+ {d:3,q:"Cosa contiene il kit Omeogenesi, oltre a shampoo e scrub?",a:["10 lozioni urto e 10 di mantenimento","Una maschera e un olio","5 fiale e un pettine","Due balsami"],e:"1 shampoo, 1 scrub detossinante, 10 lozioni urto e 10 di mantenimento."},
+ {d:3,q:"Quale colore LightON ha il codice 08?",a:["Blu Oceano","Giada","Ametista","Ardesia"],e:"08 è Blu Oceano, 081 Ardesia."},
+ {d:2,q:"Qual è il motto di omeOrganic sul sito?",a:["Simply Natural","Innovation Look","Color, Care & Styling","Pure Italian Hair"],e:"HBS: Innovation Look. Jalyd: Color, Care & Styling. omeOrganic: Simply Natural."},
+ {d:3,q:"Qual è il motto di HBS sul sito?",a:["Innovation Look","Simply Natural","Color, Care & Styling","Best Kept Secret"],e:"HBS: Innovation Look."},
+ {d:2,q:"Dove sono prodotti i prodotti Jalyd?",a:["In Italia","In Francia","In Spagna","In Germania"],e:"Il sito li definisce orgogliosamente Made in Italy."},
+ {d:3,q:"Cosa fa Energy Cream al colore scelto?",a:["Lo addensa senza alterarlo","Lo schiarisce di un tono","Lo scurisce","Lo rende permanente"],e:"È un addensante neutro: bastano poche gocce e la nuance non cambia."},
+ {d:3,q:"In Color Cream la 4/68 è Toffee. Com'è in Color & Color?",a:["Chiodo di Garofano","Caffè","Toffee","Noce"],e:"Stesso codice, nomi diversi nelle due cartelle."},
+ {d:3,q:"Che cosa trasforma Sleek Process nel capello?",a:["Lo stato fibroso elastico in un allineamento lineare","Il colore naturale in biondo","La cute grassa in secca","I ricci in onde più strette"],e:"È un sistema lisciante a base di acido gliossilico."}
+);
+
+
+/* ===== Schede prodotto: a cosa serve ogni prodotto (dai siti cotril.it e nevitaly.com) ===== */
+const PRODINFO = {"cotril":[["Hydra","Hydra Infinity Milk","latte spray tutto in uno che idrata e modella",[]],["Hydra","Hydra Moisturizing Shampoo","shampoo idratante per capelli disidratati",[]],["Hydra","Hydra Moisturizing Mask","maschera idratante per capelli disidratati",[]],["Hydra","Hydra Moisturizing Mousse","mousse idratante per capelli disidratati",[]],["Nutro","Nutro High Nourishing Miracle Shampoo","shampoo ultra-nutriente per capelli secchi e crespi",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro Pre-Wash High Nourishing Butter","burro pre-shampoo per un impacco nutriente anticrespo",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro High Nourishing Miracle Mask","maschera nutriente per capelli secchi e crespi",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro Miracle Potion","lozione nutriente senza risciacquo",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro Overnight High Nourishing Serum","siero nutriente da lasciare in posa durante la notte",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro High Nourishing Miracle Oil","olio nutriente per lunghezze secche",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Regeneration","Regeneration Preparing Shampoo","shampoo preparatore prima del trattamento ricostruttivo",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Shampoo","shampoo riparatore per capelli danneggiati",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Treatment","trattamento riparatore per capelli danneggiati da colore e decolorazione",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Intensive Fluid","fluido ricostruttore intensivo",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Everyday Repairing Dry Serum","siero riparatore secco per l'uso di tutti i giorni",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Mirror Effect Split Ends Spray","spray che sigilla le doppie punte con effetto specchio",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Hair Mist","spray riparatore leggero",["fitocheratina","olio di pesca"]],["Volume","Volume Shampoo Solido","shampoo solido volumizzante per capelli fini",["collagene","carbocisteina","zenzero"]],["Volume","Volume Shampoo","shampoo volumizzante per capelli fini e senza corpo",["collagene","carbocisteina","zenzero"]],["Volume","Volume Conditioner","balsamo volumizzante che non appesantisce",["collagene","carbocisteina","zenzero"]],["Volume","Volume Roots Spray","spray che dà volume alle radici",["collagene","carbocisteina","zenzero"]],["Curl","Curl Shampoo Solido","shampoo solido per capelli ricci e mossi",["estratto di bamboo","burro vegetale"]],["Curl","Curl Shampoo","shampoo per capelli ricci",["estratto di bamboo","burro vegetale"]],["Curl","Curl Conditioner","balsamo per capelli ricci",["estratto di bamboo","burro vegetale"]],["Curl","Curl Spray Ravviva Ricci","spray che ravviva i ricci tra un lavaggio e l'altro",["estratto di bamboo","burro vegetale"]],["Curl","Curl Maschera Monouso","maschera monodose per capelli ricci",["estratto di bamboo","burro vegetale"]],["Colorlife","Colorlife Illuminating and Protective Shampoo","shampoo protettivo e illuminante per capelli colorati",["polimero termo-protettivo","attivo acidificante"]],["Colorlife","Colorlife Multi-Benefit Spray","spray multifunzione senza risciacquo per capelli colorati",["polimero termo-protettivo","attivo acidificante"]],["Colorlife","Colorlife Protective Conditioner","balsamo protettivo per capelli colorati",["polimero termo-protettivo","attivo acidificante"]],["Cool Brunette","Cool Brunette Anti-Orange Shampoo","shampoo anti-arancio per capelli castani",["pigmento blu","estratto di dattero"]],["Cool Brunette","Cool Brunette Anti-Orange Mask","maschera anti-arancio per capelli castani",["pigmento blu","estratto di dattero"]],["Cool Brunette","Cool Brunette Intense Anti-Orange Shampoo","shampoo anti-arancio intenso per castani con forti riflessi caldi",["pigmento blu","estratto di dattero"]],["Cool Brunette","Cool Brunette Intense Anti-Orange Mask","maschera anti-arancio intensa per castani",["pigmento blu","estratto di dattero"]],["Icy Blond","Icy Blond Purple Shampoo","shampoo antigiallo per uso frequente, per un biondo freddo",["estratto di caviale","mirtillo nero"]],["Icy Blond","Icy Blond Extra Purple Shampoo","shampoo antigiallo a pigmento viola extra intenso",["estratto di caviale","mirtillo nero"]],["Icy Blond","Icy Blond Purple Conditioner","balsamo antigiallo dal leggero pigmento viola",["estratto di caviale","mirtillo nero"]],["Icy Blond","Icy Blond Deep Reinforcing Mask","maschera ristrutturante che rinforza i capelli biondi",["estratto di caviale","olio di tsubaki"]],["Icy Blond","Icy Blond Deep Reinforcing Serum","siero rinforzante senza risciacquo per biondi",["estratto di caviale","olio di tsubaki"]],["Icy Blond","Icy Blond Purple Mousse","mousse antigiallo condizionante",["estratto di caviale","mirtillo nero"]],["Freedom","Freedom Hair & Body Cleanser","gel doccia idratante per capelli e corpo, uso frequente",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Hydrating Cream","crema corpo idratante ultra-leggera",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Multi-Action Daily Conditioner","balsamo multiazione per uso frequente",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Multi-Action Daily Leave-in","spray leave-in multiazione per tutti i capelli",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Multi-Action Daily Shampoo","shampoo multiazione per uso frequente",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Refreshing Hair Mist","spray rinfrescante che neutralizza gli odori",["Rice Complex","tè nero","aloe"]],["Beach","Beach Hair & Body Shampoo","shampoo doccia 2 in 1 per capelli e corpo dopo il mare",["alga rossa","acqua di cocco"]],["Beach","Beach After Sun Recovery Mask","maschera riparatrice doposole",["alga rossa","acqua di cocco"]],["Beach","Beach Sun Protective Milk","latte solare che protegge i capelli dal sole",["alga rossa","acqua di cocco"]],["Scalp Care","Balance Sebum Normalizing Scalp Lotion","lozione normalizzante per cute grassa",["germogli di erba medica e di lino"]],["Scalp Care","Balance Sebum Normalizing Shampoo","shampoo normalizzante per cute grassa",["germogli di erba medica e di lino"]],["Scalp Care","Life Anti-Hair Loss Densifying Shampoo","shampoo anticaduta densificante",["germogli di erba medica e di lino"]],["Scalp Care","Life Anti-Hair Loss Intensive Scalp Lotion","lozione intensiva anticaduta",["germogli di erba medica e di lino"]],["Scalp Care","Life Densifying Intensive Scalp Lotion","lozione intensiva densificante",["germogli di erba medica e di lino"]],["Scalp Care","Purity Anti-Dandruff Micro-Peeling","scrub antiforfora per il cuoio capelluto",["germogli di erba medica e di lino"]],["Scalp Care","Purity Purifying Shampoo For Dry Scalp","shampoo purificante antiforfora per cute secca",["germogli di erba medica e di lino"]],["Scalp Care","Purity Purifying Shampoo For Oily Scalp","shampoo purificante antiforfora per cute grassa",["germogli di erba medica e di lino"]],["Scalp Care","Purity Anti-Dandruff Scalp Lotion","lozione antiforfora",["germogli di erba medica e di lino"]],["Scalp Care","Sense Calming Lotion","lozione calmante per cute sensibile",["germogli di erba medica e di lino"]],["Scalp Care","Sense Calming Pre-Shampoo","pre-shampoo per cute sensibile",["germogli di erba medica e di lino"]],["Scalp Care","Sense Calming Shampoo","shampoo calmante per cute sensibile",["germogli di erba medica e di lino"]],["Scalp Care","Sos Scalp Detoxifying Clay","argilla detossinante per il cuoio capelluto",["germogli di erba medica e di lino"]],["Timeless","Timeless Anti-age Shampoo","shampoo anti-age idratante e delicato",["acido ialuronico","proteine di quinoa","bakuchiol"]],["Timeless","Timeless Anti-age Mask","maschera anti-age condizionante",["acido ialuronico","proteine di quinoa","bakuchiol"]],["Timeless","Timeless Anti-age Water","trattamento levigante anti-age",["acido ialuronico","acqua di riso fermentata"]],["Timeless","Timeless Anti-age Elixir","elisir di bellezza anti-age a effetto specchio",["acido ialuronico","bakuchiol"]],["Timeless","Timeless Anti-age Complex","trattamento intensivo anti-age idratante e illuminante",["acido ialuronico","proteine di quinoa"]],["K-Smooth","K-Smooth Pre-Treatment Shampoo","shampoo da usare prima del trattamento lisciante",["cheratina idrolizzata","carbocisteina"]],["K-Smooth","K-Smooth Supreme Keratin Shampoo","shampoo di mantenimento alla cheratina dopo la lisciatura",["cheratina idrolizzata","olio di cocco"]],["K-Smooth","K-Smooth Supreme Keratin Mask","maschera di mantenimento alla cheratina",["cheratina idrolizzata","olio di cocco"]],["K-Smooth","K-Smooth Intense Hydrating Mask","maschera intensiva districante",["cheratina idrolizzata","olio di cocco"]],["K-Smooth","K-Smooth Long Lasting Smoothing Fluid","fluido disciplinante a lunga durata",["cheratina idrolizzata","carbocisteina"]],["K-Smooth","K-Smooth Supreme Serum","siero setificante",["cheratina idrolizzata","olio di cocco"]],["Make Up","Make Up Beige Powder","maschera colorante condizionante dal riflesso beige",["olio di Pequi"]],["Make Up","Make Up Coffee Bronzer","maschera colorante condizionante dal riflesso caffè",["olio di Pequi"]],["Make Up","Make Up Glowy Golden Blonde","maschera colorante condizionante dal riflesso biondo dorato",["olio di Pequi"]],["Make Up","Make Up Purple Blush","maschera colorante condizionante dal riflesso viola",["olio di Pequi"]],["Make Up","Make Up Red Lipstick","maschera colorante condizionante dal riflesso rosso",["olio di Pequi"]],["Make Up","Make Up Shimmer Copper","maschera colorante condizionante dal riflesso ramato",["olio di Pequi"]],["Make Up","Make Up Sunlight Blonde","maschera colorante condizionante dal riflesso biondo luminoso",["olio di Pequi"]],["Prodotti tecnici","Sealer Shampoo","shampoo sigillante dopo il colore: toglie i residui e riporta il pH",["proteine vegetali","filtro solare"]],["Prodotti tecnici","Preparing Shampoo","shampoo che prepara i capelli prima del colore",["complesso di proteine"]],["Prodotti tecnici","Scalp Sealer","miscela sigillante pre-colore che protegge la cute dalla tinta",[]],["Prodotti tecnici","Barrier Cream","crema barriera antimacchia da stendere lungo l'attaccatura prima del colore",["vitamina F"]],["Prodotti tecnici","Stain Remover","smacchiatore che toglie le macchie di colore dalla pelle",[]],["Prodotti tecnici","Equalizer","equalizzatore del pH e della porosità che districa prima del servizio tecnico",["pantenolo","proteine vegetali"]],["Prodotti tecnici","Extreme","leave-in multifunzionale da spruzzare prima della piega",["complesso di proteine","vitamina E"]],["Prodotti tecnici","Densicolor","fluido che addensa la miscela colorante per le tecniche a mano libera",[]],["Prodotti tecnici","Oxycream","ossidante cosmetico in crema per la colorazione",[]],["Colore","Glow One","colorazione permanente con un bilanciato contenuto di ammoniaca",[]],["Colore","Glow Zero","colorazione permanente senza ammoniaca",["proteine di riso"]],["Colore","Glow Tech","colorazione permanente senza resorcina",[]],["Colore","Glow Gel","colorazione gentile demi-permanente 1:1",[]],["Colore","Glow Cream","colorazione tono su tono 1:2",["gomma di guar"]],["Colore","Glow Blast","colorazione a pigmento diretto, pronta all'uso",["olio di Marula","olio di tsubaki"]],["Colore","Soon","colorazione permanente in 10 minuti",["coenzima Q10","olio di argan"]],["Colore","Glow Gentle Preparing Solution","rivelatore 6 volumi da miscelare con Glow Gel",[]],["Colore","Glow Gentle Hair Gloss","gloss che dà lucentezza al colore e ne alleggerisce l'intensità",["olio di camelia","vitamina C"]],["Decolorazioni","Blue Moon","polvere decolorante ad alta schiaritura, fino a 9 livelli",["K-PLEX"]],["Decolorazioni","Sombras","polvere decolorante ultra compatta per la mano libera",["K-PLEX"]],["Decolorazioni","White Pearl","polvere decolorante a schiaritura progressiva e controllata",["RE-PLEX Technology"]],["Wave","Wave","permanente delicata senza ammoniaca",["cisteina"]],["Styling","Absolute","gel extra forte",[]],["Styling","Curl Cream","crema per un riccio definito",[]],["Styling","Dress","fluido modellante",[]],["Styling","Dust","polvere volumizzante",[]],["Styling","Extra Volume","mousse volumizzante e texturizzante",[]],["Styling","Firewall","spray termoprotettore",[]],["Styling","Splash","spray volumizzante leggero, edizione limitata",[]],["Styling","Instant Beauty","leave-in extra condizionante",[]],["Styling","Ocean","spray effetto beach waves",[]],["Styling","Primer","spray preparatore protettivo",[]],["Styling","Revamp","crema per un controllo naturale",[]],["Styling","Shape","mousse a medio controllo",[]],["Styling","Shine","spray lucidante",[]],["Styling","Spaghetti","crema per un liscio perfetto",[]],["Styling","Texture","spray volumizzante",[]],["Styling","Untitled","crema corporizzante",[]],["Styling","Velvet","crema ultra lisciante",[]],["Styling","Yo","prodotto che amplifica i ricci",[]],["Styling","Adrenalin","lacca forte senza gas",[]],["Styling","Gale","lacca extra forte con gas",[]],["Styling","Glue","colla per un fissaggio estremo",[]],["Styling","Oil Non Oil","lozione idratante e texturizzante",[]],["Styling","Red Carpet","crema illuminante protettiva",[]],["Styling","Umbrella","spray anti-umidità",[]],["Styling","Volume (lacca)","lacca naturale senza gas",[]],["Styling","Wind","lacca forte con gas",[]],["Styling","Clay","pasta opaca dal finish naturale",[]],["Styling","Crystal","cera dal finish lucido, edizione limitata",[]],["Styling","Freedom (pasta)","pasta modellante dal finish naturale",[]],["Styling","Helmet","pasta texturizzante dal finish lucido",[]],["Styling","Mat","crema modellante dal finish opaco",[]],["Styling","Mud","argilla modellante dal finish opaco",[]],["Styling","Pomade","cera acquosa dal finish lucido",[]],["Styling","Spider","pasta fibrosa dal finish naturale",[]],["Styling","Work It","crema fibrosa dal finish naturale",[]],["Cura corpo","Bloom","mousse per il corpo che si trasforma in olio setoso",[]],["Accessori","Phon X-Light","asciugacapelli professionale leggero",[]],["Accessori","Phon 3800 D-Power","asciugacapelli professionale potente",[]],["Accessori","Supreme Styler","piastra lisciante",[]],["Accessori","Forbici Ak/06","forbici da taglio con astuccio",[]],["Accessori","Forbici Ck/34","forbici da sfoltimento con astuccio",[]]],"nevitaly":[["Oilisthic.","Scalp Respect Gentle Scrub","scrub delicato per esfoliare la cute prima dello shampoo, ogni 15 giorni",["acido salicilico","acido glicolico","acido sebacico"]],["Oilisthic.","Scalp Respect Cleanser","shampoo per lavaggi frequenti, per ogni tipo di cute e capello",["zinco","vitamina E","acido salicilico"]],["Oilisthic.","Scalp Respect Peeling","peeling pre-shampoo che purifica la cute e ne stimola il rinnovamento",["acido glicolico","acido salicilico","acido sebacico"]],["Oilisthic.","Scalp Awake Cleanser","shampoo delicato per capelli che tendono a cadere, prima dei trattamenti anticaduta",["oli essenziali di menta e pepe nero","pantenolo"]],["Oilisthic.","Scalp Awake Energising Lotion","lozione che previene la caduta stimolando il microcircolo",["oli essenziali di rosmarino, salvia e pepe nero"]],["Oilisthic.","Scalp Awake Superactive Lotion","lozione intensiva contro caduta e diradamento, anche quotidiana",["oli essenziali di salvia, rosmarino e pepe nero"]],["Oilisthic.","Scalp Awake Tonic","tonico energizzante da vaporizzare ogni giorno sui capelli che tendono a cadere",["acido ialuronico","oli essenziali di salvia e rosmarino","pantenolo"]],["Oilisthic.","Scalp Purity Pre-wash Peeling","peeling pre-shampoo purificante per cute impura con forfora",["zinco PCA","oli di jojoba e avocado","oli essenziali di lavanda, melaleuca e rosmarino"]],["Oilisthic.","Scalp Purity Cleanser","shampoo purificante per cute impura o con forfora",["alghe Dulse e Nori","oli essenziali di agrumi"]],["Oilisthic.","Scalp Balance Pre-wash Clay","argilla pre-shampoo che assorbe il sebo della cute grassa",["caolino","oli essenziali di agrumi"]],["Oilisthic.","Scalp Balance Cleanser","shampoo per cute grassa che controlla sebo e odori",["oli essenziali di agrumi"]],["Oilisthic.","Purity & Balance Lotion","lozione purificante per forfora grassa o secca, due volte a settimana",["oli essenziali di mandarino, cedro e limone","camomilla"]],["Oilisthic.","Scalp Soothing Cleanser","shampoo lenitivo per cute sensibile",["oli essenziali di finocchio, camomilla e cipresso"]],["Oilisthic.","Scalp Soothing Tonic","tonico calmante per cute sensibile o stressata",["pepe di Sichuan","camomilla"]],["Precious.","Hair & Body Cleanser","detergente delicato per capelli secchi e sfibrati, che protegge il colore",["avena","mandorla","arancio amaro"]],["Precious.","Protective Oil","olio che protegge lunghezze e punte da sole, sale e cloro",["olio di patchouli","olio di argan","olio di semi di lino"]],["Precious.","Restoring Mask","maschera intensiva che idrata e nutre i capelli secchi e sfibrati",["proteine del grano","melograno"]],["Shimmer.","Shimmer. Shampoo","shampoo nutriente e illuminante per capelli spenti e opachi",["lici","olio di semi di lino","bamboo"]],["Shimmer.","Shimmer. Mask","maschera illuminante per capelli spenti e opachi",["lici","olio di semi di lino","bamboo"]],["Shimmer.","Shimmer. Fluid","fluido che districa e lucida i capelli opachi dopo lo shampoo",["lici","olio di semi di lino","bamboo"]],["Shimmer.","Shimmer. Cream","crema pre-styling anticrespo per capelli spenti",["olio di semi di lino","lici","bamboo"]],["Nev.Blonde","Clay Rapid Lightener","polvere decolorante all'argilla per foil, mano libera e decappaggi, anche su ricci",["Blonde Ialo Builder","caolino"]],["Nev.Blonde","Ice 9 Tones Lightener","polvere decolorante che schiarisce fino a 9 toni, per foil e free hand",["Blonde Ialo Builder","gomma di guar","plex protettivo"]],["Synuosa","Synuosa Waving","liquido ondulante della permanente, per sostegno, volume e movimento",["cisteamina","olio di argan"]],["Synuosa","Synuosa Fixing","neutralizzante che fissa e stabilizza la permanente dopo il Waving",["olio di argan"]],["Nat.Infusion","Hydra Source Shampoo","shampoo idratante per ogni tipo di capello, anche colorato, che ridona elasticità",["acqua di riso fermentata","tè nero"]],["Nat.Infusion","Hydra Source Mask","maschera idratante per lunghezze e punte di ogni tipo di capello",["olio di marula","tè nero"]],["Nat.Infusion","Hydra Source Leave-in","spray senza risciacquo che idrata e disciplina ogni giorno",["olio di marula","tè nero","aloe vera"]],["Nat.Infusion","Repair Sublime Pre-wash","trattamento pre-shampoo che ripara e fortifica i capelli danneggiati",["proteine del pisello","acqua di riso fermentata","tè verde"]],["Nat.Infusion","Repair Sublime Shampoo","shampoo ristrutturante che rinforza e ripara i capelli danneggiati",["proteine del pisello","acqua di riso fermentata","tè verde"]],["Nat.Infusion","Repair Sublime Mask","maschera che nutre e rinforza i capelli danneggiati",["burro di cocco e karitè","proteine del pisello","tè verde"]],["Nat.Infusion","Repair Sublime Bond Locker","trattamento prima dell'asciugatura che districa, fortifica e leviga i capelli danneggiati",["proteine del pisello","acqua di riso fermentata","tè verde"]],["Nat.Infusion","Color Sublime Shampoo","shampoo delicato che ravviva il colore dei capelli colorati",["vite rossa","tè nero"]],["Nat.Infusion","Color Sublime Conditioner","balsamo che districa i capelli colorati e ne ravviva il colore senza appesantire",["olio di nocciolo di ciliegia","tè nero"]],["Nat.Infusion","Color Sublime Mask","maschera che nutre a fondo i capelli colorati e ne preserva la lucentezza",["olio di nocciolo di ciliegia","tè nero"]],["Nat.Infusion","Color Sublime Mousse","mousse che idrata i capelli colorati e previene sbiadimento e crespo",["olio di nocciolo di ciliegia","tè nero"]],["Nat.Infusion","Blonde Sublime Shampoo","shampoo antigiallo per capelli biondi, decolorati, grigi o bianchi",["pigmento viola","tè nero","mirtillo"]],["Nat.Infusion","Blonde Sublime Conditioner","balsamo che neutralizza i riflessi indesiderati e nutre i biondi",["acido ialuronico","olio di jojoba","tè nero"]],["Nat.Infusion","Filler Sublime Shampoo","shampoo rimpolpante per capelli fini o sfibrati, senza appesantire",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Conditioner","balsamo che dà corpo e lucentezza ai capelli fini o sfibrati",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Mask","maschera che nutre e rimpolpa i capelli fini o sfibrati",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Leave-in","spray senza risciacquo che rimpolpa i capelli fini",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Lotion","lozione da spruzzare prima dell'asciugatura per dare corpo ai capelli fini",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Curl Sublime Shampoo","shampoo per ricci e mossi che mantiene l'idratazione",["olio di babassu","fico","proteine della soia"]],["Nat.Infusion","Curl Sublime Conditioner","balsamo che idrata e definisce ricci e mossi, riducendo il crespo",["olio di babassu","fico","proteine della soia"]],["Nat.Infusion","Curl Sublime Mask","maschera nutriente che districa e definisce ricci e mossi",["olio di babassu","fico","proteine della soia"]],["Nat.Infusion","Curl Sublime Leave-in","fluido senza risciacquo che definisce ricci e onde e controlla il crespo",["olio di babassu","proteine della soia","zenzero"]],["Nat.Infusion","Curl Sublime Booster","siero da vaporizzare che ravviva il riccio, anche su capelli asciutti",["olio di babassu","fico","proteine della soia"]],["Nev.Style","Nutricare Oil","olio che nutre e protegge le lunghezze da calore, umidità e inquinamento",["olio di camomilla","olio di nocciolo di albicocca"]],["Nev.Style","Flawless Spray","spray lisciante e termoprotettore da usare prima della piastra",["acido gliossilico","castagna idrolizzata"]],["Nev.Style","Primer Beauty","crema pre-styling anticrespo che protegge dal calore",["gomma di guar"]],["Nev.Style","Lifting-up Spray","spray che dà volume leggero alle radici e tenuta alla piega",["quercia marina","tè verde","vite rossa"]],["Nev.Style","Volume Style Mousse","mousse volumizzante da applicare sui capelli umidi prima dell'asciugatura",["olio di ricino idrogenato"]],["Nev.Style","Ever Fixing","lacca dalla tenuta plasmabile da vaporizzare dopo l'asciugatura",["amminoacidi","oli essenziali di bergamotto e limone"]],["Nev.Style","Fixing Hairspray","lacca a tenuta duratura che dà volume alle radici senza residui",["quercia marina","vite rossa"]],["Nev.Style","Shaping Gel","gel a tenuta forte per modellare e definire",["olio di ricino idrogenato","olio di semi di cotone"]],["Nev.Style","Water Wax","cera all'acqua dal finish lucido e lunga tenuta",["olio di ricino idrogenato","olio di cedro"]],["Nev.Oxydant","Nev.Oxydant 5 VOL","attivatore in crema per tono su tono, ripigmentazione e copertura dei bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 10 VOL","attivatore in crema 10 volumi per colorazione e copertura dei bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 20 VOL","attivatore in crema 20 volumi per tonalizzare e coprire i bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 30 VOL","attivatore in crema 30 volumi per colorazione e copertura dei bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 40 VOL","attivatore in crema 40 volumi, il più forte della gamma",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]]]};
+(function(){
+  const GENERIC=["Prodotti tecnici","Colore","Decolorazioni","Styling","Accessori","Cura corpo"];
+  for(const b in PRODINFO){
+    const byLine={};
+    for(const [L,n,f,att] of PRODINFO[b]) (byLine[L]=byLine[L]||[]).push([n,f,"",att]);
+    for(const L in byLine){
+      let line=DB[b].lines.find(x=>x.n===L);
+      if(!line){line={n:L};DB[b].lines.push(line)}
+      if(GENERIC.includes(L)) line.g=1;
+      line.p=byLine[L].map(p=>{ if(line.g||DB[b].lines.some(x=>x.n===p[0]&&x!==line)) p[2]="x"; return p; });
+      const stem=L.toLowerCase().replace(/[._]/g,"");
+      if(!line.g&&line.p.every(p=>p[0].toLowerCase().replace(/[._]/g,"").startsWith(stem))) line.rev=1;
+    }
+  }
+})();
+
+/* ===== Generatore ===== */
+const PTYPES=["shampoo","balsamo","maschera","pre-shampoo","lozione","tonico","scrub","peeling","spray","siero","olio","crema","mousse","lacca","gel","cera","pasta","argilla","polvere","colorazione","attivatore","fluido","latte","leave-in","forbici","asciugacapelli","piastra"];
+const ptype = f => { const w=f.toLowerCase(); return PTYPES.find(t=>w.startsWith(t)) || PTYPES.find(t=>w.includes(t)) || "altro"; };
+const hsh = s => {let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h};
+const cap = s => s.replace(/^(«?)(.)/,(m,a,b)=>a+b.toUpperCase());
+const hp = (k,arr) => arr[hsh(k)%arr.length];
+function buildAll(){
+  const out=[], seenIds=new Set();
+  const allP = b => DB[b].lines.flatMap(L=>(L.p||[]).map(p=>({n:p[0],f:p[1]||null,fl:p[2]||"",att:p[3]||[],L})));
+  const prodNames = {}; BRANDS.forEach(b=>prodNames[b]=allP(b).map(p=>p.n));
+  const add=(b,t,key,s,d,q,right,pool,e,ex,vf)=>{
+    const P=[...new Set(pool)].filter(x=>x!==right&&!(ex||[]).includes(x));
+    if(P.length<(vf?1:3)) return;
+    const id=hsh(b+"|"+t+"|"+key).toString(36);
+    if(seenIds.has(id)) return; seenIds.add(id);
+    out.push({id,b,t,s,d,q,right,pool:P,e,vf:!!vf});
+  };
+  const VF=(b,t,key,s,d,stmt,truth,e)=>add(b,t,key,s,d,"Vero o falso: "+stmt,truth?"Vero":"Falso",["Vero","Falso"],e,[],1);
+  for(const b of BRANDS){
+    const B=DB[b], lab=B.label, lines=B.lines, P=allP(b);
+    const lineNames=lines.map(L=>L.n), descL=lines.filter(L=>L.desc), ingL=lines.filter(L=>L.ing), fragL=lines.filter(L=>L.frag);
+    const others=BRANDS.filter(x=>x!==b);
+    const foreignLines=others.flatMap(o=>DB[o].lines.filter(L=>!L.g).map(L=>L.n)).filter(n=>!lineNames.includes(n));
+    const foreignProds=others.flatMap(o=>allP(o).filter(p=>!p.fl.includes("k")).map(p=>p.n)).filter(n=>!prodNames[b].includes(n));
+    const nonrev=P.filter(p=>!p.L.rev&&!p.fl.includes("x"));
+    const withF=P.filter(p=>p.f), fCount={}; withF.forEach(p=>fCount[p.f]=(fCount[p.f]||0)+1);
+    const allIng=[...new Set(ingL.flatMap(L=>L.ing))];
+    for(const L of lines){
+      if(!L.g) add(b,"KL",L.n,L.n,1,`Quale di queste linee è di ${lab}?`,L.n,foreignLines,`${L.n} è una linea ${lab}.`);
+      if(L.desc){
+        add(b,"A",L.n,L.n,2,`Quale linea ${lab} è «${L.desc}»?`,L.n,lineNames,`${L.n}: ${L.desc}.`);
+        add(b,"B",L.n,L.n,2,`Come si può descrivere ${L.n} di ${lab}?`,cap(L.desc),descL.map(x=>cap(x.desc)),`${L.n}: ${L.desc}.`);
+        VF(b,"VA",L.n,L.n,1,`${L.n} è «${L.desc}».`,true,`Esatto: ${L.n} è ${L.desc}.`);
+        const O=hp(L.n,descL.filter(x=>x!==L)); if(O) VF(b,"VB",L.n,L.n,2,`${O.n} è «${L.desc}».`,false,`Quella è ${L.n}. ${O.n} è ${O.desc}.`);
+      }
+      if(L.frag) add(b,"R",L.n,L.n,3,`Quale linea ${lab} ha una profumazione con ${L.frag}?`,L.n,fragL.map(x=>x.n),`${L.n}: ${L.frag}.`);
+      for(const ing of (L.ing||[])){
+        const holders=ingL.filter(x=>x.ing.includes(ing));
+        add(b,"D",L.n+ing,L.n,3,`Quale di questi è tra gli attivi di ${L.n}?`,cap(ing),allIng.map(cap),`${L.n} contiene ${ing}.`,L.ing.map(cap));
+        if(holders.length===1) add(b,"C",ing,L.n,3,`Quale linea ${lab} ha tra gli attivi «${ing}»?`,L.n,ingL.map(x=>x.n),`${cap(ing)} è tra gli attivi di ${L.n}.`);
+        VF(b,"VC",L.n+ing,L.n,2,`«${ing}» è tra gli attivi di ${L.n}.`,true,`Esatto, ${L.n} contiene ${ing}.`);
+        const O=hp(L.n+ing,ingL.filter(x=>!x.ing.includes(ing)));
+        if(O&&holders[0]===L) VF(b,"VD",ing,L.n,2,`«${ing}» è tra gli attivi di ${O.n}.`,false,`È tra gli attivi di ${holders.map(x=>x.n).join(" e ")}.`);
+      }
+    }
+    for(const p of P){
+      const L=p.L, isNR=nonrev.includes(p);
+      if(!p.fl.includes("k")&&!others.some(o=>prodNames[o].includes(p.n)))
+        add(b,"K",p.n,L.n,1,`Quale di questi è un prodotto ${lab}?`,p.n,foreignProds,`${p.n} è ${lab}, linea ${L.n}.`);
+      if(isNR){
+        const short=p.n.replace(" (famiglia di nuance)","");
+        add(b,"H",p.n,L.n,2,`A quale linea ${lab} appartiene «${p.n}»?`,L.n,lineNames,`${short} fa parte di ${L.n}.`);
+        add(b,"I",p.n,L.n,2,`Quale di questi fa parte della linea ${L.n}?`,p.n,nonrev.filter(x=>x.L!==L).map(x=>x.n),`${short} fa parte di ${L.n}.`);
+        const big=lines.filter(X=>X!==L&&nonrev.filter(x=>x.L===X).length>=3);
+        if(big.length){const X=hp("J"+p.n,big);add(b,"J",p.n,L.n,3,`Quale di questi NON fa parte della linea ${X.n}?`,p.n,nonrev.filter(x=>x.L===X).map(x=>x.n),`${short} è della linea ${L.n}.`)}
+        const sibs=nonrev.filter(x=>x.L===L);
+        if(sibs.length>=2){const sib=sibs[(sibs.indexOf(p)+1)%sibs.length];add(b,"P",p.n,L.n,2,`Quale di questi è della stessa linea di «${p.n}»?`,sib.n,nonrev.filter(x=>x.L!==L).map(x=>x.n),`Entrambi fanno parte di ${L.n}.`)}
+        VF(b,"VH",p.n,L.n,1,`«${p.n}» fa parte della linea ${L.n}.`,true,`Esatto, è della linea ${L.n}.`);
+        const O=hp("VI"+p.n,lines.filter(X=>X!==L&&!X.g)); VF(b,"VI",p.n,L.n,1,`«${p.n}» fa parte della linea ${O.n}.`,false,`${short} è della linea ${L.n}.`);
+      }
+      if(p.f){
+        const same=withF.filter(x=>x.L===L&&x!==p);
+        if(fCount[p.f]===1) add(b,"F",p.n,L.n,3,`Quale prodotto ${lab} è «${p.f}»?`,p.n,(same.length>=3?same:withF).map(x=>x.n),`${p.n} (${L.n}): ${p.f}.`);
+        if(PRODINFO[b]){
+          const ty=ptype(p.f), others=withF.filter(x=>x!==p&&x.f!==p.f);
+          const sameT=others.filter(x=>ptype(x.f)===ty), diffT=others.filter(x=>ptype(x.f)!==ty);
+          const q=`A cosa serve «${p.n}» di ${lab}?`, e=`${p.n}${L.g?"":` (${L.n})`}: ${p.f}.`;
+          add(b,"U1",p.n,L.n,1,q,cap(p.f),diffT.map(x=>cap(x.f)),e);
+          add(b,"U2",p.n,L.n,2,q,cap(p.f),others.map(x=>cap(x.f)),e);
+          add(b,"U3",p.n,L.n,3,q,cap(p.f),(sameT.length>=3?sameT:others).map(x=>cap(x.f)),e);
+          if(p.att.length){
+            const mine=p.att.map(cap), pool=[...new Set(withF.filter(x=>x.att&&x.att.length).flatMap(x=>x.att.map(cap)))].filter(a=>!mine.includes(a));
+            add(b,"UA",p.n,L.n,3,`Quale di questi attivi contiene «${p.n}» di ${lab}?`,hp("UA"+p.n,mine),pool,`${p.n} contiene: ${p.att.join(", ")}.`);
+          }
+        } else add(b,"G",p.n,L.n,2,`Che cos'è «${p.n}» di ${lab}?`,cap(p.f),(same.length>=3?same:withF).map(x=>cap(x.f)),`${p.n} (${L.n}): ${p.f}.`);
+        VF(b,"VF",p.n,L.n,2,`«${p.n}» è descritto come «${p.f}».`,true,`Esatto: ${p.f}.`);
+        const O=hp("VG"+p.n,withF.filter(x=>x.f!==p.f)); VF(b,"VG",p.n,L.n,2,`«${p.n}» è descritto come «${O.f}».`,false,`${p.n} è: ${p.f}. Quella descrizione è di ${O.n}.`);
+      }
+    }
+    const pals=B.pal||[], palNames=pals.map(x=>x.n);
+    for(const pal of pals){
+      const names=pal.s.map(x=>x[1]), codes=pal.s.map(x=>x[0]);
+      for(const [code,name] of pal.s){
+        const easy=/(\/0|N)$/.test(code)?2:3, key=pal.n+code;
+        add(b,"S1",key,pal.n,easy,`Nella cartella ${pal.n}, che nuance è la «${code}»?`,name,names,`${pal.n} ${code}: ${name}.`);
+        if(names.filter(x=>x===name).length===1) add(b,"S2",key,pal.n,3,`Nella cartella ${pal.n}, qual è il codice di «${name}»?`,code,codes,`${pal.n} ${code}: ${name}.`);
+        VF(b,"VS",key,pal.n,2,`nella cartella ${pal.n} la «${code}» è ${name}.`,true,`Esatto: ${code} è ${name}.`);
+        const O=hp("VT"+key,pal.s.filter(x=>x[1]!==name)); VF(b,"VT",key,pal.n,2,`nella cartella ${pal.n} la «${code}» è ${O[1]}.`,false,`La ${code} è ${name}. ${O[1]} è la ${O[0]}.`);
+        if(pal.all||(pal.d||[]).includes(code)){
+          add(b,"S4",key,pal.n,2,`A quale colorazione ${lab} appartiene la nuance «${code} ${name}»?`,pal.n,palNames,`${code} ${name} è nella cartella ${pal.n}.`);
+          const OP=hp("VU"+key,pals.filter(x=>x!==pal&&x.s.length&&!x.s.some(y=>y[0]===code)));
+          if(OP) VF(b,"VU",key,pal.n,2,`la nuance «${code} ${name}» è nella cartella ${OP.n}.`,false,`È nella cartella ${pal.n}.`);
+        }
+      }
+      for(const x of (pal.x||[])){
+        if(!pal.nox) add(b,"S5",x,pal.n,2,`A quale colorazione ${lab} appartiene «${x}»?`,pal.n,palNames,`${x} fa parte di ${pal.n}.`);
+        add(b,"K",x,pal.n,1,`Quale di questi è un prodotto ${lab}?`,x,foreignProds,`${x} è ${lab}.`);
+      }
+    }
+    Q[b].forEach(x=>add(b,"X",x.q,"fatti",x.d,x.q,x.a[0],x.a.slice(1),x.e));
+  }
+  return out;
+}
+const BANK = buildAll();
+
+/* ===== Algoritmo anti-ripetizione =====
+   Per ogni domanda ricordo: quante volte è uscita, in quale partita, se l'ultima risposta era giusta.
+   Ordine di scelta: 1) mai viste  2) sbagliate l'ultima volta (dopo almeno una partita di pausa)  3) viste da più tempo.
+   In ogni partita: al massimo 2 domande dello stesso tipo e mai due sulla stessa linea, quando possibile. */
+let MEM = {r:0,s:{}};
+try{const m=JSON.parse(localStorage.getItem("giochimarchi-memoria")||"null"); if(m&&m.s) MEM=m}catch(e){}
+const saveMem = () => {try{localStorage.setItem("giochimarchi-memoria",JSON.stringify(MEM))}catch(e){}};
+const mark = (id,ok) => {const m=MEM.s[id]||[0,0,1]; MEM.s[id]=[m[0]+1,MEM.r,ok?1:0]; saveMem()};
+const bankOf = topic => topic==="mix" ? BANK : BANK.filter(x=>x.b===topic);
+const seenCount = topic => bankOf(topic).filter(x=>MEM.s[x.id]).length;
+function pickQuestions(topic,n){
+  MEM.r++; saveMem();
+  const l=LEVELS[level].n, all=bankOf(topic);
+  let cand=all.filter(x=>x.d===l);
+  if(cand.length<n*2) cand=all.filter(x=>Math.abs(x.d-l)<=1);
+  cand=shuffle(cand);
+  const fresh=cand.filter(x=>!MEM.s[x.id]);
+  const wrong=cand.filter(x=>{const m=MEM.s[x.id];return m&&!m[2]&&MEM.r-m[1]>1});
+  const old=cand.filter(x=>MEM.s[x.id]&&!wrong.includes(x)).sort((a,b)=>MEM.s[a.id][1]-MEM.s[b.id][1]).slice(0,n*4);
+  const chosen=[], tCount={}, subj=new Set(), bCount={};
+  const capB=topic==="mix"?Math.ceil(n/BRANDS.length):n;
+  const capT=x=>(x.vf||x.t==="K"||x.t==="KL")?1:x.t[0]==="U"?3:2;
+  for(const tier of [fresh,wrong,old]){
+    for(const pass of [0,1,2]){
+      for(const x of tier){
+        if(chosen.length>=n) break;
+        if(chosen.includes(x)) continue;
+        if(pass<2&&(tCount[x.t]||0)>=capT(x)) continue;
+        if(pass<1&&(subj.has(x.b+x.s)||(bCount[x.b]||0)>=capB)) continue;
+        chosen.push(x); tCount[x.t]=(tCount[x.t]||0)+1; subj.add(x.b+x.s); bCount[x.b]=(bCount[x.b]||0)+1;
+      }
+    }
+  }
+  return shuffle(chosen);
+}
+function materialize(x,nOpts){
+  const wrong=x.vf?x.pool:shuffle(x.pool).slice(0,nOpts-1);
+  const opts=x.vf?["Vero","Falso"]:shuffle([x.right,...wrong]);
+  return {id:x.id,q:x.q,e:x.e,from:DB[x.b].label,opts,right:opts.indexOf(x.right)};
+}
+
+
+const stop = () => {clearInterval(tick);cancelAnimationFrame(raf);V=null;lock=false};
+
+function begin(topic){
+  stop();
+  const g=S.game, L=LEVELS[level];
+  if(QUIZLIKE.includes(g)){
+    const queue = pickQuestions(topic,g==="duel"?10:ROUND).map(x=>materialize(x,L.opts));
+    S = {screen:"play",game:g,topic,queue,i:0,score:0,streak:0,maxStreak:0,res:[],wrong:[],picked:null,left:L.secs,secs:L.secs,lives:3,scores:[0,0]};
+  } else if(g==="lampo"){
+    const seen=x=>MEM.s[x.id]?1:0;
+    LP = shuffle(bankOf(topic).filter(x=>x.vf&&(L.n>1||x.d===1))).sort((a,b)=>seen(a)-seen(b));
+    S = {screen:"play",game:g,topic,n:0,ok:0,score:0,wrong:[],flash:null,last:"",total:L.lt,pen:L.pen,dl:Date.now()+L.lt*1000};
+  } else if(g==="coppie"){
+    const ps = byLevel(poolOf(PAIRS,topic),L.pairs,o=>o.x[2]);
+    const cards = shuffle(ps.flatMap(({x},n)=>[{p:n,t:x[0],term:1},{p:n,t:x[1],term:0}]));
+    S = {screen:"play",game:g,topic,cards,pairs:L.pairs,up:[],done:[],moves:0,t0:Date.now()};
+  } else if(g==="parola"){
+    const words = byLevel(poolOf(WORDS,topic),5,o=>o.x[2]).map(({x,from})=>({w:x[0],h:x[1],from}));
+    S = {screen:"play",game:g,topic,words,i:0,score:0,res:[],guess:[],err:0,maxErr:L.err,over:null};
+  } else {
+    S = {screen:"play",game:g,topic,score:0,lives:3,hits:0,speed:L.speed,target:topic==="mix"?pick(BRANDS):topic};
+  }
+  S.level=level;
+  render();
+}
+function finish(score,stats,ratio,verdict,perfect){
+  stop();
+  score=Math.round(score*LEVELS[S.level].mult);
+  if(S.game!=="duel") saveBest(S.game,S.topic,S.level,score);
+  if(perfect){const m=METALS[S.level];TOK[m]++;try{localStorage.setItem(METAL_KEY[m],TOK[m])}catch(e){}}
+  S = {screen:perfect?"prize":"end",perfect:!!perfect,game:S.game,topic:S.topic,level:S.level,score,stats,ratio,verdict:verdict||"",wrong:(S.wrong||[]).slice(0,6),res:S.game==="quiz"?S.res:null};
+  if(perfect){
+    S.win={code:codiceVittoria(),token:METALS[S.level],gioco:GAMES[S.game].name,marchio:TOPICS[S.topic].name,livello:LEVELS[S.level].name,punti:score,device:DEVICE,nome:PROFILO.nome,salone:PROFILO.salone,citta:PROFILO.citta};
+    registra({...S.win});
+  }
+  render();
+  if(perfect) celebrate();
+}
+
+
+
+/* ===== Registro delle vittorie su Google Fogli =====
+   Incolla tra le virgolette il link dell'App web di Google Apps Script (finisce con /exec). */
+const REGISTRO_URL = "https://script.google.com/macros/s/AKfycbxrmgyu4l3tan6A3XQ-zIKMLGy3NRGkKIg0IfM_gKKWXRKa0HplIK-77nuTV6tO15o1/exec";
+const DEVICE=(()=>{try{let d=localStorage.getItem("giochimarchi-dev");if(!d){d=Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem("giochimarchi-dev",d)}return d}catch(e){return "NONSALVATO"}})();
+let PROFILO={nome:"",salone:"",citta:""};
+try{Object.assign(PROFILO,JSON.parse(localStorage.getItem("giochimarchi-profilo")||"{}"))}catch(e){}
+const coda=()=>{try{return JSON.parse(localStorage.getItem("giochimarchi-coda")||"[]")}catch(e){return []}};
+const salvaCoda=q=>{try{localStorage.setItem("giochimarchi-coda",JSON.stringify(q.slice(-50)))}catch(e){}};
+let invioInCorso=false;
+async function svuotaCoda(){
+  if(!REGISTRO_URL||invioInCorso) return;
+  invioInCorso=true;
+  try{
+    for(const r of coda()){
+      try{
+        await fetch(REGISTRO_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r)});
+        salvaCoda(coda().filter(x=>!(x.code===r.code&&x.v===r.v)));
+      }catch(e){ break; }
+    }
+  } finally { invioInCorso=false; }
+}
+function registra(rec){
+  rec.v=Date.now();
+  salvaCoda(coda().filter(x=>x.code!==rec.code).concat([rec]));
+  svuotaCoda();
+}
+function codiceVittoria(){
+  const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";
+  for(let i=0;i<8;i++) s+=c[Math.floor(Math.random()*c.length)];
+  return s;
+}
+function regFormHTML(){
+  const w=S.win; if(!w) return "";
+  const fatto=!!(w.nome);
+  const v=k=>esc(PROFILO[k]||"");
+  if(fatto&&!S.editReg) return `<div class="reg done"><p class="eyebrow">Vittoria registrata</p><p><b>${esc(w.nome)}</b>${w.salone?` · ${esc(w.salone)}`:""}${w.citta?` · ${esc(w.citta)}`:""}</p><p class="regcode">Codice vittoria <b>${w.code}</b></p><button class="link plain" id="reg-edit" type="button">Modifica i dati</button></div>`;
+  return `<form class="reg" id="regform" novalidate><p class="eyebrow">Registra la tua vittoria</p>
+    <label for="rg-nome">Nome e cognome</label><input id="rg-nome" name="nome" autocomplete="name" maxlength="60" value="${v("nome")}" required>
+    <label for="rg-salone">Salone</label><input id="rg-salone" name="salone" autocomplete="organization" maxlength="80" value="${v("salone")}">
+    <label for="rg-citta">Città</label><input id="rg-citta" name="citta" autocomplete="address-level2" maxlength="40" value="${v("citta")}">
+    <p class="regerr" id="rg-err" role="alert"></p>
+    <button class="cta" type="submit">Registra la vittoria</button>
+    <p class="regcode">Codice vittoria <b>${w.code}</b>: conservalo per ritirare il premio.</p></form>`;
+}
+
+/* ===== Premio: token 3D di bronzo, argento e oro con il logo Ryan Cosmesi ===== */
+const LOGO="data:image/png;base64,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";
+document.documentElement.style.setProperty("--logo",`url("${LOGO}")`);
+const METALS={facile:"bronzo",media:"argento",difficile:"oro"};
+const METAL_NAME={bronzo:"di bronzo",argento:"d'argento",oro:"d'oro"};
+const METAL_KEY={oro:"giochimarchi-token",argento:"giochimarchi-token-argento",bronzo:"giochimarchi-token-bronzo"};
+const METAL_CONF={oro:["#fff3c0","#f7d468","#e3ad2c","#c98f17","#fbe08a","#ffffff"],argento:["#ffffff","#eef1f5","#c3c9d2","#8a929e","#dfe4ea","#aab1bb"],bronzo:["#ffe2c4","#f0b27a","#c97a3c","#8e4f1f","#f5c08e","#ffffff"]};
+const TOK={oro:0,argento:0,bronzo:0};
+for(const m in TOK){try{TOK[m]=+localStorage.getItem(METAL_KEY[m])||0}catch(e){}}
+let confRaf=0;
+function faceHTML(cls){
+  return `<div class="face ${cls}"><div class="logo"><i class="hl"></i><i class="dk"></i></div></div>`;
+}
+function coinHTML(metal,D,T,N,ring){
+  const w=(Math.PI*D/N+1.2).toFixed(2), lv=Object.keys(METALS).find(k=>METALS[k]===metal).toUpperCase();
+  const edge=Array.from({length:N},(_,i)=>`<b class="edge" style="--w:${w}px;transform:rotateZ(${(i*360/N).toFixed(2)}deg) translateY(-${D/2-0.5}px) rotateX(90deg)"></b>`).join("");
+  const css=`<div class="tilt m-${metal}"><div class="coin" style="--d:${D}px;--t:${T}px">${edge}${faceHTML("front","")}${faceHTML("back","")}</div></div>`;
+  return `<div class="c3d" data-metal="${metal}" data-size="${Math.round(D*1.12)}" data-spin="${D>100?5:4.5}" data-phase="${({bronzo:0,argento:.33,oro:.66})[metal]}" style="--s:${Math.round(D*1.12)}px">${css}</div>`;
+}
+function tokenHTML(metal){
+  return `<div class="stage" role="img" aria-label="Token ${METAL_NAME[metal]} Ryan Cosmesi che gira"><div class="rays"></div>${coinHTML(metal,240,20,44,true)}<div class="cshadow"></div></div>`;
+}
+function tkcardHTML(){
+  const tot=TOK.oro+TOK.argento+TOK.bronzo;
+  const slot=(m,label)=>`<div class="tkslot m-${m}${TOK[m]?"":" zero"}"><div class="tkcoin" aria-hidden="true">${coinHTML(m,60,6,24,false)}</div><b>×${TOK[m]}</b><small>${label}</small></div>`;
+  return `<div class="tkcard enter"><div class="tkhead"><div><p class="tkeye">La tua collezione</p><p class="tktitle">I tuoi token</p></div></div>
+    <div class="tkrow">${slot("bronzo","Facile")}${slot("argento","Media")}${slot("oro","Difficile")}</div>
+    <p class="tksub">${tot?"Ogni partita senza errori ne aggiunge uno.":"Zero errori per vincerli: bronzo a Facile, argento a Media, oro a Difficile."}</p></div>`;
+}
+function prizeView(){
+  const metal=METALS[S.level], lv=LEVELS[S.level].name;
+  const next={bronzo:"Prova il livello Media per il token d'argento.",argento:"Prova il livello Difficile per il token d'oro.",oro:"Il premio più alto del gioco."}[metal];
+  return `<div class="m-${metal}"><div class="prize-glow"></div><canvas id="confetti"></canvas>
+  <div class="prize enter"><p class="eyebrow">${GAMES[S.game].name} · ${TOPICS[S.topic].name} · ${lv}</p>
+  ${tokenHTML(metal)}
+  <h1 class="goldtxt">Complimenti!</h1>
+  <h2>Hai vinto il token ${METAL_NAME[metal]}.</h2>
+  <p class="lead">Tutto giusto al livello ${lv}. Token ${METAL_NAME[metal]} vinti finora: <b>${TOK[metal]}</b>. ${next}</p>
+  ${regFormHTML()}
+  <div class="row"><button class="cta" id="seeres">Vedi il risultato</button><button class="cta ghost" id="again">Rigioca</button></div></div></div>`;
+}
+function celebrate(){
+  const metal=METALS[S.level];
+  if(sound){
+    try{
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime;
+      const notes=metal==="oro"?[[523,0],[659,.12],[784,.24],[1047,.36],[1319,.52]]:metal==="argento"?[[523,0],[659,.12],[784,.24],[1047,.4]]:[[523,0],[659,.14],[784,.3]];
+      notes.forEach(([f,d],k)=>{
+        const o=AC.createOscillator(),gn=AC.createGain(); o.type="triangle"; o.frequency.value=f;
+        gn.gain.setValueAtTime(.0001,t+d); gn.gain.exponentialRampToValueAtTime(.2,t+d+.02); gn.gain.exponentialRampToValueAtTime(.0001,t+d+(k===notes.length-1?.9:.3));
+        o.connect(gn); gn.connect(AC.destination); o.start(t+d); o.stop(t+d+1);
+      });
+    }catch(e){}
+    [0,140,280].forEach(ms=>setTimeout(()=>{try{haptic(true)}catch(e){}},ms));
+  }
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv=document.getElementById("confetti"); if(!cv) return;
+  const ctx=cv.getContext("2d"), dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=cv.width=innerWidth*dpr, H=cv.height=innerHeight*dpr;
+  const cols=METAL_CONF[metal];
+  const P=Array.from({length:150},()=>({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*2.2*dpr,vy:(2+Math.random()*3)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:(5+Math.random()*7)*dpr,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  cancelAnimationFrame(confRaf);
+  const loop=now=>{
+    if(!document.body.contains(cv)) return;
+    const el=now-t0; ctx.clearRect(0,0,W,H); ctx.globalAlpha=Math.max(0,Math.min(1,(5200-el)/900));
+    for(const q of P){
+      q.x+=q.vx; q.y+=q.vy; q.vy+=.03*dpr; q.r+=q.vr;
+      ctx.save(); ctx.translate(q.x,q.y); ctx.rotate(q.r); ctx.fillStyle=q.c;
+      ctx.fillRect(-q.s/2,-q.s/4,q.s,q.s/2*Math.abs(Math.cos(q.r*2))+1); ctx.restore();
+    }
+    if(el<5200) confRaf=requestAnimationFrame(loop); else ctx.clearRect(0,0,W,H);
+  };
+  confRaf=requestAnimationFrame(loop);
+}
+
+/* Quiz, Sopravvivenza, Sfida a due */
+function answer(n){
+  if(S.picked!==null) return;
+  clearInterval(tick);
+  const cur=S.queue[S.i], ok=n===cur.right, g=S.game;
+  S.picked=n;
+  if(ok){S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);S.gain=100+Math.round(S.left/S.secs*50)+(g!=="duel"&&S.streak>=3?25:0)}
+  else{S.streak=0;S.gain=0;S.wrong.push([cur.q,cur.opts[cur.right]]);if(g==="surv")S.lives--}
+  if(g==="duel") S.scores[S.i%2]+=S.gain; else S.score+=S.gain;
+  S.res.push(ok); mark(cur.id,ok); fx(ok); render();
+}
+function nextQ(){
+  const g=S.game, r=S.res.filter(Boolean).length;
+  if(g==="surv"){
+    if(S.lives<=0) return finish(S.score,[[r,"Giuste"],[S.maxStreak,"Serie migliore"]],Math.min(1,r/20));
+    if(S.i+1>=S.queue.length) S.queue=S.queue.concat(pickQuestions(S.topic,ROUND).map(x=>materialize(x,LEVELS[S.level].opts)));
+    S.secs=Math.max(6,LEVELS[S.level].secs-Math.floor(r/4)*2);
+  } else if(S.i+1>=S.queue.length){
+    if(g==="duel"){const [a,b]=S.scores.map(x=>Math.round(x*LEVELS[S.level].mult));return finish(Math.max(...S.scores),[[fmt(a),"Giocatore 1"],[fmt(b),"Giocatore 2"]],1,a===b?"Pareggio. Serve la rivincita.":`Vince Giocatore ${a>b?1:2}.`)}
+    return finish(S.score,[[r+"/"+S.queue.length,"Giuste"],[S.maxStreak,"Serie migliore"]],r/S.queue.length,"",r===S.queue.length);
+  }
+  S.i++;S.picked=null;S.left=S.secs;render();
+}
+function quizView(){
+  const c=S.queue[S.i], done=S.picked!==null, ok=done&&S.picked===c.right, g=S.game, who=S.i%2+1;
+  const sw = g==="surv"
+    ? `<div class="target"><span class="eyebrow">Vite rimaste</span><div class="lives">${[0,1,2].map(n=>`<i class="${n<S.lives?"":"off"}"></i>`).join("")}</div></div>`
+    : `<div class="swatches">${S.queue.map((_,n)=>`<i class="${n<S.res.length?(S.res[n]?"ok":"ko"):(n===S.i?"now":"")}${g==="duel"?" p"+(n%2+1):""}"></i>`).join("")}</div>`;
+  const turn = g==="duel" ? `<p class="turn p${who}">Tocca a Giocatore ${who}</p>` : "";
+  const label = g==="surv" ? `Domanda ${S.i+1} · ${Math.round(S.secs)} secondi` : `Domanda ${S.i+1} di ${S.queue.length}`;
+  const last = g==="surv" ? S.lives<=0 : S.i+1>=S.queue.length;
+  const nextLabel = last ? "Vedi il risultato" : g==="duel" ? `Passa il telefono a Giocatore ${who%2+1}` : "Prossima domanda";
+  const opts=c.opts.map((o,n)=>{let cl="opt";if(done){if(n===c.right)cl+=" ok";else if(n===S.picked)cl+=" ko";else cl+=" dim"}return `<button class="${cl}" data-opt="${n}" ${done?"disabled":""}><span class="k">${"abcd"[n]}</span><span>${esc(o)}</span></button>`}).join("");
+  const fb=done?`<div class="fb ${ok?"ok":"ko"}"><strong>${ok?`Esatto, +${S.gain}`:(S.picked===-1?"Tempo scaduto":"Non è questa")}</strong><span>${esc(c.e)}</span></div><button class="cta" id="next">${nextLabel}</button>`:"";
+  return `<div class="row">${sw}<div class="timer"><span id="tbar"></span></div></div>${turn}
+  <div class="row ${done?"":"enter"}"><p class="eyebrow">${esc(c.from)} · ${label}</p><h2>${esc(c.q)}</h2></div>
+  <div class="opts">${opts}</div>${fb}`;
+}
+
+/* Vero o Falso lampo */
+function lampoAnswer(v){
+  const cur=LP[S.n]; if(!cur) return;
+  const ok=cur.right===v; S.n++; S.flash=ok;
+  if(ok){S.ok++;S.score+=100}
+  else{S.dl-=S.pen*1000;S.last=cur.e;S.wrong.push([cap(cur.q.replace("Vero o falso: ","")),cur.right])}
+  mark(cur.id,ok); fx(ok);
+  if(S.n>=LP.length) return lampoEnd();
+  render();
+}
+const lampoEnd = () => finish(S.score,[[S.ok,"Giuste"],[S.n-S.ok,"Sbagliate"]],Math.min(1,S.ok/25),"",S.n>=10&&S.ok===S.n);
+function lampoView(){
+  const cur=LP[S.n];
+  const msg = S.flash===false ? `<strong class="bad">Sbagliato, −${S.pen} secondi.</strong> ${esc(S.last)}` : S.flash ? `<strong class="good">Giusto, +100.</strong>` : `Ogni errore costa ${S.pen} secondi.`;
+  return `<div class="timer"><span id="tbar"></span></div>
+  <div class="row"><p class="eyebrow">${DB[cur.b].label} · Vero o falso?</p><h2 class="stmt">${esc(cap(cur.q.replace("Vero o falso: ","")))}</h2></div>
+  <div class="vf"><button class="vfb t" data-vf="Vero">Vero</button><button class="vfb f" data-vf="Falso">Falso</button></div>
+  <p class="note">${msg}</p>`;
+}
+
+/* Coppie */
+function flip(n){
+  if(lock||S.up.includes(n)||S.done.includes(S.cards[n].p)) return;
+  S.up.push(n);
+  if(S.up.length===2){
+    S.moves++;
+    const [a,b]=S.up.map(i=>S.cards[i]);
+    if(a.p===b.p){
+      S.done.push(a.p);S.up=[];fx(true);
+      if(S.done.length===S.pairs){
+        render();
+        const secs=Math.round((Date.now()-S.t0)/1000), pairs=S.pairs, score=Math.max(50,pairs*120-(S.moves-pairs)*30-secs*2), moves=S.moves;
+        lock=true;setTimeout(()=>finish(score,[[moves,"Mosse"],[secs+"s","Tempo"]],pairs/moves),700);
+        return;
+      }
+    } else {lock=true;setTimeout(()=>{lock=false;if(S.game==="coppie"&&S.screen==="play"){S.up=[];render()}},900)}
+  }
+  render();
+}
+function coppieView(){
+  return `<div class="row"><p class="eyebrow">${TOPICS[S.topic].name} · Coppie trovate ${S.done.length} di ${S.pairs}</p><h2>Abbina ogni nome alla sua funzione</h2></div>
+  <div class="mem c${S.pairs===6?3:4}">${S.cards.map((c,n)=>{const d=S.done.includes(c.p),u=d||S.up.includes(n);return `<button class="mc${u?" up":""}${d?" done":""}${c.term?" term":""}" data-card="${n}" aria-label="${u?esc(c.t):"Carta coperta"}">${u?esc(c.t):""}</button>`}).join("")}</div>`;
+}
+
+/* Parola segreta */
+const letters = w => [...new Set(w.replace(/[^A-Z]/g,""))];
+function guess(l){
+  if(S.over!==null||S.guess.includes(l)) return;
+  const w=S.words[S.i].w;
+  S.guess.push(l);
+  if(!w.includes(l)) S.err++;
+  if(letters(w).every(x=>S.guess.includes(x))){S.over=true;S.gain=100+(S.maxErr-S.err)*10;S.score+=S.gain;S.res.push(true);fx(true)}
+  else if(S.err>=S.maxErr){S.over=false;S.res.push(false);fx(false)}
+  render();
+}
+function nextW(){
+  if(S.i+1>=S.words.length){const r=S.res.filter(Boolean).length;finish(S.score,[[r+"/"+S.words.length,"Indovinate"]],r/S.words.length,"",r===S.words.length)}
+  else{S.i++;S.guess=[];S.err=0;S.over=null;render()}
+}
+function parolaView(){
+  const c=S.words[S.i], done=S.over!==null;
+  const sw=S.words.map((_,n)=>`<i class="${n<S.res.length?(S.res[n]?"ok":"ko"):(n===S.i?"now":"")}"></i>`).join("");
+  const word=[...c.w].map(ch=>ch===" "?`<span class="sp"></span>`:!/[A-Z]/.test(ch)?`<span class="sp">${ch}</span>`:`<span class="${done&&!S.guess.includes(ch)?"miss":""}">${S.guess.includes(ch)||done?ch:""}</span>`).join("");
+  const keys="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l=>{const used=S.guess.includes(l);return `<button data-key="${l}" class="${used?(c.w.includes(l)?"hit":"no"):""}" ${used||done?"disabled":""}>${l}</button>`}).join("");
+  const lives=Array.from({length:S.maxErr},(_,n)=>`<i class="${n<S.maxErr-S.err?"":"off"}"></i>`).join("");
+  const fb=done?`<div class="fb ${S.over?"ok":"ko"}"><strong>${S.over?`Trovata, +${S.gain}`:"Tentativi finiti"}</strong><span>${S.over?"":"La parola era "+esc(c.w)+"."}</span></div><button class="cta" id="next">${S.i+1>=S.words.length?"Vedi il risultato":"Prossima parola"}</button>`:`<div class="keys">${keys}</div>`;
+  return `<div class="swatches">${sw}</div>
+  <div class="row"><p class="eyebrow">${esc(c.from)} · Parola ${S.i+1} di ${S.words.length}</p><h2>${esc(c.h)}</h2></div>
+  <div class="target"><span class="eyebrow">Errori concessi</span><div class="lives">${lives}</div></div>
+  <div class="word">${word}</div>${fb}`;
+}
+
+/* Al volo */
+function voloView(){
+  return `<div class="target"><h2>Tocca solo <em id="vtarget">${TOPICS[S.target].name}</em></h2><div class="lives" id="vlives"></div></div>
+  <div class="timer"><span id="tbar"></span></div>
+  <div class="arena" id="arena"></div>
+  <p class="note">Nome giusto: 10 punti. Nome di un altro marchio: perdi una vita.${S.topic==="mix"?" Il marchio da prendere cambia durante la partita.":""}</p>`;
+}
+function voloStart(){
+  const arena=document.getElementById("arena"), bar=document.getElementById("tbar"), livesEl=document.getElementById("vlives"), scoreEl=document.getElementById("score"), targetEl=document.getElementById("vtarget");
+  const drawLives=()=>{livesEl.innerHTML=Array.from({length:3},(_,n)=>`<i class="${n<S.lives?"":"off"}"></i>`).join("")};
+  drawLives();
+  V={items:[],t0:performance.now(),last:performance.now(),nextSpawn:0,nextSwap:9000};
+  const spawn=()=>{
+    const good=Math.random()<0.55, brand=good?S.target:pick(BRANDS.filter(b=>b!==S.target));
+    const el=document.createElement("button");
+    el.className="drop";el.textContent=pick(namesFor(brand));arena.appendChild(el);
+    const it={el,brand,y:-44,x:Math.random()*Math.max(0,arena.clientWidth-el.offsetWidth-8)+4,dead:false};
+    el.style.transform=`translate(${it.x}px,${it.y}px)`;
+    V.items.push(it);
+  };
+  arena.addEventListener("pointerdown",e=>{
+    const el=e.target.closest(".drop"); if(!el||!V) return;
+    const it=V.items.find(i=>i.el===el); if(!it||it.dead) return;
+    it.dead=true;
+    fx(it.brand===S.target);
+    if(it.brand===S.target){S.score+=10;S.hits++;el.classList.add("ok")}
+    else{S.lives--;el.classList.add("ko");arena.classList.add("flash");setTimeout(()=>arena.classList.remove("flash"),250);drawLives()}
+    scoreEl.textContent=S.score;
+    setTimeout(()=>el.remove(),220);
+  });
+  const loop=now=>{
+    if(!V) return;
+    const el=now-V.t0, dt=Math.min(50,now-V.last)/1000; V.last=now;
+    const left=VOLO_TIME-el/1000, speed=(70+el/1000*2.6)*S.speed;
+    bar.style.transform=`scaleX(${Math.max(0,left/VOLO_TIME)})`;
+    if(el>=V.nextSpawn){spawn();V.nextSpawn=el+Math.max(520,1050-el/1000*11)/S.speed}
+    if(S.topic==="mix"&&el>=V.nextSwap){S.target=pick(BRANDS.filter(b=>b!==S.target));targetEl.textContent=TOPICS[S.target].name;V.nextSwap=el+9000}
+    V.items=V.items.filter(it=>{
+      if(it.dead) return false;
+      it.y+=speed*dt;
+      if(it.y>arena.clientHeight){it.el.remove();return false}
+      it.el.style.transform=`translate(${it.x}px,${it.y}px)`;return true;
+    });
+    if(left<=0||S.lives<=0){finish(S.score,[[S.hits,"Presi"],[S.lives,"Vite rimaste"]],Math.min(1,S.hits/22),"",S.lives===3&&S.hits>=15);return}
+    raf=requestAnimationFrame(loop);
+  };
+  raf=requestAnimationFrame(loop);
+}
+
+/* Schermate comuni */
+function home(){
+  return `<div class="row enter"><p class="eyebrow">7 mini giochi · 3 livelli di difficoltà</p>
+  <h1>Giochi dei <em>Marchi</em></h1>
+  <p class="lead">Scegli un gioco, poi l'argomento. Linee e prodotti di Nevitaly, Cotril e Jalyd.</p>
+  </div>
+  ${tkcardHTML()}
+  <div class="topics enter">${Object.keys(GAMES).map((k,n)=>`<button class="topic game" data-game="${k}"><span class="num">${n+1}</span><span class="t"><span class="name">${GAMES[k].name}</span><span class="sub">${GAMES[k].sub}</span></span><span class="best">Gioca</span></button>`).join("")}</div>
+  <p class="note"><button class="link plain" id="snd">Suoni e vibrazione: ${sound?"attivi":"spenti"}</button></p>`;
+}
+function topics(){
+  const g=S.game;
+  return `<div class="bar"><button class="link" id="home">Cambia gioco</button></div>
+  <div class="row enter"><p class="eyebrow">${GAMES[g].name} · Difficoltà</p>
+  <div class="seg">${Object.keys(LEVELS).map(k=>`<button data-level="${k}" aria-pressed="${k===level}">${LEVELS[k].name}</button>`).join("")}</div>
+  <p class="sub2">${LEVELS[level].sub}. Punteggio ×${String(LEVELS[level].mult).replace(".",",")}</p></div>
+  <div class="row"><h2>Scegli l'argomento</h2></div>
+  <div class="topics enter">${Object.keys(TOPICS).map(k=>{const t=TOPICS[k],b=best(g,k);return `<button class="topic" data-topic="${k}" style="--g:${t.g}"><span class="strand"></span><span class="t"><span class="name">${t.name}</span><span class="sub">${BANKGAMES.includes(g)?`${fmt(seenCount(k))} viste su ${fmt(bankOf(k).length)} domande`:t.sub}</span></span>${b&&g!=="duel"?`<span class="best">Record<b>${fmt(b)}</b></span>`:`<span class="best">Gioca</span>`}</button>`}).join("")}</div>
+  ${BANKGAMES.includes(g)?`<p class="note">Ogni partita pesca prima le domande che non hai mai visto, poi quelle che avevi sbagliato. <button class="link plain" id="forget">Azzera la memoria delle domande</button></p>`:""}`;
+}
+function play(){
+  const g=S.game;
+  const body = QUIZLIKE.includes(g)?quizView():g==="lampo"?lampoView():g==="coppie"?coppieView():g==="parola"?parolaView():voloView();
+  const right = g==="coppie"?`${S.moves} mosse`:g==="duel"?`${S.scores[0]} – ${S.scores[1]}`:(S.score||0);
+  const chip = (g==="quiz"||g==="surv")&&S.streak>=2?`<span class="chip">Serie di ${S.streak}</span>`:"";
+  return `<div class="bar"><button class="link" id="quit">Esci</button><span class="barR">${chip}<span class="score" id="score">${right}</span></span></div>${body}`;
+}
+function end(){
+  const r=S.ratio, g=S.game, rec=best(g,S.topic,S.level);
+  const verdict=S.verdict||(r>=1?"Percorso netto. Da formatore.":r>=0.75?"Ottima mano. Conosci bene il catalogo.":r>=0.5?"Buona base. Un altro giro e ci sei.":"C'è da ripassare. Riprova subito.");
+  const stats=g==="duel"?S.stats:[...S.stats,[fmt(Math.max(rec,S.score)),"Record"]];
+  const review=S.wrong&&S.wrong.length?`<div class="review"><p class="eyebrow">Da ripassare</p>${S.wrong.map(w=>`<p><span>${esc(w[0])}</span><b>${esc(w[1])}</b></p>`).join("")}</div>`:"";
+  return `<div class="row enter"><p class="eyebrow">${GAMES[g].name} · ${TOPICS[S.topic].name} · ${LEVELS[S.level].name}</p>${g==="duel"?"":`<div class="big">${fmt(S.score)}</div>`}<h2 class="${g==="duel"?"win":""}">${verdict}</h2></div>
+  ${S.res?`<div class="swatches">${S.res.map(x=>`<i class="${x?"ok":"ko"}"></i>`).join("")}</div>`:""}
+  <div class="stats" style="grid-template-columns:repeat(${stats.length},1fr)">${stats.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")}</div>
+  <div class="row"><button class="cta" id="again">${g==="duel"?"Rivincita":"Rigioca"}</button><button class="cta ghost" id="quit">Scegli un altro argomento</button><button class="cta ghost" id="home">Scegli un altro gioco</button></div>${review}`;
+}
+
+function render(){
+  clearInterval(tick);
+  if(S.screen!=="prize") cancelAnimationFrame(confRaf);
+  app.innerHTML = S.screen==="home"?home():S.screen==="topics"?topics():S.screen==="prize"?prizeView():S.screen==="play"?play():end();
+  setTimeout(()=>window.mountCoins&&window.mountCoins(),0);
+  if(S.screen!=="play") return;
+  const bar=document.getElementById("tbar");
+  if(QUIZLIKE.includes(S.game)){
+    if(S.picked===null){
+      deadline=Date.now()+S.left*1000;
+      tick=setInterval(()=>{
+        S.left=Math.max(0,(deadline-Date.now())/1000);
+        bar.style.transform=`scaleX(${S.left/S.secs})`;
+        bar.parentNode.classList.toggle("low",S.left<5);
+        if(S.left<=0) answer(-1);
+      },100);
+    } else bar.style.transform=`scaleX(${S.left/S.secs})`;
+  } else if(S.game==="lampo"){
+    const step=()=>{const left=(S.dl-Date.now())/1000;bar.style.transform=`scaleX(${Math.max(0,Math.min(1,left/S.total))})`;bar.parentNode.classList.toggle("low",left<10);if(left<=0)lampoEnd()};
+    step(); if(S.screen==="play") tick=setInterval(step,100);
+  } else if(S.game==="volo"&&!V) voloStart();
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const d=b.dataset;
+  if(d.game){S={screen:"topics",game:d.game};render()}
+  else if(d.level){level=d.level;try{localStorage.setItem("giochimarchi-livello",level)}catch(e){}render()}
+  else if(d.topic) begin(d.topic);
+  else if(d.opt!==undefined) answer(+d.opt);
+  else if(d.vf) lampoAnswer(d.vf);
+  else if(b.id==="snd"){sound=!sound;try{localStorage.setItem("giochimarchi-suoni",sound?"si":"no")}catch(e){}if(sound)fx(true);render()}
+  else if(d.card!==undefined) flip(+d.card);
+  else if(d.key) guess(d.key);
+  else if(b.id==="next") QUIZLIKE.includes(S.game)?nextQ():nextW();
+  else if(b.id==="again") begin(S.topic);
+  else if(b.id==="seeres"){S.screen="end";render()}
+  else if(b.id==="reg-edit"){S.editReg=true;const r=document.querySelector(".reg");if(r){r.outerHTML=regFormHTML();document.getElementById("rg-nome")?.focus()}}
+  else if(b.id==="forget"){MEM={r:0,s:{}};saveMem();render()}
+  else if(b.id==="quit"){stop();S={screen:"topics",game:S.game};render()}
+  else if(b.id==="home"){stop();S={screen:"home"};render()}
+});
+app.addEventListener("submit",e=>{
+  if(e.target.id!=="regform"||!S.win) return;
+  e.preventDefault();
+  const f=e.target, val=k=>f.elements[k].value.trim();
+  const nome=val("nome"), salone=val("salone"), citta=val("citta");
+  if(nome.length<2){document.getElementById("rg-err").textContent="Scrivi nome e cognome per registrare la vittoria.";f.elements.nome.focus();return}
+  PROFILO={nome,salone,citta};
+  try{localStorage.setItem("giochimarchi-profilo",JSON.stringify(PROFILO))}catch(err){}
+  Object.assign(S.win,PROFILO); S.editReg=false;
+  registra({...S.win});
+  f.outerHTML=regFormHTML();
+});
+document.addEventListener("keydown",e=>{
+  if(S.screen==="play"&&S.game==="parola"&&/^[a-zA-Z]$/.test(e.key)) guess(e.key.toUpperCase());
+});
+svuotaCoda();
+window.addEventListener("online",svuotaCoda);
+function start(data){ if(data&&data.screen&&(data.screen!=="play"&&data.screen!=="end"||data.level&&(data.screen==="end"?data.wrong:data.game==="parola"||data.wrong))) S=data; render(); }
+window.claude?.hot?.snapshot?.(()=>S.screen==="play"&&!["quiz","surv","duel","parola"].includes(S.game)?{screen:"topics",game:S.game}:S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+/* Token 3D vero (WebGL): bordo bombato e smussato, zigrinatura sul fianco, un solo logo in rilievo per faccia.
+   Un unico motore 3D disegna tutti i token della pagina; se la libreria non si carica resta la versione CSS. */
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const METAL3D={
+  oro:{c:0xf3c24f,rough:.2,edge:0xe0ad3a},
+  argento:{c:0xe9edf3,rough:.18,edge:0xcfd5de},
+  bronzo:{c:0xcf8650,rough:.26,edge:0xb8703e}
+};
+const BUF=560, live=new Set();
+let R=null, scene=null, cam=null, coins={}, ready=false;
+
+function loadLogo(){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=LOGO})}
+function buildMaps(img){
+  const S=1024;
+  const L=document.createElement("canvas");L.width=L.height=S;
+  const l=L.getContext("2d"), w=S*.66, h=w*img.height/img.width;
+  l.drawImage(img,(S-w)/2,(S-h)/2,w,h);
+  l.globalCompositeOperation="source-in";l.fillStyle="#fff";l.fillRect(0,0,S,S);
+  const bump=document.createElement("canvas");bump.width=bump.height=S;
+  const b=bump.getContext("2d");b.fillStyle="#000";b.fillRect(0,0,S,S);
+  const canBlur=typeof b.filter==="string";
+  if(canBlur){b.filter="blur(5px)";b.drawImage(L,0,0);b.filter="blur(2px)";b.drawImage(L,0,0);b.filter="none";b.globalAlpha=.55;b.drawImage(L,0,0)}
+  else{for(const [r,a] of [[6,.12],[4,.18],[2,.3],[0,.8]]){b.globalAlpha=a;for(let k=0;k<12;k++){const an=k*Math.PI/6;b.drawImage(L,Math.cos(an)*r,Math.sin(an)*r)}}}
+  b.globalAlpha=1;
+  // colore: campo leggermente più profondo, ombra morbida sotto il rilievo, lettere più chiare
+  const col=document.createElement("canvas");col.width=col.height=S;
+  const c=col.getContext("2d");c.fillStyle="rgb(214,214,214)";c.fillRect(0,0,S,S);
+  const D=document.createElement("canvas");D.width=D.height=S;const d=D.getContext("2d");
+  d.drawImage(L,0,0);d.globalCompositeOperation="source-in";d.fillStyle="rgb(70,70,70)";d.fillRect(0,0,S,S);
+  if(canBlur){c.filter="blur(6px)";c.globalAlpha=.75;c.drawImage(D,5,8);c.filter="none";c.globalAlpha=1}
+  else{c.globalAlpha=.35;for(let k=0;k<6;k++)c.drawImage(D,3+k,5+k);c.globalAlpha=1}
+  const Wt=document.createElement("canvas");Wt.width=Wt.height=S;const wt=Wt.getContext("2d");
+  wt.drawImage(L,0,0);wt.globalCompositeOperation="source-in";wt.fillStyle="#fff";wt.fillRect(0,0,S,S);
+  c.drawImage(Wt,0,0);
+  c.strokeStyle="#fff";c.lineWidth=8;c.beginPath();c.arc(S/2,S/2,S*.455,0,Math.PI*2);c.stroke();
+  b.strokeStyle="rgba(255,255,255,.45)";b.lineWidth=14;b.beginPath();b.arc(S/2,S/2,S*.455,0,Math.PI*2);b.stroke();
+  b.strokeStyle="#fff";b.lineWidth=6;b.beginPath();b.arc(S/2,S/2,S*.455,0,Math.PI*2);b.stroke();
+  const rg=document.createElement("canvas");rg.width=rg.height=S;
+  const r=rg.getContext("2d");r.fillStyle="rgb(40,40,40)";r.fillRect(0,0,S,S);
+  const T=document.createElement("canvas");T.width=T.height=S;const t=T.getContext("2d");
+  t.drawImage(L,0,0);t.globalCompositeOperation="source-in";t.fillStyle="rgb(150,150,150)";t.fillRect(0,0,S,S);
+  r.drawImage(T,0,0);
+  r.strokeStyle="rgb(120,120,120)";r.lineWidth=10;r.beginPath();r.arc(S/2,S/2,S*.455,0,Math.PI*2);r.stroke();
+  const z=document.createElement("canvas");z.width=64;z.height=8;
+  const zc=z.getContext("2d"), gr=zc.createLinearGradient(0,0,64,0);
+  gr.addColorStop(0,"#000");gr.addColorStop(.5,"#fff");gr.addColorStop(1,"#000");
+  zc.fillStyle=gr;zc.fillRect(0,0,64,8);
+  return {bump,rough:rg,reed:z,col};
+}
+function profile(){
+  const P=[], q=(a,c,e,n)=>{for(let i=1;i<=n;i++){const k=i/n,u=1-k;P.push(new THREE.Vector2(u*u*a[0]+2*u*k*c[0]+k*k*e[0],u*u*a[1]+2*u*k*c[1]+k*k*e[1]))}};
+  P.push(new THREE.Vector2(1,.055));
+  q([1,.055],[1,.112],[.94,.115],10);      // spigolo esterno arrotondato
+  q([.94,.115],[.885,.118],[.86,.098],8);  // cima del bordo, bombata
+  q([.86,.098],[.845,.07],[.80,.06],8);    // discesa verso il campo
+  P.push(new THREE.Vector2(.5,.058),new THREE.Vector2(0,.058));
+  const bottom=P.slice().reverse().map(v=>new THREE.Vector2(v.x,-v.y));
+  return bottom.concat(P);
+}
+function init(maps){
+  R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
+  R.setPixelRatio(1);R.setSize(BUF,BUF,false);
+  R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+  R.setClearColor(0x000000,0);
+  scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(R);
+  scene.environment=pm.fromScene(new RoomEnvironment(R),.04).texture;
+  cam=new THREE.PerspectiveCamera(26,1,.1,30);cam.position.set(0,0,5.2);
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(2.5,3,4);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xfff1d6,.6);fill.position.set(-3,-1,2);scene.add(fill);
+  const tex=(c,rep)=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();if(rep){t.wrapS=THREE.RepeatWrapping;t.repeat.set(rep,1)}return t};
+  const bumpT=tex(maps.bump), roughT=tex(maps.rough), reedT=tex(maps.reed,90), colT=tex(maps.col); colT.colorSpace=THREE.SRGBColorSpace;
+  const lathe=new THREE.LatheGeometry(profile(),160);lathe.rotateX(Math.PI/2);
+  const edge=new THREE.CylinderGeometry(1.004,1.004,.11,200,1,true);edge.rotateX(Math.PI/2);
+  const disc=new THREE.CircleGeometry(.8,128);
+  for(const m in METAL3D){
+    const M=METAL3D[m];
+    const body=new THREE.MeshStandardMaterial({color:M.c,metalness:1,roughness:M.rough});
+    const faceMat=new THREE.MeshStandardMaterial({color:M.c,map:colT,metalness:1,roughness:1,roughnessMap:roughT,bumpMap:bumpT,bumpScale:5});
+    const edgeMat=new THREE.MeshStandardMaterial({color:M.edge,metalness:1,roughness:.3,bumpMap:reedT,bumpScale:3});
+    const coin=new THREE.Group();
+    coin.add(new THREE.Mesh(lathe,body),new THREE.Mesh(edge,edgeMat));
+    const front=new THREE.Mesh(disc,faceMat);front.position.z=.0595;
+    const back=new THREE.Mesh(disc,faceMat);back.rotation.y=Math.PI;back.position.z=-.0595;
+    coin.add(front,back);
+    const tilt=new THREE.Group();tilt.rotation.x=.16;tilt.add(coin);tilt.visible=false;scene.add(tilt);
+    coins[m]={tilt,coin,faceMat,edgeMat};
+  }
+}
+function mount(el){
+  const size=+el.dataset.size||240, dpr=Math.min(2,window.devicePixelRatio||1), px=Math.min(BUF,Math.round(size*dpr));
+  const cv=document.createElement("canvas");cv.width=cv.height=px;cv.className="c3dcanvas";cv.setAttribute("aria-hidden","true");
+  el.appendChild(cv);el.classList.add("on");
+  live.add({el,cv,ctx:cv.getContext("2d"),px,metal:el.dataset.metal||"oro",big:size>120,spin:+el.dataset.spin||5,phase:+el.dataset.phase||0,
+    reduce:matchMedia("(prefers-reduced-motion: reduce)").matches,paused:false,angle:0,last:0});
+}
+function loop(now){
+  for(const c of live){
+    if(!c.cv.isConnected){live.delete(c);continue}
+    const dt=c.last?Math.min(.1,(now-c.last)/1000):0; c.last=now;
+    if(!c.paused) c.angle = c.reduce ? Math.sin(now/1000*.8+c.phase*6)*.5 : c.angle+dt*Math.PI*2/c.spin;
+    const k=coins[c.metal]; if(!k) continue;
+    for(const m in coins) coins[m].tilt.visible=(m===c.metal);
+    k.coin.rotation.y=c.angle+(c.reduce?0:c.phase*Math.PI*2);
+    k.faceMat.bumpScale=c.big?5:2.2; k.edgeMat.bumpScale=c.big?3:1.2;
+    R.setViewport(0,0,c.px,c.px); R.setScissor(0,0,c.px,c.px); R.setScissorTest(true);
+    R.render(scene,cam);
+    c.ctx.clearRect(0,0,c.px,c.px);
+    c.ctx.drawImage(R.domElement,0,BUF-c.px,c.px,c.px,0,0,c.px,c.px);
+  }
+  requestAnimationFrame(loop);
+}
+window.mountCoins=()=>{if(ready)document.querySelectorAll(".c3d:not(.on)").forEach(mount)};
+window.coinPause=p=>{for(const c of live) if(c.el.closest(".prize")) c.paused=p};
+window.coinSpeed=s=>{for(const c of live) if(c.el.closest(".prize")) c.spin=s};
+loadLogo().then(img=>{init(buildMaps(img));ready=true;window.mountCoins();requestAnimationFrame(loop)}).catch(e=>console.warn("Token 3D non disponibile",e));
+</script>
+</body>
+</html>
