@@ -98,6 +98,47 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .seg button{background:none;border:0;border-radius:999px;padding:11px 6px;font-weight:700;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--pink);color:#fff}
 .sub2{font-size:.85rem;color:var(--muted)}
+.seg.n5{grid-template-columns:repeat(5,1fr)}
+main.wide{max-width:980px}
+.qrbox{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:22px;align-items:center}
+.qrbox .qr{background:#fff;border-radius:18px;padding:10px;aspect-ratio:1}
+.qrbox .qr svg{width:100%;height:100%;display:block}
+.code{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:.08em;color:var(--accent);font-variant-numeric:tabular-nums}
+.url{word-break:break-all;color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem}
+.chips span.off{opacity:.4}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bars>div{display:grid;grid-template-columns:30px 1fr 40px;gap:12px;align-items:center}
+.bars>div>div{display:flex;flex-direction:column;gap:5px;font-size:1.05rem}
+.bars i{height:14px;border-radius:999px;background:var(--line);display:block;overflow:hidden}
+.bars i b{display:block;height:100%;background:var(--muted);border-radius:999px}
+.bars .ok i b{background:var(--good)}
+.bars span{font-family:var(--display);font-weight:800;font-size:.8rem;background:var(--aqua);color:var(--deep);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.bars small{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pbig{font-size:4.5rem;line-height:1;text-align:center}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pans button{min-height:120px;border-radius:18px;border:0;padding:12px;font-weight:700;font-size:1rem;color:#14112a;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;box-shadow:0 5px 0 var(--deep)}
+.pans button b{font-family:var(--display);font-size:1.6rem}
+.pans.two button{min-height:150px}
+.inp{width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font:inherit;font-size:1.05rem}
+.inp:focus{outline:none;border-color:var(--accent)}
+@media (max-width:640px){.qrbox{grid-template-columns:1fr}.qrbox .qr{max-width:260px;margin:0 auto;width:100%}}
+
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.board div{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}
+.board small{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.board b{font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.aulaq h2{font-size:clamp(1.4rem,3.2vw,2.4rem);line-height:1.2}
+.aulaq .opt{font-size:clamp(1rem,2vw,1.35rem);min-height:64px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.teams button{border:2px solid var(--line);background:var(--card);border-left:8px solid var(--tc);border-radius:14px;padding:14px 10px;font-weight:700;color:var(--ink);text-align:left}
+.teams button[aria-pressed="true"]{background:var(--tc);color:#14112a;border-color:var(--tc)}
+.podium{display:flex;flex-direction:column;gap:8px}
+.podium div{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--tc);border-radius:16px;padding:12px 14px}
+.podium div:first-child{border-color:var(--accent);border-left-color:var(--tc);box-shadow:0 0 0 3px rgba(255,203,46,.25)}
+.podium span{font-family:var(--display);font-weight:800;font-size:1.3rem;width:30px}
+.podium p{flex:1;font-weight:700}.podium b{font-family:var(--display);font-size:1.2rem;font-variant-numeric:tabular-nums}
 /* Coppie */
 .mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mem.c4{grid-template-columns:repeat(4,1fr);gap:7px}
@@ -222,14 +263,15 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <script>
 const GAMES = {
   quiz:{name:"Quiz", sub:"8 domande a tempo, sempre diverse"},
-  coppie:{name:"Coppie", sub:"Gira le carte e abbina nome e funzione"},
+  consulenza:{name:"Consulenza al banco", sub:"Leggi il caso della cliente e scegli il prodotto giusto"},
   parola:{name:"Parola segreta", sub:"Indovina il nome lettera per lettera"},
   volo:{name:"Al volo", sub:"Tocca solo i nomi del marchio giusto"},
   surv:{name:"Sopravvivenza", sub:"Tre vite, domande senza fine, tempo che cala"},
   lampo:{name:"Vero o Falso lampo", sub:"Più risposte che puoi prima che scada il tempo"},
-  duel:{name:"Sfida a due", sub:"Un telefono, due giocatori, 5 domande a testa"}
+  duel:{name:"Sfida a due", sub:"Un telefono, due giocatori, 5 domande a testa"},
+  aula:{name:"Modalità aula", sub:"Per i corsi: proietti le domande e le squadre si sfidano"}
 };
-const BANKGAMES = ["quiz","surv","lampo","duel"], QUIZLIKE = ["quiz","surv","duel"];
+const BANKGAMES = ["quiz","consulenza","surv","lampo","duel","aula"], QUIZLIKE = ["quiz","consulenza","surv","duel"];
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 let AC = null, sound = true, LP = [];
 try{sound=localStorage.getItem("giochimarchi-suoni")!=="no"}catch(e){}
@@ -276,19 +318,14 @@ nevitaly:[
  {d:1,q:"Quale linea Nevitaly è dedicata allo styling?",a:["Nev.Style","Nev.Blonde","Nev.Oxydant","Synuosa"],e:"Nev.Style è la linea styling del marchio."},
  {d:1,q:"Quale di queste NON è una linea Nevitaly?",a:["Glow One","Shimmer.","Floressence","Niu_Tech"],e:"Glow One è una colorazione Cotril. Le altre tre sono linee Nevitaly."},
  {d:1,q:"A quale servizio è dedicata Nev.Blonde?",a:["Decolorazione","Permanente","Barba","Piega"],e:"Nev.Blonde è il sistema di decolorazione del marchio."},
- {d:2,q:"In quale comune si trova la sede legale indicata sul sito Nevitaly?",a:["San Martino di Lupari (PD)","Milano","Parma","Bologna"],e:"La sede è in Via del Palù a San Martino di Lupari, provincia di Padova."},
  {d:2,q:"A quale ingrediente si ispira Nat.Infusion?",a:["Infusioni di tè","Olio di argan","Cheratina","Acqua termale"],e:"Nat.Infusion propone trattamenti per le lunghezze con infusioni di tè."},
- {d:2,q:"Quali sono le tre parole chiave del brand?",a:["nature. ethics. vision.","colore. forza. luce.","arte. scienza. moda.","acqua. aria. terra."],e:"«nature. ethics. vision.» compare tra i messaggi del sito."},
  {d:2,q:"Come si chiama la proposta di formazione per i saloni?",a:["Best Kept Secret","Master Class Pro","Salon Academy","Color Lab"],e:"La formazione Nevitaly si presenta come «Best Kept Secret»."},
- {d:2,q:"Quante linee di prodotto elenca il sito Nevitaly?",a:["11","5","8","20"],e:"Le linee sono 11, da Oilisthic. a Synuosa."},
  {d:2,q:"Per quali capelli è pensata la linea Shimmer.?",a:["Opachi e spenti","Ricci e crespi","Grassi","Sottili e radi"],e:"Shimmer. è descritta come un rituale di luce per capelli opachi e spenti."},
  {d:3,q:"Di cosa è priva la decolorazione Nev.Blonde?",a:["Fragranze","Acqua","Pigmenti","Oli"],e:"Nev.Blonde è un sistema di decolorazione efficace e privo di fragranze."},
  {d:3,q:"Quale coppia di prodotti appartiene a Nev.Blonde?",a:["Clay Rapid Lightener e Ice 9 Tones Lightener","Blue Moon e White Pearl","Kontrast e Deco System","Glow Zero e Glow Tech"],e:"Sono i due schiarenti della linea. Blue Moon e White Pearl sono Cotril, Kontrast e Deco System sono Jalyd."},
  {d:3,q:"Quale servizio da salone propone la linea Shimmer.?",a:["Laminazione","Stiratura alla cheratina","Permanente","Tonalizzazione"],e:"Shimmer. offre un servizio di laminazione efficace dalla prima applicazione."},
  {d:3,q:"Di cosa si prende cura la linea Precious.?",a:["Capelli e corpo","Solo barba","Solo cute","Unghie e mani"],e:"Precious. è un'esperienza sensoriale per capelli e corpo, con Hair & Body Cleanser, Protective Oil e Restoring Mask."},
- {d:3,q:"Quale holding esercita direzione e coordinamento su Pettenon Cosmetics?",a:["AGF88 Holding","Hair Biologic System","Cotril SpA","Beauty Application"],e:"In fondo al sito è indicata AGF88 Holding S.r.l."},
- {d:3,q:"Che cos'è Synuosa?",a:["Un sistema ondulante","Una colorazione diretta","Uno shampoo antigiallo","Un olio da barba"],e:"Synuosa è un sistema ondulante per tutti i tipi di capelli: sostegno, volume, movimento e forma."},
- {d:3,q:"Cosa celebra la cerimonia a cui si ispira Nat.Infusion?",a:["Armonia e purezza","Forza e potere","Fuoco e luce","Giovinezza e velocità"],e:"Il sito parla di un rituale ispirato a un'antica cerimonia che celebra armonia e purezza."}
+ {d:3,q:"Che cos'è Synuosa?",a:["Un sistema ondulante","Una colorazione diretta","Uno shampoo antigiallo","Un olio da barba"],e:"Synuosa è un sistema ondulante per tutti i tipi di capelli: sostegno, volume, movimento e forma."}
 ],
 cotril:[
  {d:1,q:"Che tipo di linea è Timeless di Cotril?",a:["Anti-age","Anti-forfora","Solare","Per bambini"],e:"Timeless punta a preservare la bellezza dei capelli contrastandone l'invecchiamento."},
@@ -298,8 +335,7 @@ cotril:[
  {d:1,q:"Quale linea è il nutriente di Cotril?",a:["Nutro","Volume","Freedom","Beach"],e:"Nutro nutre i capelli secchi, crespi e spenti."},
  {d:1,q:"A quali capelli è dedicata Colorlife?",a:["Capelli colorati","Capelli ricci","Capelli maschili","Capelli fini"],e:"Colorlife protegge e prolunga la vita del colore."},
  {d:2,q:"Qual è la funzione della linea K-Smooth?",a:["Lisciante anticrespo","Volumizzante","Schiarente","Fissante forte"],e:"K-Smooth è la linea lisciante per capelli ricci, mossi e ribelli."},
- {d:2,q:"Quale di questi nomi appartiene all'area Colore & Tecnici del sito?",a:["Glow One","Regeneration","Scalp Care","Colorlife"],e:"Glow One sta in Colore & Tecnici con Glow Zero, Glow Gel, Glow Cream e Glow Tech."},
- {d:2,q:"In quale città si trovano i Cotril Salons?",a:["Milano","Roma","Napoli","Firenze"],e:"I saloni Cotril sono a Milano, uno in Piazza San Babila."},
+ {d:2,q:"Quale di questi è una colorazione Cotril?",a:["Glow One","Regeneration","Scalp Care","Colorlife"],e:"Glow One è una colorazione, come Glow Zero, Glow Gel, Glow Cream e Glow Tech. Le altre sono linee di cura."},
  {d:2,q:"Che cos'è Glow Blast?",a:["Una colorazione diretta pronta all'uso","Uno shampoo secco","Una lacca","Un olio solare"],e:"Glow Blast è la colorazione diretta pronta all'uso."},
  {d:2,q:"A quali capelli è dedicata la linea Regeneration?",a:["Danneggiati e stressati","Grassi","Bianchi","Fini"],e:"Regeneration agisce sulla struttura più interna del capello ed è indicata come best seller."},
  {d:2,q:"Di cosa si occupa la linea Scalp Care?",a:["Prevenzione e trattamento della cute","Protezione solare","Colore temporaneo","Fissaggio della piega"],e:"Scalp Care è la gamma dedicata alla cute."},
@@ -315,14 +351,11 @@ jalyd:[
  {d:1,q:"Che tipo di colorazione è Color Head?",a:["In olio, senza ammoniaca","In polvere","In schiuma","Henné puro"],e:"Color Head è una colorazione in olio ammonia free."},
  {d:1,q:"Cosa promette Color & Color?",a:["Copertura 100% dei capelli bianchi","Colore che dura un solo lavaggio","Effetto permanente riccio","Stiratura senza piastra"],e:"Color & Color è una colorazione in crema permanente con copertura totale dei bianchi."},
  {d:1,q:"Che cos'è omeOrganic?",a:["Una linea head spa per cute e capelli","Una tosatrice","Una linea unghie","Un phon ionico"],e:"omeOrganic è la proposta head spa con estratti naturali."},
- {d:1,q:"A chi si rivolge Jalyd Professional?",a:["Ai parrucchieri","Ai dentisti","Ai tatuatori","Ai fotografi"],e:"Jalyd è un fornitore di prodotti professionali per parrucchieri."},
  {d:1,q:"Quale di questi NON è un prodotto Jalyd?",a:["Icy Blond","Color Head","Color Cream","J The Colour"],e:"Icy Blond è una linea Cotril."},
  {d:1,q:"Che tipo di colorazione è Color Cream?",a:["In crema, ad ossidazione","Spray temporaneo","In polvere","Henné"],e:"Color Cream è una colorazione in crema ad ossidazione, intensa e duratura."},
- {d:2,q:"Da quale anno è attiva Hair Biologic System, la casa di Jalyd?",a:["1975","1958","1990","2004"],e:"Il sito parla di «Hair Biologic System since 1975»."},
  {d:2,q:"Fino a quanti toni schiarisce Color Head?",a:["4 toni","1 tono","2 toni","9 toni"],e:"Color Head schiarisce il colore naturale fino a quattro toni."},
  {d:2,q:"Quali ingredienti attivi caratterizzano J The Colour?",a:["Olio di jojoba e vitamina C","Cheratina e collagene","Olio di cocco e miele","Caffeina e mentolo"],e:"J The Colour unisce olio di jojoba, vitamina C e acidi della frutta."},
  {d:2,q:"Cosa fa Kontrast, nella gamma Color & Color?",a:["Decolora e colora in un unico gesto","Fissa la piega","Rimuove il colore","Protegge la cute"],e:"Kontrast serve per mèches colorate ed effetti parziali in un solo passaggio."},
- {d:2,q:"Quali estratti bio nutrono il capello in Color Head?",a:["Jojoba e macadamia","Lino e ortica","Tè verde e ginseng","Camomilla e malva"],e:"Gli estratti bio di jojoba e macadamia nutrono e rigenerano."},
  {d:2,q:"Quale olio viene definito «olio miracoloso» nelle colorazioni Jalyd?",a:["Jojoba","Ricino","Oliva","Mandorla"],e:"«Jojoba, olio miracoloso» compare sia in J The Colour sia in Color Cream."},
  {d:3,q:"Come si chiama la formula di pigmenti di Color Cream?",a:["Pigment Plus","Color Lock","Ultra Tone","Chroma Max"],e:"Color Cream usa la formula Pigment Plus, con pigmenti ultra puri."},
  {d:3,q:"Quante tonalità naturali conta Color Head?",a:["8","10","12","24"],e:"Color Head ha 8 tonalità naturali. J The Colour ne ha 10."},
@@ -349,12 +382,12 @@ jalyd:[["Color Head","Colore in olio senza ammoniaca",1],["Color & Color","100% 
 const WORDS = {
 nevitaly:[["RADICI","La vera bellezza parte da qui",1],["PETTENON","La società a cui appartiene il marchio",1],["SHIMMER","Una linea che richiama il luccichio",1],["STYLING","Nev.Style è dedicata a questo",1],["CUTE","Oilisthic. se ne prende cura",1],
  ["OILISTHIC","Il rituale olistico per la cute",2],["SYNUOSA","Il sistema ondulante",2],["FLORESSENCE","Una linea dal nome fiorito",2],["PRECIOUS","La linea per capelli e corpo",2],["NEV.BLONDE","Il sistema di decolorazione",2],
- ["LAMINAZIONE","Il servizio da salone di Shimmer.",3],["NAT.INFUSION","Trattamenti con infusioni di tè",3],["CLAY RAPID LIGHTENER","Uno schiarente di Nev.Blonde",3],["SAN MARTINO DI LUPARI","Il comune della sede legale",3],["ARMONIA","La cerimonia di Nat.Infusion la celebra, con la purezza",3],["FRAGRANZE","Nev.Blonde ne è priva",3]],
-cotril:[["HYDRA","Idrata i capelli secchi",1],["NUTRO","La linea nutriente",1],["MILANO","La città dei Cotril Salons",1],["CURL","La linea per i ricci",1],["VOLUME","Per capelli piatti e fini",1],
+ ["LAMINAZIONE","Il servizio da salone di Shimmer.",3],["NAT.INFUSION","Trattamenti con infusioni di tè",3],["CLAY RAPID LIGHTENER","Uno schiarente di Nev.Blonde",3],["FRAGRANZE","Nev.Blonde ne è priva",3]],
+cotril:[["HYDRA","Idrata i capelli secchi",1],["NUTRO","La linea nutriente",1],["CURL","La linea per i ricci",1],["VOLUME","Per capelli piatti e fini",1],
  ["TIMELESS","La linea anti-age",2],["COLORLIFE","Per i capelli colorati",2],["REGENERATION","Per capelli danneggiati e stressati",2],["ICY BLOND","Per capelli biondi",2],["COOL BRUNETTE","Per capelli castani",2],["K-SMOOTH","Lisciante anticrespo",2],
  ["BAKUCHIOL","Il «botox naturale» di Timeless",3],["CARBOCISTEINA","Un attivo di K-Smooth",3],["QUINOA","Le sue proteine sono in Timeless",3],["BLUE MOON","Una decolorazione",3],["SOMBRAS","Una decolorazione",3],["WHITE PEARL","Una decolorazione",3],["OXYCREAM","Un tecnico dell'area colore",3]],
-jalyd:[["JOJOBA","L'«olio miracoloso»",1],["COLOR HEAD","Colorazione in olio senza ammoniaca",1],["COLOR CREAM","Colorazione in crema ad ossidazione",1],["HEAD SPA","Quello che propone omeOrganic",1],["ARGAN","Un attivo bio di Color Head",1],
- ["KONTRAST","Decolora e colora in un gesto",2],["MACADAMIA","Estratto bio di Color Head, con la jojoba",2],["PIGMENT PLUS","La formula di Color Cream",2],["VITAMINA C","In J The Colour, con l'olio di jojoba",2],["OMEORGANIC","La linea head spa",2],["J THE COLOUR","Colorazione in olio con acidi della frutta",2],
+jalyd:[["JOJOBA","L'«olio miracoloso»",1],["COLOR HEAD","Colorazione in olio senza ammoniaca",1],["COLOR CREAM","Colorazione in crema ad ossidazione",1],["HEAD SPA","Quello che propone omeOrganic",1],
+ ["KONTRAST","Decolora e colora in un gesto",2],["MACADAMIA","Estratto bio di Color Head",2],["PIGMENT PLUS","La formula di Color Cream",2],["VITAMINA C","In J The Colour, con l'olio di jojoba",2],["OMEORGANIC","La linea head spa",2],["J THE COLOUR","Colorazione in olio con acidi della frutta",2],
  ["ZAFFERANO","La nuance 7/833 di Color & Color",3],["CHIODO DI GAROFANO","La nuance 4/68 di Color & Color",3],["ALFAIDROSSIACIDI","Gli acidi di J The Colour",3],["JOINEX","Una delle linee del catalogo",3],["SLEEK PROCESS","Una delle linee del catalogo",3],["DECO SYSTEM","Una delle linee del catalogo",3],["LIGHTON","Una delle linee del catalogo",3]]
 };
 // Al volo: nomi per livello [facili, medi, difficili]
@@ -512,9 +545,7 @@ Q.cotril.push(
  {d:3,q:"Da quante varietà di riso nasce il Rice Complex di Freedom?",a:["Tre","Una","Cinque","Dodici"],e:"Il Rice Complex viene da tre varietà di riso."},
  {d:3,q:"Da cosa protegge il Rice Complex di Freedom, oltre allo stress ambientale?",a:["Dalla luce blu","Dal cloro","Dalla salsedine","Dal calore della piastra"],e:"Protegge dallo stress ambientale e dalla luce blu."},
  {d:3,q:"Quale di queste linee Cotril è vegana e senza siliconi?",a:["Cool Brunette","Glow One","Soon","Wave"],e:"Cool Brunette ha formule vegane, senza SLES, SLS, siliconi e parabeni."},
- {d:2,q:"Quante linee di decolorazione elenca il sito Cotril?",a:["Tre","Una","Sei","Dieci"],e:"Blue Moon, Sombras e White Pearl."},
- {d:3,q:"Quale colorazione Cotril è pensata per chi si avvicina al colore per la prima volta?",a:["Glow Gel","Glow One","Glow Tech","Soon"],e:"Glow Gel è una demi-permanente leggera, senza schiaritura."},
- {d:3,q:"Dove si usa Cotril secondo il sito, oltre che nei saloni?",a:["Set cinematografici e backstage di moda","Ospedali","Palestre","Aeroporti"],e:"Il sito cita set cinematografici, camerini teatrali e backstage di moda."}
+ {d:3,q:"Quale colorazione Cotril è pensata per chi si avvicina al colore per la prima volta?",a:["Glow Gel","Glow One","Glow Tech","Soon"],e:"Glow Gel è una demi-permanente leggera, senza schiaritura."}
 );
 Q.nevitaly.push(
  {d:2,q:"Come sono le formule Nevitaly?",a:["Vegane","Con cheratina animale","Con cera d'api","Con latte"],e:"Formule vegane, senza ingredienti di origine animale."},
@@ -523,18 +554,11 @@ Q.nevitaly.push(
  {d:3,q:"Di cosa sono fatti i flaconi «a mattoncino» Nevitaly?",a:["Plastica 100% riciclata","Vetro","Alluminio","Bioplastica di mais"],e:"I flaconi a mattoncino sono in plastica 100% riciclata."},
  {d:2,q:"Cosa indica la dicitura «Free from» in etichetta?",a:["Gli ingredienti esclusi dal prodotto","La data di scadenza","Il paese di origine","Il tipo di capello"],e:"L'etichetta elenca gli ingredienti esclusi da ogni prodotto."},
  {d:3,q:"Quale strumento si usa nella formazione tricologica Nevitaly?",a:["La tricocamera","La lampada di Wood","La termocamera","Il microscopio elettronico"],e:"La formazione tricologica prevede consulenza e analisi con la tricocamera."},
- {d:2,q:"Quali sono le due dimensioni del percorso formativo?",a:["Metodo e Tecnica","Teoria e Pratica","Colore e Taglio","Base e Avanzato"],e:"Metodo è la filosofia del servizio, Tecnica gli strumenti pratici."},
- {d:2,q:"Quale di queste frasi è della sezione Education?",a:["Formarsi per distinguersi","Tagliare per crescere","Il colore prima di tutto","Vendere di più, lavorare meno"],e:"«Formarsi per distinguersi» e «Oltre l'estetica, il benessere»."},
- {d:3,q:"Da quanto tempo Nev.Lab fa ricerca in laboratorio biocosmetico?",a:["Da oltre quarant'anni","Da cinque anni","Da dieci anni","Da oltre cent'anni"],e:"La pagina Nev.Lab parla di oltre quarant'anni."},
  {d:3,q:"Quale di questi attivi skincare NON è citato da Nev.Lab per la cute?",a:["Retinolo","Zinco PCA","Acido glicolico","Alghe marine"],e:"Nev.Lab cita zinco PCA, acido glicolico, acido ialuronico e alghe marine."},
  {d:3,q:"Su cosa è stato tra i primi a specializzarsi Nev.Lab?",a:["Oli essenziali e alfa-idrossiacidi","Cheratina e formaldeide","Henné e erbe tintorie","Siliconi e polimeri"],e:"Oli essenziali e AHA, con attenzione alle anomalie della cute."},
  {d:2,q:"Quali sono i tre pilastri delle formule Nevitaly?",a:["Oli essenziali, infusioni di tè e attivi skincare","Cheratina, collagene e argan","Acqua, sale e zucchero","Siliconi, cere e polimeri"],e:"Oli essenziali, infusioni di tè e attivi skincare."},
  {d:2,q:"Che cosa sono i prodotti Nev.Oxydant?",a:["Attivatori in crema","Shampoo solidi","Lacche","Oli da barba"],e:"Nev.Oxydant lavora con tutte le colorazioni e decolorazioni Nevitaly."},
  {d:3,q:"Quale di questi volumi NON esiste in Nev.Oxydant?",a:["15 VOL","5 VOL","20 VOL","40 VOL"],e:"I volumi sono 5, 10, 20, 30 e 40."},
- {d:2,q:"Quante esigenze copre la gamma Nevitaly secondo il sito?",a:["14","3","7","30"],e:"14 esigenze: 4 per la cute, 8 per le lunghezze, più colore e trattamenti professionali."},
- {d:3,q:"Quante delle 14 esigenze riguardano la cute?",a:["4","2","8","10"],e:"4 per la cute, 8 per le lunghezze."},
- {d:3,q:"Quante delle 14 esigenze riguardano le lunghezze?",a:["8","4","2","12"],e:"8 per le lunghezze, 4 per la cute."},
- {d:1,q:"Qual è il profilo Instagram ufficiale del marchio?",a:["nevitaly_official","nevitaly.hair","nev_italia","pettenon_pro"],e:"Instagram e YouTube: nevitaly_official."},
  {d:3,q:"Quale gamma Nat.Infusion comprende un «Bond Locker»?",a:["Repair Sublime","Color Sublime","Filler Sublime","Curl Sublime"],e:"Repair Sublime: Pre-wash, Shampoo, Mask e Bond Locker."},
  {d:3,q:"Quale gamma Nat.Infusion comprende una mousse?",a:["Color Sublime","Hydra Source","Blonde Sublime","Repair Sublime"],e:"Color Sublime ha shampoo, conditioner, mask e mousse."},
  {d:3,q:"Quale gamma Nat.Infusion comprende una «Lotion»?",a:["Filler Sublime","Curl Sublime","Hydra Source","Color Sublime"],e:"Filler Sublime: shampoo, conditioner, mask, leave-in e lotion."},
@@ -545,21 +569,12 @@ Q.nevitaly.push(
  {d:3,q:"Quale gamma Oilisthic. comprende il «Gentle Scrub»?",a:["Scalp Respect","Scalp Awake","Scalp Balance","Scalp Soothing"],e:"Scalp Respect: Gentle Scrub, Cleanser e Peeling."},
  {d:3,q:"Quale gamma Oilisthic. comprende un «Pre-wash Clay»?",a:["Scalp Balance","Scalp Purity","Scalp Awake","Scalp Respect"],e:"Scalp Balance: Pre-wash Clay e Cleanser."},
  {d:3,q:"Quale gamma Oilisthic. comprende un «Pre-wash Peeling»?",a:["Scalp Purity","Scalp Balance","Scalp Soothing","Scalp Awake"],e:"Scalp Purity: Pre-wash Peeling e Cleanser."},
- {d:3,q:"Quanti prodotti elenca la linea Oilisthic.?",a:["14","5","23","9"],e:"Oilisthic. conta 14 prodotti. Nat.Infusion 23, Nev.Style 9."},
- {d:3,q:"Quanti prodotti elenca la linea Nat.Infusion?",a:["23","14","9","5"],e:"Nat.Infusion conta 23 prodotti."},
- {d:3,q:"Quanti prodotti elenca la gamma Nev.Style?",a:["9","14","23","3"],e:"Nev.Style conta 9 prodotti."},
  {d:2,q:"Quali prodotti compongono la linea Shimmer.?",a:["Shampoo, Mask, Fluid e Cream","Solo uno shampoo","Gel, cera e lacca","Polvere e attivatore"],e:"Shimmer. ha quattro prodotti: Shampoo, Mask, Fluid e Cream."}
 );
 Q.jalyd.push(
  {d:3,q:"Quante nuance conta Color Cream, esclusi i Crazy Colour?",a:["49","16","19","106"],e:"Color Cream: 49 nuance e 6 Crazy Colour."},
  {d:2,q:"Quanti Crazy Colour ha Color Cream?",a:["6","2","12","20"],e:"Limone, Mandarino, Menta, Miele, Prugna e Uva."},
  {d:3,q:"Quale di questi NON è un Crazy Colour?",a:["Fragola","Menta","Prugna","Mandarino"],e:"I Crazy Colour sono Limone, Mandarino, Menta, Miele, Prugna e Uva."},
- {d:3,q:"In che formato è venduto Color & Color?",a:["100 ml","60 ml","250 ml","1000 ml"],e:"Color & Color è in tubo da 100 ml."},
- {d:3,q:"In che formato è venduto LightON?",a:["60 ml","100 ml","150 ml","500 ml"],e:"LightON è da 60 ml."},
- {d:3,q:"In che formato è venduto Color Energy?",a:["1000 ml","100 ml","250 ml","60 ml"],e:"Color Energy è in flacone da 1000 ml."},
- {d:3,q:"In che formato è venduto J The Colour?",a:["2 x 250 ml","2 x 60 ml","100 ml","1000 ml"],e:"J The Colour: 2 x 250 ml. Color Cream: 2 x 60 ml."},
- {d:3,q:"In che formato è venduto Color Cream?",a:["2 x 60 ml","2 x 250 ml","100 ml","150 ml"],e:"Color Cream: 2 x 60 ml."},
- {d:3,q:"In che formato sono gli spray Infinity Ré-vive?",a:["150 ml","60 ml","500 ml","1000 ml"],e:"Infinity Ré-vive è uno spray da 150 ml."},
  {d:3,q:"A che percentuale di perossido corrisponde Color Energy 30 volumi?",a:["9%","3%","6%","12%"],e:"30 volumi corrispondono al 9% di perossido di idrogeno."},
  {d:2,q:"In quante concentrazioni esiste Color Energy?",a:["Cinque","Due","Tre","Otto"],e:"5, 10, 20, 30 e 40 volumi."},
  {d:3,q:"Quanti aminoacidi contiene Joinex?",a:["18","3","11","24"],e:"Joinex: proteine vegetali, 18 aminoacidi e acido jaluronico."},
@@ -573,8 +588,6 @@ Q.jalyd.push(
  {d:2,q:"Qual è il pool nutritivo di Biocomplex?",a:["Alga Wakame, Ginseng e Bamboo","Argan, Jojoba e Macadamia","Mela, Lavanda e Aloe","Caviale, Perla e Oro"],e:"Alga Wakame, Ginseng e Bamboo."},
  {d:3,q:"Cosa contiene il kit Omeogenesi, oltre a shampoo e scrub?",a:["10 lozioni urto e 10 di mantenimento","Una maschera e un olio","5 fiale e un pettine","Due balsami"],e:"1 shampoo, 1 scrub detossinante, 10 lozioni urto e 10 di mantenimento."},
  {d:3,q:"Quale colore LightON ha il codice 08?",a:["Blu Oceano","Giada","Ametista","Ardesia"],e:"08 è Blu Oceano, 081 Ardesia."},
- {d:2,q:"Qual è il motto di omeOrganic sul sito?",a:["Simply Natural","Innovation Look","Color, Care & Styling","Pure Italian Hair"],e:"HBS: Innovation Look. Jalyd: Color, Care & Styling. omeOrganic: Simply Natural."},
- {d:3,q:"Qual è il motto di HBS sul sito?",a:["Innovation Look","Simply Natural","Color, Care & Styling","Best Kept Secret"],e:"HBS: Innovation Look."},
  {d:2,q:"Dove sono prodotti i prodotti Jalyd?",a:["In Italia","In Francia","In Spagna","In Germania"],e:"Il sito li definisce orgogliosamente Made in Italy."},
  {d:3,q:"Cosa fa Energy Cream al colore scelto?",a:["Lo addensa senza alterarlo","Lo schiarisce di un tono","Lo scurisce","Lo rende permanente"],e:"È un addensante neutro: bastano poche gocce e la nuance non cambia."},
  {d:3,q:"In Color Cream la 4/68 è Toffee. Com'è in Color & Color?",a:["Chiodo di Garofano","Caffè","Toffee","Noce"],e:"Stesso codice, nomi diversi nelle due cartelle."},
@@ -583,7 +596,7 @@ Q.jalyd.push(
 
 
 /* ===== Schede prodotto: a cosa serve ogni prodotto (dai siti cotril.it e nevitaly.com) ===== */
-const PRODINFO = {"cotril":[["Hydra","Hydra Infinity Milk","latte spray tutto in uno che idrata e modella",[]],["Hydra","Hydra Moisturizing Shampoo","shampoo idratante per capelli disidratati",[]],["Hydra","Hydra Moisturizing Mask","maschera idratante per capelli disidratati",[]],["Hydra","Hydra Moisturizing Mousse","mousse idratante per capelli disidratati",[]],["Nutro","Nutro High Nourishing Miracle Shampoo","shampoo ultra-nutriente per capelli secchi e crespi",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro Pre-Wash High Nourishing Butter","burro pre-shampoo per un impacco nutriente anticrespo",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro High Nourishing Miracle Mask","maschera nutriente per capelli secchi e crespi",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro Miracle Potion","lozione nutriente senza risciacquo",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro Overnight High Nourishing Serum","siero nutriente da lasciare in posa durante la notte",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Nutro","Nutro High Nourishing Miracle Oil","olio nutriente per lunghezze secche",["mix di 12 oli","olio di Crambe abyssinica","proteine del riso"]],["Regeneration","Regeneration Preparing Shampoo","shampoo preparatore prima del trattamento ricostruttivo",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Shampoo","shampoo riparatore per capelli danneggiati",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Treatment","trattamento riparatore per capelli danneggiati da colore e decolorazione",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Intensive Fluid","fluido ricostruttore intensivo",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Everyday Repairing Dry Serum","siero riparatore secco per l'uso di tutti i giorni",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Mirror Effect Split Ends Spray","spray che sigilla le doppie punte con effetto specchio",["fitocheratina","olio di pesca"]],["Regeneration","Regeneration Repairing Hair Mist","spray riparatore leggero",["fitocheratina","olio di pesca"]],["Volume","Volume Shampoo Solido","shampoo solido volumizzante per capelli fini",["collagene","carbocisteina","zenzero"]],["Volume","Volume Shampoo","shampoo volumizzante per capelli fini e senza corpo",["collagene","carbocisteina","zenzero"]],["Volume","Volume Conditioner","balsamo volumizzante che non appesantisce",["collagene","carbocisteina","zenzero"]],["Volume","Volume Roots Spray","spray che dà volume alle radici",["collagene","carbocisteina","zenzero"]],["Curl","Curl Shampoo Solido","shampoo solido per capelli ricci e mossi",["estratto di bamboo","burro vegetale"]],["Curl","Curl Shampoo","shampoo per capelli ricci",["estratto di bamboo","burro vegetale"]],["Curl","Curl Conditioner","balsamo per capelli ricci",["estratto di bamboo","burro vegetale"]],["Curl","Curl Spray Ravviva Ricci","spray che ravviva i ricci tra un lavaggio e l'altro",["estratto di bamboo","burro vegetale"]],["Curl","Curl Maschera Monouso","maschera monodose per capelli ricci",["estratto di bamboo","burro vegetale"]],["Colorlife","Colorlife Illuminating and Protective Shampoo","shampoo protettivo e illuminante per capelli colorati",["polimero termo-protettivo","attivo acidificante"]],["Colorlife","Colorlife Multi-Benefit Spray","spray multifunzione senza risciacquo per capelli colorati",["polimero termo-protettivo","attivo acidificante"]],["Colorlife","Colorlife Protective Conditioner","balsamo protettivo per capelli colorati",["polimero termo-protettivo","attivo acidificante"]],["Cool Brunette","Cool Brunette Anti-Orange Shampoo","shampoo anti-arancio per capelli castani",["pigmento blu","estratto di dattero"]],["Cool Brunette","Cool Brunette Anti-Orange Mask","maschera anti-arancio per capelli castani",["pigmento blu","estratto di dattero"]],["Cool Brunette","Cool Brunette Intense Anti-Orange Shampoo","shampoo anti-arancio intenso per castani con forti riflessi caldi",["pigmento blu","estratto di dattero"]],["Cool Brunette","Cool Brunette Intense Anti-Orange Mask","maschera anti-arancio intensa per castani",["pigmento blu","estratto di dattero"]],["Icy Blond","Icy Blond Purple Shampoo","shampoo antigiallo per uso frequente, per un biondo freddo",["estratto di caviale","mirtillo nero"]],["Icy Blond","Icy Blond Extra Purple Shampoo","shampoo antigiallo a pigmento viola extra intenso",["estratto di caviale","mirtillo nero"]],["Icy Blond","Icy Blond Purple Conditioner","balsamo antigiallo dal leggero pigmento viola",["estratto di caviale","mirtillo nero"]],["Icy Blond","Icy Blond Deep Reinforcing Mask","maschera ristrutturante che rinforza i capelli biondi",["estratto di caviale","olio di tsubaki"]],["Icy Blond","Icy Blond Deep Reinforcing Serum","siero rinforzante senza risciacquo per biondi",["estratto di caviale","olio di tsubaki"]],["Icy Blond","Icy Blond Purple Mousse","mousse antigiallo condizionante",["estratto di caviale","mirtillo nero"]],["Freedom","Freedom Hair & Body Cleanser","gel doccia idratante per capelli e corpo, uso frequente",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Hydrating Cream","crema corpo idratante ultra-leggera",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Multi-Action Daily Conditioner","balsamo multiazione per uso frequente",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Multi-Action Daily Leave-in","spray leave-in multiazione per tutti i capelli",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Multi-Action Daily Shampoo","shampoo multiazione per uso frequente",["Rice Complex","tè nero","aloe"]],["Freedom","Freedom Refreshing Hair Mist","spray rinfrescante che neutralizza gli odori",["Rice Complex","tè nero","aloe"]],["Beach","Beach Hair & Body Shampoo","shampoo doccia 2 in 1 per capelli e corpo dopo il mare",["alga rossa","acqua di cocco"]],["Beach","Beach After Sun Recovery Mask","maschera riparatrice doposole",["alga rossa","acqua di cocco"]],["Beach","Beach Sun Protective Milk","latte solare che protegge i capelli dal sole",["alga rossa","acqua di cocco"]],["Scalp Care","Balance Sebum Normalizing Scalp Lotion","lozione normalizzante per cute grassa",["germogli di erba medica e di lino"]],["Scalp Care","Balance Sebum Normalizing Shampoo","shampoo normalizzante per cute grassa",["germogli di erba medica e di lino"]],["Scalp Care","Life Anti-Hair Loss Densifying Shampoo","shampoo anticaduta densificante",["germogli di erba medica e di lino"]],["Scalp Care","Life Anti-Hair Loss Intensive Scalp Lotion","lozione intensiva anticaduta",["germogli di erba medica e di lino"]],["Scalp Care","Life Densifying Intensive Scalp Lotion","lozione intensiva densificante",["germogli di erba medica e di lino"]],["Scalp Care","Purity Anti-Dandruff Micro-Peeling","scrub antiforfora per il cuoio capelluto",["germogli di erba medica e di lino"]],["Scalp Care","Purity Purifying Shampoo For Dry Scalp","shampoo purificante antiforfora per cute secca",["germogli di erba medica e di lino"]],["Scalp Care","Purity Purifying Shampoo For Oily Scalp","shampoo purificante antiforfora per cute grassa",["germogli di erba medica e di lino"]],["Scalp Care","Purity Anti-Dandruff Scalp Lotion","lozione antiforfora",["germogli di erba medica e di lino"]],["Scalp Care","Sense Calming Lotion","lozione calmante per cute sensibile",["germogli di erba medica e di lino"]],["Scalp Care","Sense Calming Pre-Shampoo","pre-shampoo per cute sensibile",["germogli di erba medica e di lino"]],["Scalp Care","Sense Calming Shampoo","shampoo calmante per cute sensibile",["germogli di erba medica e di lino"]],["Scalp Care","Sos Scalp Detoxifying Clay","argilla detossinante per il cuoio capelluto",["germogli di erba medica e di lino"]],["Timeless","Timeless Anti-age Shampoo","shampoo anti-age idratante e delicato",["acido ialuronico","proteine di quinoa","bakuchiol"]],["Timeless","Timeless Anti-age Mask","maschera anti-age condizionante",["acido ialuronico","proteine di quinoa","bakuchiol"]],["Timeless","Timeless Anti-age Water","trattamento levigante anti-age",["acido ialuronico","acqua di riso fermentata"]],["Timeless","Timeless Anti-age Elixir","elisir di bellezza anti-age a effetto specchio",["acido ialuronico","bakuchiol"]],["Timeless","Timeless Anti-age Complex","trattamento intensivo anti-age idratante e illuminante",["acido ialuronico","proteine di quinoa"]],["K-Smooth","K-Smooth Pre-Treatment Shampoo","shampoo da usare prima del trattamento lisciante",["cheratina idrolizzata","carbocisteina"]],["K-Smooth","K-Smooth Supreme Keratin Shampoo","shampoo di mantenimento alla cheratina dopo la lisciatura",["cheratina idrolizzata","olio di cocco"]],["K-Smooth","K-Smooth Supreme Keratin Mask","maschera di mantenimento alla cheratina",["cheratina idrolizzata","olio di cocco"]],["K-Smooth","K-Smooth Intense Hydrating Mask","maschera intensiva districante",["cheratina idrolizzata","olio di cocco"]],["K-Smooth","K-Smooth Long Lasting Smoothing Fluid","fluido disciplinante a lunga durata",["cheratina idrolizzata","carbocisteina"]],["K-Smooth","K-Smooth Supreme Serum","siero setificante",["cheratina idrolizzata","olio di cocco"]],["Make Up","Make Up Beige Powder","maschera colorante condizionante dal riflesso beige",["olio di Pequi"]],["Make Up","Make Up Coffee Bronzer","maschera colorante condizionante dal riflesso caffè",["olio di Pequi"]],["Make Up","Make Up Glowy Golden Blonde","maschera colorante condizionante dal riflesso biondo dorato",["olio di Pequi"]],["Make Up","Make Up Purple Blush","maschera colorante condizionante dal riflesso viola",["olio di Pequi"]],["Make Up","Make Up Red Lipstick","maschera colorante condizionante dal riflesso rosso",["olio di Pequi"]],["Make Up","Make Up Shimmer Copper","maschera colorante condizionante dal riflesso ramato",["olio di Pequi"]],["Make Up","Make Up Sunlight Blonde","maschera colorante condizionante dal riflesso biondo luminoso",["olio di Pequi"]],["Prodotti tecnici","Sealer Shampoo","shampoo sigillante dopo il colore: toglie i residui e riporta il pH",["proteine vegetali","filtro solare"]],["Prodotti tecnici","Preparing Shampoo","shampoo che prepara i capelli prima del colore",["complesso di proteine"]],["Prodotti tecnici","Scalp Sealer","miscela sigillante pre-colore che protegge la cute dalla tinta",[]],["Prodotti tecnici","Barrier Cream","crema barriera antimacchia da stendere lungo l'attaccatura prima del colore",["vitamina F"]],["Prodotti tecnici","Stain Remover","smacchiatore che toglie le macchie di colore dalla pelle",[]],["Prodotti tecnici","Equalizer","equalizzatore del pH e della porosità che districa prima del servizio tecnico",["pantenolo","proteine vegetali"]],["Prodotti tecnici","Extreme","leave-in multifunzionale da spruzzare prima della piega",["complesso di proteine","vitamina E"]],["Prodotti tecnici","Densicolor","fluido che addensa la miscela colorante per le tecniche a mano libera",[]],["Prodotti tecnici","Oxycream","ossidante cosmetico in crema per la colorazione",[]],["Colore","Glow One","colorazione permanente con un bilanciato contenuto di ammoniaca",[]],["Colore","Glow Zero","colorazione permanente senza ammoniaca",["proteine di riso"]],["Colore","Glow Tech","colorazione permanente senza resorcina",[]],["Colore","Glow Gel","colorazione gentile demi-permanente 1:1",[]],["Colore","Glow Cream","colorazione tono su tono 1:2",["gomma di guar"]],["Colore","Glow Blast","colorazione a pigmento diretto, pronta all'uso",["olio di Marula","olio di tsubaki"]],["Colore","Soon","colorazione permanente in 10 minuti",["coenzima Q10","olio di argan"]],["Colore","Glow Gentle Preparing Solution","rivelatore 6 volumi da miscelare con Glow Gel",[]],["Colore","Glow Gentle Hair Gloss","gloss che dà lucentezza al colore e ne alleggerisce l'intensità",["olio di camelia","vitamina C"]],["Decolorazioni","Blue Moon","polvere decolorante ad alta schiaritura, fino a 9 livelli",["K-PLEX"]],["Decolorazioni","Sombras","polvere decolorante ultra compatta per la mano libera",["K-PLEX"]],["Decolorazioni","White Pearl","polvere decolorante a schiaritura progressiva e controllata",["RE-PLEX Technology"]],["Wave","Wave","permanente delicata senza ammoniaca",["cisteina"]],["Styling","Absolute","gel extra forte",[]],["Styling","Curl Cream","crema per un riccio definito",[]],["Styling","Dress","fluido modellante",[]],["Styling","Dust","polvere volumizzante",[]],["Styling","Extra Volume","mousse volumizzante e texturizzante",[]],["Styling","Firewall","spray termoprotettore",[]],["Styling","Splash","spray volumizzante leggero, edizione limitata",[]],["Styling","Instant Beauty","leave-in extra condizionante",[]],["Styling","Ocean","spray effetto beach waves",[]],["Styling","Primer","spray preparatore protettivo",[]],["Styling","Revamp","crema per un controllo naturale",[]],["Styling","Shape","mousse a medio controllo",[]],["Styling","Shine","spray lucidante",[]],["Styling","Spaghetti","crema per un liscio perfetto",[]],["Styling","Texture","spray volumizzante",[]],["Styling","Untitled","crema corporizzante",[]],["Styling","Velvet","crema ultra lisciante",[]],["Styling","Yo","prodotto che amplifica i ricci",[]],["Styling","Adrenalin","lacca forte senza gas",[]],["Styling","Gale","lacca extra forte con gas",[]],["Styling","Glue","colla per un fissaggio estremo",[]],["Styling","Oil Non Oil","lozione idratante e texturizzante",[]],["Styling","Red Carpet","crema illuminante protettiva",[]],["Styling","Umbrella","spray anti-umidità",[]],["Styling","Volume (lacca)","lacca naturale senza gas",[]],["Styling","Wind","lacca forte con gas",[]],["Styling","Clay","pasta opaca dal finish naturale",[]],["Styling","Crystal","cera dal finish lucido, edizione limitata",[]],["Styling","Freedom (pasta)","pasta modellante dal finish naturale",[]],["Styling","Helmet","pasta texturizzante dal finish lucido",[]],["Styling","Mat","crema modellante dal finish opaco",[]],["Styling","Mud","argilla modellante dal finish opaco",[]],["Styling","Pomade","cera acquosa dal finish lucido",[]],["Styling","Spider","pasta fibrosa dal finish naturale",[]],["Styling","Work It","crema fibrosa dal finish naturale",[]],["Cura corpo","Bloom","mousse per il corpo che si trasforma in olio setoso",[]],["Accessori","Phon X-Light","asciugacapelli professionale leggero",[]],["Accessori","Phon 3800 D-Power","asciugacapelli professionale potente",[]],["Accessori","Supreme Styler","piastra lisciante",[]],["Accessori","Forbici Ak/06","forbici da taglio con astuccio",[]],["Accessori","Forbici Ck/34","forbici da sfoltimento con astuccio",[]]],"nevitaly":[["Oilisthic.","Scalp Respect Gentle Scrub","scrub delicato per esfoliare la cute prima dello shampoo, ogni 15 giorni",["acido salicilico","acido glicolico","acido sebacico"]],["Oilisthic.","Scalp Respect Cleanser","shampoo per lavaggi frequenti, per ogni tipo di cute e capello",["zinco","vitamina E","acido salicilico"]],["Oilisthic.","Scalp Respect Peeling","peeling pre-shampoo che purifica la cute e ne stimola il rinnovamento",["acido glicolico","acido salicilico","acido sebacico"]],["Oilisthic.","Scalp Awake Cleanser","shampoo delicato per capelli che tendono a cadere, prima dei trattamenti anticaduta",["oli essenziali di menta e pepe nero","pantenolo"]],["Oilisthic.","Scalp Awake Energising Lotion","lozione che previene la caduta stimolando il microcircolo",["oli essenziali di rosmarino, salvia e pepe nero"]],["Oilisthic.","Scalp Awake Superactive Lotion","lozione intensiva contro caduta e diradamento, anche quotidiana",["oli essenziali di salvia, rosmarino e pepe nero"]],["Oilisthic.","Scalp Awake Tonic","tonico energizzante da vaporizzare ogni giorno sui capelli che tendono a cadere",["acido ialuronico","oli essenziali di salvia e rosmarino","pantenolo"]],["Oilisthic.","Scalp Purity Pre-wash Peeling","peeling pre-shampoo purificante per cute impura con forfora",["zinco PCA","oli di jojoba e avocado","oli essenziali di lavanda, melaleuca e rosmarino"]],["Oilisthic.","Scalp Purity Cleanser","shampoo purificante per cute impura o con forfora",["alghe Dulse e Nori","oli essenziali di agrumi"]],["Oilisthic.","Scalp Balance Pre-wash Clay","argilla pre-shampoo che assorbe il sebo della cute grassa",["caolino","oli essenziali di agrumi"]],["Oilisthic.","Scalp Balance Cleanser","shampoo per cute grassa che controlla sebo e odori",["oli essenziali di agrumi"]],["Oilisthic.","Purity & Balance Lotion","lozione purificante per forfora grassa o secca, due volte a settimana",["oli essenziali di mandarino, cedro e limone","camomilla"]],["Oilisthic.","Scalp Soothing Cleanser","shampoo lenitivo per cute sensibile",["oli essenziali di finocchio, camomilla e cipresso"]],["Oilisthic.","Scalp Soothing Tonic","tonico calmante per cute sensibile o stressata",["pepe di Sichuan","camomilla"]],["Precious.","Hair & Body Cleanser","detergente delicato per capelli secchi e sfibrati, che protegge il colore",["avena","mandorla","arancio amaro"]],["Precious.","Protective Oil","olio che protegge lunghezze e punte da sole, sale e cloro",["olio di patchouli","olio di argan","olio di semi di lino"]],["Precious.","Restoring Mask","maschera intensiva che idrata e nutre i capelli secchi e sfibrati",["proteine del grano","melograno"]],["Shimmer.","Shimmer. Shampoo","shampoo nutriente e illuminante per capelli spenti e opachi",["lici","olio di semi di lino","bamboo"]],["Shimmer.","Shimmer. Mask","maschera illuminante per capelli spenti e opachi",["lici","olio di semi di lino","bamboo"]],["Shimmer.","Shimmer. Fluid","fluido che districa e lucida i capelli opachi dopo lo shampoo",["lici","olio di semi di lino","bamboo"]],["Shimmer.","Shimmer. Cream","crema pre-styling anticrespo per capelli spenti",["olio di semi di lino","lici","bamboo"]],["Nev.Blonde","Clay Rapid Lightener","polvere decolorante all'argilla per foil, mano libera e decappaggi, anche su ricci",["Blonde Ialo Builder","caolino"]],["Nev.Blonde","Ice 9 Tones Lightener","polvere decolorante che schiarisce fino a 9 toni, per foil e free hand",["Blonde Ialo Builder","gomma di guar","plex protettivo"]],["Synuosa","Synuosa Waving","liquido ondulante della permanente, per sostegno, volume e movimento",["cisteamina","olio di argan"]],["Synuosa","Synuosa Fixing","neutralizzante che fissa e stabilizza la permanente dopo il Waving",["olio di argan"]],["Nat.Infusion","Hydra Source Shampoo","shampoo idratante per ogni tipo di capello, anche colorato, che ridona elasticità",["acqua di riso fermentata","tè nero"]],["Nat.Infusion","Hydra Source Mask","maschera idratante per lunghezze e punte di ogni tipo di capello",["olio di marula","tè nero"]],["Nat.Infusion","Hydra Source Leave-in","spray senza risciacquo che idrata e disciplina ogni giorno",["olio di marula","tè nero","aloe vera"]],["Nat.Infusion","Repair Sublime Pre-wash","trattamento pre-shampoo che ripara e fortifica i capelli danneggiati",["proteine del pisello","acqua di riso fermentata","tè verde"]],["Nat.Infusion","Repair Sublime Shampoo","shampoo ristrutturante che rinforza e ripara i capelli danneggiati",["proteine del pisello","acqua di riso fermentata","tè verde"]],["Nat.Infusion","Repair Sublime Mask","maschera che nutre e rinforza i capelli danneggiati",["burro di cocco e karitè","proteine del pisello","tè verde"]],["Nat.Infusion","Repair Sublime Bond Locker","trattamento prima dell'asciugatura che districa, fortifica e leviga i capelli danneggiati",["proteine del pisello","acqua di riso fermentata","tè verde"]],["Nat.Infusion","Color Sublime Shampoo","shampoo delicato che ravviva il colore dei capelli colorati",["vite rossa","tè nero"]],["Nat.Infusion","Color Sublime Conditioner","balsamo che districa i capelli colorati e ne ravviva il colore senza appesantire",["olio di nocciolo di ciliegia","tè nero"]],["Nat.Infusion","Color Sublime Mask","maschera che nutre a fondo i capelli colorati e ne preserva la lucentezza",["olio di nocciolo di ciliegia","tè nero"]],["Nat.Infusion","Color Sublime Mousse","mousse che idrata i capelli colorati e previene sbiadimento e crespo",["olio di nocciolo di ciliegia","tè nero"]],["Nat.Infusion","Blonde Sublime Shampoo","shampoo antigiallo per capelli biondi, decolorati, grigi o bianchi",["pigmento viola","tè nero","mirtillo"]],["Nat.Infusion","Blonde Sublime Conditioner","balsamo che neutralizza i riflessi indesiderati e nutre i biondi",["acido ialuronico","olio di jojoba","tè nero"]],["Nat.Infusion","Filler Sublime Shampoo","shampoo rimpolpante per capelli fini o sfibrati, senza appesantire",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Conditioner","balsamo che dà corpo e lucentezza ai capelli fini o sfibrati",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Mask","maschera che nutre e rimpolpa i capelli fini o sfibrati",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Leave-in","spray senza risciacquo che rimpolpa i capelli fini",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Filler Sublime Lotion","lozione da spruzzare prima dell'asciugatura per dare corpo ai capelli fini",["olio di argan","mirra","tè nero"]],["Nat.Infusion","Curl Sublime Shampoo","shampoo per ricci e mossi che mantiene l'idratazione",["olio di babassu","fico","proteine della soia"]],["Nat.Infusion","Curl Sublime Conditioner","balsamo che idrata e definisce ricci e mossi, riducendo il crespo",["olio di babassu","fico","proteine della soia"]],["Nat.Infusion","Curl Sublime Mask","maschera nutriente che districa e definisce ricci e mossi",["olio di babassu","fico","proteine della soia"]],["Nat.Infusion","Curl Sublime Leave-in","fluido senza risciacquo che definisce ricci e onde e controlla il crespo",["olio di babassu","proteine della soia","zenzero"]],["Nat.Infusion","Curl Sublime Booster","siero da vaporizzare che ravviva il riccio, anche su capelli asciutti",["olio di babassu","fico","proteine della soia"]],["Nev.Style","Nutricare Oil","olio che nutre e protegge le lunghezze da calore, umidità e inquinamento",["olio di camomilla","olio di nocciolo di albicocca"]],["Nev.Style","Flawless Spray","spray lisciante e termoprotettore da usare prima della piastra",["acido gliossilico","castagna idrolizzata"]],["Nev.Style","Primer Beauty","crema pre-styling anticrespo che protegge dal calore",["gomma di guar"]],["Nev.Style","Lifting-up Spray","spray che dà volume leggero alle radici e tenuta alla piega",["quercia marina","tè verde","vite rossa"]],["Nev.Style","Volume Style Mousse","mousse volumizzante da applicare sui capelli umidi prima dell'asciugatura",["olio di ricino idrogenato"]],["Nev.Style","Ever Fixing","lacca dalla tenuta plasmabile da vaporizzare dopo l'asciugatura",["amminoacidi","oli essenziali di bergamotto e limone"]],["Nev.Style","Fixing Hairspray","lacca a tenuta duratura che dà volume alle radici senza residui",["quercia marina","vite rossa"]],["Nev.Style","Shaping Gel","gel a tenuta forte per modellare e definire",["olio di ricino idrogenato","olio di semi di cotone"]],["Nev.Style","Water Wax","cera all'acqua dal finish lucido e lunga tenuta",["olio di ricino idrogenato","olio di cedro"]],["Nev.Oxydant","Nev.Oxydant 5 VOL","attivatore in crema per tono su tono, ripigmentazione e copertura dei bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 10 VOL","attivatore in crema 10 volumi per colorazione e copertura dei bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 20 VOL","attivatore in crema 20 volumi per tonalizzare e coprire i bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 30 VOL","attivatore in crema 30 volumi per colorazione e copertura dei bianchi",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]],["Nev.Oxydant","Nev.Oxydant 40 VOL","attivatore in crema 40 volumi, il più forte della gamma",["olio di cotone","olio di nocciolo di ciliegia","camomilla"]]]};
+const PRODINFO = {"cotril": [["Hydra", "Hydra Infinity Milk", "latte spray tutto in uno che idrata e modella", []], ["Hydra", "Hydra Moisturizing Shampoo", "shampoo idratante per capelli disidratati", []], ["Hydra", "Hydra Moisturizing Mask", "maschera idratante per capelli disidratati", []], ["Hydra", "Hydra Moisturizing Mousse", "mousse idratante per capelli disidratati", []], ["Nutro", "Nutro High Nourishing Miracle Shampoo", "shampoo ultra-nutriente per capelli secchi e crespi", ["mix di 12 oli", "olio di Crambe abyssinica", "proteine del riso"]], ["Nutro", "Nutro Pre-Wash High Nourishing Butter", "burro pre-shampoo per un impacco nutriente anticrespo", ["mix di 12 oli", "olio di Crambe abyssinica", "proteine del riso"]], ["Nutro", "Nutro High Nourishing Miracle Mask", "maschera nutriente per capelli secchi e crespi", ["mix di 12 oli", "olio di Crambe abyssinica", "proteine del riso"]], ["Nutro", "Nutro Miracle Potion", "lozione nutriente senza risciacquo", ["mix di 12 oli", "olio di Crambe abyssinica", "proteine del riso"]], ["Nutro", "Nutro Overnight High Nourishing Serum", "siero nutriente da lasciare in posa durante la notte", ["mix di 12 oli", "olio di Crambe abyssinica", "proteine del riso"]], ["Nutro", "Nutro High Nourishing Miracle Oil", "olio nutriente per lunghezze secche", ["mix di 12 oli", "olio di Crambe abyssinica", "proteine del riso"]], ["Regeneration", "Regeneration Preparing Shampoo", "shampoo preparatore prima del trattamento ricostruttivo", ["fitocheratina", "olio di pesca"]], ["Regeneration", "Regeneration Repairing Shampoo", "shampoo riparatore per capelli danneggiati", ["fitocheratina", "olio di pesca"]], ["Regeneration", "Regeneration Repairing Treatment", "trattamento riparatore per capelli danneggiati da colore e decolorazione", ["fitocheratina", "olio di pesca"]], ["Regeneration", "Regeneration Repairing Intensive Fluid", "fluido ricostruttore intensivo", ["fitocheratina", "olio di pesca"]], ["Regeneration", "Regeneration Everyday Repairing Dry Serum", "siero riparatore secco per l'uso di tutti i giorni", ["fitocheratina", "olio di pesca"]], ["Regeneration", "Regeneration Mirror Effect Split Ends Spray", "spray che sigilla le doppie punte con effetto specchio", ["fitocheratina", "olio di pesca"]], ["Regeneration", "Regeneration Repairing Hair Mist", "spray riparatore leggero", ["fitocheratina", "olio di pesca"]], ["Volume", "Volume Shampoo Solido", "shampoo solido volumizzante per capelli fini", ["collagene", "carbocisteina", "zenzero"]], ["Volume", "Volume Shampoo", "shampoo volumizzante per capelli fini e senza corpo", ["collagene", "carbocisteina", "zenzero"]], ["Volume", "Volume Conditioner", "balsamo volumizzante che non appesantisce", ["collagene", "carbocisteina", "zenzero"]], ["Volume", "Volume Roots Spray", "spray che dà volume alle radici", ["collagene", "carbocisteina", "zenzero"]], ["Curl", "Curl Shampoo Solido", "shampoo solido per capelli ricci e mossi", ["estratto di bamboo", "burro vegetale"]], ["Curl", "Curl Shampoo", "shampoo per capelli ricci", ["estratto di bamboo", "burro vegetale"]], ["Curl", "Curl Conditioner", "balsamo per capelli ricci", ["estratto di bamboo", "burro vegetale"]], ["Curl", "Curl Spray Ravviva Ricci", "spray che ravviva i ricci tra un lavaggio e l'altro", ["estratto di bamboo", "burro vegetale"]], ["Curl", "Curl Maschera Monouso", "maschera monodose per capelli ricci", ["estratto di bamboo", "burro vegetale"]], ["Colorlife", "Colorlife Illuminating and Protective Shampoo", "shampoo protettivo e illuminante per capelli colorati", ["polimero termo-protettivo", "attivo acidificante"]], ["Colorlife", "Colorlife Multi-Benefit Spray", "spray multifunzione senza risciacquo per capelli colorati", ["polimero termo-protettivo", "attivo acidificante"]], ["Colorlife", "Colorlife Protective Conditioner", "balsamo protettivo per capelli colorati", ["polimero termo-protettivo", "attivo acidificante"]], ["Cool Brunette", "Cool Brunette Anti-Orange Shampoo", "shampoo anti-arancio per capelli castani", ["pigmento blu", "estratto di dattero"]], ["Cool Brunette", "Cool Brunette Anti-Orange Mask", "maschera anti-arancio per capelli castani", ["pigmento blu", "estratto di dattero"]], ["Cool Brunette", "Cool Brunette Intense Anti-Orange Shampoo", "shampoo anti-arancio intenso per castani con forti riflessi caldi", ["pigmento blu", "estratto di dattero"]], ["Cool Brunette", "Cool Brunette Intense Anti-Orange Mask", "maschera anti-arancio intensa per castani", ["pigmento blu", "estratto di dattero"]], ["Icy Blond", "Icy Blond Purple Shampoo", "shampoo antigiallo per uso frequente, per un biondo freddo", ["estratto di caviale", "mirtillo nero"]], ["Icy Blond", "Icy Blond Extra Purple Shampoo", "shampoo antigiallo a pigmento viola extra intenso", ["estratto di caviale", "mirtillo nero"]], ["Icy Blond", "Icy Blond Purple Conditioner", "balsamo antigiallo dal leggero pigmento viola", ["estratto di caviale", "mirtillo nero"]], ["Icy Blond", "Icy Blond Deep Reinforcing Mask", "maschera ristrutturante che rinforza i capelli biondi", ["estratto di caviale", "olio di tsubaki"]], ["Icy Blond", "Icy Blond Deep Reinforcing Serum", "siero rinforzante senza risciacquo per biondi", ["estratto di caviale", "olio di tsubaki"]], ["Icy Blond", "Icy Blond Purple Mousse", "mousse antigiallo condizionante", ["estratto di caviale", "mirtillo nero"]], ["Freedom", "Freedom Hair & Body Cleanser", "gel doccia idratante per capelli e corpo, uso frequente", ["Rice Complex", "tè nero", "aloe"]], ["Freedom", "Freedom Hydrating Cream", "crema corpo idratante ultra-leggera", ["Rice Complex", "tè nero", "aloe"]], ["Freedom", "Freedom Multi-Action Daily Conditioner", "balsamo multiazione per uso frequente", ["Rice Complex", "tè nero", "aloe"]], ["Freedom", "Freedom Multi-Action Daily Leave-in", "spray leave-in multiazione per tutti i capelli", ["Rice Complex", "tè nero", "aloe"]], ["Freedom", "Freedom Multi-Action Daily Shampoo", "shampoo multiazione per uso frequente", ["Rice Complex", "tè nero", "aloe"]], ["Freedom", "Freedom Refreshing Hair Mist", "spray rinfrescante che neutralizza gli odori", ["Rice Complex", "tè nero", "aloe"]], ["Beach", "Beach Hair & Body Shampoo", "shampoo doccia 2 in 1 per capelli e corpo dopo il mare", ["alga rossa", "acqua di cocco"]], ["Beach", "Beach After Sun Recovery Mask", "maschera riparatrice doposole", ["alga rossa", "acqua di cocco"]], ["Beach", "Beach Sun Protective Milk", "latte solare che protegge i capelli dal sole", ["alga rossa", "acqua di cocco"]], ["Scalp Care", "Balance Sebum Normalizing Scalp Lotion", "lozione normalizzante per cute grassa", ["germogli di erba medica e di lino"]], ["Scalp Care", "Balance Sebum Normalizing Shampoo", "shampoo normalizzante per cute grassa", ["germogli di erba medica e di lino"]], ["Scalp Care", "Life Anti-Hair Loss Densifying Shampoo", "shampoo anticaduta densificante", ["germogli di erba medica e di lino"]], ["Scalp Care", "Life Anti-Hair Loss Intensive Scalp Lotion", "lozione intensiva anticaduta", ["germogli di erba medica e di lino"]], ["Scalp Care", "Life Densifying Intensive Scalp Lotion", "lozione intensiva densificante", ["germogli di erba medica e di lino"]], ["Scalp Care", "Purity Anti-Dandruff Micro-Peeling", "scrub antiforfora per il cuoio capelluto", ["germogli di erba medica e di lino"]], ["Scalp Care", "Purity Purifying Shampoo For Dry Scalp", "shampoo purificante antiforfora per cute secca", ["germogli di erba medica e di lino"]], ["Scalp Care", "Purity Purifying Shampoo For Oily Scalp", "shampoo purificante antiforfora per cute grassa", ["germogli di erba medica e di lino"]], ["Scalp Care", "Purity Anti-Dandruff Scalp Lotion", "lozione antiforfora", ["germogli di erba medica e di lino"]], ["Scalp Care", "Sense Calming Lotion", "lozione calmante per cute sensibile", ["germogli di erba medica e di lino"]], ["Scalp Care", "Sense Calming Pre-Shampoo", "pre-shampoo per cute sensibile", ["germogli di erba medica e di lino"]], ["Scalp Care", "Sense Calming Shampoo", "shampoo calmante per cute sensibile", ["germogli di erba medica e di lino"]], ["Scalp Care", "Sos Scalp Detoxifying Clay", "argilla detossinante per il cuoio capelluto", ["germogli di erba medica e di lino"]], ["Timeless", "Timeless Anti-age Shampoo", "shampoo anti-age idratante e delicato", ["acido ialuronico", "proteine di quinoa", "bakuchiol"]], ["Timeless", "Timeless Anti-age Mask", "maschera anti-age condizionante", ["acido ialuronico", "proteine di quinoa", "bakuchiol"]], ["Timeless", "Timeless Anti-age Water", "trattamento levigante anti-age", ["acido ialuronico", "acqua di riso fermentata"]], ["Timeless", "Timeless Anti-age Elixir", "elisir di bellezza anti-age a effetto specchio", ["acido ialuronico", "bakuchiol"]], ["Timeless", "Timeless Anti-age Complex", "trattamento intensivo anti-age idratante e illuminante", ["acido ialuronico", "proteine di quinoa"]], ["K-Smooth", "K-Smooth Pre-Treatment Shampoo", "shampoo da usare prima del trattamento lisciante", ["cheratina idrolizzata", "carbocisteina"]], ["K-Smooth", "K-Smooth Supreme Keratin Shampoo", "shampoo di mantenimento alla cheratina dopo la lisciatura", ["cheratina idrolizzata", "olio di cocco"]], ["K-Smooth", "K-Smooth Supreme Keratin Mask", "maschera di mantenimento alla cheratina", ["cheratina idrolizzata", "olio di cocco"]], ["K-Smooth", "K-Smooth Intense Hydrating Mask", "maschera intensiva districante", ["cheratina idrolizzata", "olio di cocco"]], ["K-Smooth", "K-Smooth Long Lasting Smoothing Fluid", "fluido disciplinante a lunga durata", ["cheratina idrolizzata", "carbocisteina"]], ["K-Smooth", "K-Smooth Supreme Serum", "siero setificante", ["cheratina idrolizzata", "olio di cocco"]], ["Make Up", "Make Up Beige Powder", "maschera colorante condizionante dal riflesso beige", ["olio di Pequi"]], ["Make Up", "Make Up Coffee Bronzer", "maschera colorante condizionante dal riflesso caffè", ["olio di Pequi"]], ["Make Up", "Make Up Glowy Golden Blonde", "maschera colorante condizionante dal riflesso biondo dorato", ["olio di Pequi"]], ["Make Up", "Make Up Purple Blush", "maschera colorante condizionante dal riflesso viola", ["olio di Pequi"]], ["Make Up", "Make Up Red Lipstick", "maschera colorante condizionante dal riflesso rosso", ["olio di Pequi"]], ["Make Up", "Make Up Shimmer Copper", "maschera colorante condizionante dal riflesso ramato", ["olio di Pequi"]], ["Make Up", "Make Up Sunlight Blonde", "maschera colorante condizionante dal riflesso biondo luminoso", ["olio di Pequi"]], ["Prodotti tecnici", "Sealer Shampoo", "shampoo sigillante dopo il colore: toglie i residui e riporta il pH", ["proteine vegetali", "filtro solare"]], ["Prodotti tecnici", "Preparing Shampoo", "shampoo che prepara i capelli prima del colore", ["complesso di proteine"]], ["Prodotti tecnici", "Scalp Sealer", "miscela sigillante pre-colore che protegge la cute dalla tinta", []], ["Prodotti tecnici", "Barrier Cream", "crema barriera antimacchia da stendere lungo l'attaccatura prima del colore", ["vitamina F"]], ["Prodotti tecnici", "Stain Remover", "smacchiatore che toglie le macchie di colore dalla pelle", []], ["Prodotti tecnici", "Equalizer", "equalizzatore del pH e della porosità che districa prima del servizio tecnico", ["pantenolo", "proteine vegetali"]], ["Prodotti tecnici", "Extreme", "leave-in multifunzionale da spruzzare prima della piega", ["complesso di proteine", "vitamina E"]], ["Prodotti tecnici", "Densicolor", "fluido che addensa la miscela colorante per le tecniche a mano libera", []], ["Prodotti tecnici", "Oxycream", "ossidante cosmetico in crema per la colorazione", []], ["Colore", "Glow One", "colorazione permanente con un bilanciato contenuto di ammoniaca", []], ["Colore", "Glow Zero", "colorazione permanente senza ammoniaca", ["proteine di riso"]], ["Colore", "Glow Tech", "colorazione permanente senza resorcina", []], ["Colore", "Glow Gel", "colorazione gentile demi-permanente 1:1", []], ["Colore", "Glow Cream", "colorazione tono su tono 1:2", ["gomma di guar"]], ["Colore", "Glow Blast", "colorazione a pigmento diretto, pronta all'uso", ["olio di Marula", "olio di tsubaki"]], ["Colore", "Soon", "colorazione permanente in 10 minuti", ["coenzima Q10", "olio di argan"]], ["Colore", "Glow Gentle Preparing Solution", "rivelatore 6 volumi da miscelare con Glow Gel", []], ["Colore", "Glow Gentle Hair Gloss", "gloss che dà lucentezza al colore e ne alleggerisce l'intensità", ["olio di camelia", "vitamina C"]], ["Decolorazioni", "Blue Moon", "polvere decolorante ad alta schiaritura, fino a 9 livelli", ["K-PLEX"]], ["Decolorazioni", "Sombras", "polvere decolorante ultra compatta per la mano libera", ["K-PLEX"]], ["Decolorazioni", "White Pearl", "polvere decolorante a schiaritura progressiva e controllata", ["RE-PLEX Technology"]], ["Wave", "Wave", "permanente delicata senza ammoniaca", ["cisteina"]], ["Styling", "Absolute", "gel extra forte", []], ["Styling", "Curl Cream", "crema per un riccio definito", []], ["Styling", "Dress", "fluido modellante", []], ["Styling", "Dust", "polvere volumizzante", []], ["Styling", "Extra Volume", "mousse volumizzante e texturizzante", []], ["Styling", "Firewall", "spray termoprotettore", []], ["Styling", "Splash", "spray volumizzante leggero, edizione limitata", []], ["Styling", "Instant Beauty", "leave-in extra condizionante", []], ["Styling", "Ocean", "spray effetto beach waves", []], ["Styling", "Primer", "spray preparatore protettivo", []], ["Styling", "Revamp", "crema per un controllo naturale", []], ["Styling", "Shape", "mousse a medio controllo", []], ["Styling", "Shine", "spray lucidante", []], ["Styling", "Spaghetti", "crema per un liscio perfetto", []], ["Styling", "Texture", "spray volumizzante", []], ["Styling", "Untitled", "crema corporizzante", []], ["Styling", "Velvet", "crema ultra lisciante", []], ["Styling", "Yo", "prodotto che amplifica i ricci", []], ["Styling", "Adrenalin", "lacca forte senza gas", []], ["Styling", "Gale", "lacca extra forte con gas", []], ["Styling", "Glue", "colla per un fissaggio estremo", []], ["Styling", "Oil Non Oil", "lozione idratante e texturizzante", []], ["Styling", "Red Carpet", "crema illuminante protettiva", []], ["Styling", "Umbrella", "spray anti-umidità", []], ["Styling", "Volume (lacca)", "lacca naturale senza gas", []], ["Styling", "Wind", "lacca forte con gas", []], ["Styling", "Clay", "pasta opaca dal finish naturale", []], ["Styling", "Crystal", "cera dal finish lucido, edizione limitata", []], ["Styling", "Freedom (pasta)", "pasta modellante dal finish naturale", []], ["Styling", "Helmet", "pasta texturizzante dal finish lucido", []], ["Styling", "Mat", "crema modellante dal finish opaco", []], ["Styling", "Mud", "argilla modellante dal finish opaco", []], ["Styling", "Pomade", "cera acquosa dal finish lucido", []], ["Styling", "Spider", "pasta fibrosa dal finish naturale", []], ["Styling", "Work It", "crema fibrosa dal finish naturale", []], ["Cura corpo", "Bloom", "mousse per il corpo che si trasforma in olio setoso", []], ["Accessori", "Phon X-Light", "asciugacapelli professionale leggero", []], ["Accessori", "Phon 3800 D-Power", "asciugacapelli professionale potente", []], ["Accessori", "Supreme Styler", "piastra lisciante", []], ["Accessori", "Forbici Ak/06", "forbici da taglio con astuccio", []], ["Accessori", "Forbici Ck/34", "forbici da sfoltimento con astuccio", []]], "nevitaly": [["Oilisthic.", "Scalp Respect Gentle Scrub", "scrub delicato per esfoliare la cute prima dello shampoo, ogni 15 giorni", ["acido salicilico", "acido glicolico", "acido sebacico"]], ["Oilisthic.", "Scalp Respect Cleanser", "shampoo per lavaggi frequenti, per ogni tipo di cute e capello", ["zinco", "vitamina E", "acido salicilico"]], ["Oilisthic.", "Scalp Respect Peeling", "peeling pre-shampoo che purifica la cute e ne stimola il rinnovamento", ["acido glicolico", "acido salicilico", "acido sebacico"]], ["Oilisthic.", "Scalp Awake Cleanser", "shampoo delicato per capelli che tendono a cadere, prima dei trattamenti anticaduta", ["oli essenziali di menta e pepe nero", "pantenolo"]], ["Oilisthic.", "Scalp Awake Energising Lotion", "lozione che previene la caduta stimolando il microcircolo", ["oli essenziali di rosmarino, salvia e pepe nero"]], ["Oilisthic.", "Scalp Awake Superactive Lotion", "lozione intensiva contro caduta e diradamento, anche quotidiana", ["oli essenziali di salvia, rosmarino e pepe nero"]], ["Oilisthic.", "Scalp Awake Tonic", "tonico energizzante da vaporizzare ogni giorno sui capelli che tendono a cadere", ["acido ialuronico", "oli essenziali di salvia e rosmarino", "pantenolo"]], ["Oilisthic.", "Scalp Purity Pre-wash Peeling", "peeling pre-shampoo purificante per cute impura con forfora", ["zinco PCA", "oli di jojoba e avocado", "oli essenziali di lavanda, melaleuca e rosmarino"]], ["Oilisthic.", "Scalp Purity Cleanser", "shampoo purificante per cute impura o con forfora", ["alghe Dulse e Nori", "oli essenziali di agrumi"]], ["Oilisthic.", "Scalp Balance Pre-wash Clay", "argilla pre-shampoo che assorbe il sebo della cute grassa", ["caolino", "oli essenziali di agrumi"]], ["Oilisthic.", "Scalp Balance Cleanser", "shampoo per cute grassa che controlla sebo e odori", ["oli essenziali di agrumi"]], ["Oilisthic.", "Purity & Balance Lotion", "lozione purificante per forfora grassa o secca, due volte a settimana", ["oli essenziali di mandarino, cedro e limone", "camomilla"]], ["Oilisthic.", "Scalp Soothing Cleanser", "shampoo lenitivo per cute sensibile", ["oli essenziali di finocchio, camomilla e cipresso"]], ["Oilisthic.", "Scalp Soothing Tonic", "tonico calmante per cute sensibile o stressata", ["pepe di Sichuan", "camomilla"]], ["Precious.", "Hair & Body Cleanser", "detergente delicato per capelli secchi e sfibrati, che protegge il colore", ["avena", "mandorla", "arancio amaro"]], ["Precious.", "Protective Oil", "olio che protegge lunghezze e punte da sole, sale e cloro", ["olio di patchouli", "olio di argan", "olio di semi di lino"]], ["Precious.", "Restoring Mask", "maschera intensiva che idrata e nutre i capelli secchi e sfibrati", ["proteine del grano", "melograno"]], ["Shimmer.", "Shimmer. Shampoo", "shampoo nutriente e illuminante per capelli spenti e opachi", ["lici", "olio di semi di lino", "bamboo"]], ["Shimmer.", "Shimmer. Mask", "maschera illuminante per capelli spenti e opachi", ["lici", "olio di semi di lino", "bamboo"]], ["Shimmer.", "Shimmer. Fluid", "fluido che districa e lucida i capelli opachi dopo lo shampoo", ["lici", "olio di semi di lino", "bamboo"]], ["Shimmer.", "Shimmer. Cream", "crema pre-styling anticrespo per capelli spenti", ["olio di semi di lino", "lici", "bamboo"]], ["Nev.Blonde", "Clay Rapid Lightener", "polvere decolorante all'argilla per foil, mano libera e decappaggi, anche su ricci", ["Blonde Ialo Builder", "caolino"]], ["Nev.Blonde", "Ice 9 Tones Lightener", "polvere decolorante che schiarisce fino a 9 toni, per foil e free hand", ["Blonde Ialo Builder", "gomma di guar", "plex protettivo"]], ["Synuosa", "Synuosa Waving", "liquido ondulante della permanente, per sostegno, volume e movimento", ["cisteamina", "olio di argan"]], ["Synuosa", "Synuosa Fixing", "neutralizzante che fissa e stabilizza la permanente dopo il Waving", ["olio di argan"]], ["Nat.Infusion", "Hydra Source Shampoo", "shampoo idratante per ogni tipo di capello, anche colorato, che ridona elasticità", ["acqua di riso fermentata", "tè nero"]], ["Nat.Infusion", "Hydra Source Mask", "maschera idratante per lunghezze e punte di ogni tipo di capello", ["olio di marula", "tè nero"]], ["Nat.Infusion", "Hydra Source Leave-in", "spray senza risciacquo che idrata e disciplina ogni giorno", ["olio di marula", "tè nero", "aloe vera"]], ["Nat.Infusion", "Repair Sublime Pre-wash", "trattamento pre-shampoo che ripara e fortifica i capelli danneggiati", ["proteine del pisello", "acqua di riso fermentata", "tè verde"]], ["Nat.Infusion", "Repair Sublime Shampoo", "shampoo ristrutturante che rinforza e ripara i capelli danneggiati", ["proteine del pisello", "acqua di riso fermentata", "tè verde"]], ["Nat.Infusion", "Repair Sublime Mask", "maschera che nutre e rinforza i capelli danneggiati", ["burro di cocco e karitè", "proteine del pisello", "tè verde"]], ["Nat.Infusion", "Repair Sublime Bond Locker", "trattamento prima dell'asciugatura che districa, fortifica e leviga i capelli danneggiati", ["proteine del pisello", "acqua di riso fermentata", "tè verde"]], ["Nat.Infusion", "Color Sublime Shampoo", "shampoo delicato che ravviva il colore dei capelli colorati", ["vite rossa", "tè nero"]], ["Nat.Infusion", "Color Sublime Conditioner", "balsamo che districa i capelli colorati e ne ravviva il colore senza appesantire", ["olio di nocciolo di ciliegia", "tè nero"]], ["Nat.Infusion", "Color Sublime Mask", "maschera che nutre a fondo i capelli colorati e ne preserva la lucentezza", ["olio di nocciolo di ciliegia", "tè nero"]], ["Nat.Infusion", "Color Sublime Mousse", "mousse che idrata i capelli colorati e previene sbiadimento e crespo", ["olio di nocciolo di ciliegia", "tè nero"]], ["Nat.Infusion", "Blonde Sublime Shampoo", "shampoo antigiallo per capelli biondi, decolorati, grigi o bianchi", ["pigmento viola", "tè nero", "mirtillo"]], ["Nat.Infusion", "Blonde Sublime Conditioner", "balsamo che neutralizza i riflessi indesiderati e nutre i biondi", ["acido ialuronico", "olio di jojoba", "tè nero"]], ["Nat.Infusion", "Filler Sublime Shampoo", "shampoo rimpolpante per capelli fini o sfibrati, senza appesantire", ["olio di argan", "mirra", "tè nero"]], ["Nat.Infusion", "Filler Sublime Conditioner", "balsamo che dà corpo e lucentezza ai capelli fini o sfibrati", ["olio di argan", "mirra", "tè nero"]], ["Nat.Infusion", "Filler Sublime Mask", "maschera che nutre e rimpolpa i capelli fini o sfibrati", ["olio di argan", "mirra", "tè nero"]], ["Nat.Infusion", "Filler Sublime Leave-in", "spray senza risciacquo che rimpolpa i capelli fini", ["olio di argan", "mirra", "tè nero"]], ["Nat.Infusion", "Filler Sublime Lotion", "lozione da spruzzare prima dell'asciugatura per dare corpo ai capelli fini", ["olio di argan", "mirra", "tè nero"]], ["Nat.Infusion", "Curl Sublime Shampoo", "shampoo per ricci e mossi che mantiene l'idratazione", ["olio di babassu", "fico", "proteine della soia"]], ["Nat.Infusion", "Curl Sublime Conditioner", "balsamo che idrata e definisce ricci e mossi, riducendo il crespo", ["olio di babassu", "fico", "proteine della soia"]], ["Nat.Infusion", "Curl Sublime Mask", "maschera nutriente che districa e definisce ricci e mossi", ["olio di babassu", "fico", "proteine della soia"]], ["Nat.Infusion", "Curl Sublime Leave-in", "fluido senza risciacquo che definisce ricci e onde e controlla il crespo", ["olio di babassu", "proteine della soia", "zenzero"]], ["Nat.Infusion", "Curl Sublime Booster", "siero da vaporizzare che ravviva il riccio, anche su capelli asciutti", ["olio di babassu", "fico", "proteine della soia"]], ["Nev.Style", "Nutricare Oil", "olio che nutre e protegge le lunghezze da calore, umidità e inquinamento", ["olio di camomilla", "olio di nocciolo di albicocca"]], ["Nev.Style", "Flawless Spray", "spray lisciante e termoprotettore da usare prima della piastra", ["acido gliossilico", "castagna idrolizzata"]], ["Nev.Style", "Primer Beauty", "crema pre-styling anticrespo che protegge dal calore", ["gomma di guar"]], ["Nev.Style", "Lifting-up Spray", "spray che dà volume leggero alle radici e tenuta alla piega", ["quercia marina", "tè verde", "vite rossa"]], ["Nev.Style", "Volume Style Mousse", "mousse volumizzante da applicare sui capelli umidi prima dell'asciugatura", ["olio di ricino idrogenato"]], ["Nev.Style", "Ever Fixing", "lacca dalla tenuta plasmabile da vaporizzare dopo l'asciugatura", ["amminoacidi", "oli essenziali di bergamotto e limone"]], ["Nev.Style", "Fixing Hairspray", "lacca a tenuta duratura che dà volume alle radici senza residui", ["quercia marina", "vite rossa"]], ["Nev.Style", "Shaping Gel", "gel a tenuta forte per modellare e definire", ["olio di ricino idrogenato", "olio di semi di cotone"]], ["Nev.Style", "Water Wax", "cera all'acqua dal finish lucido e lunga tenuta", ["olio di ricino idrogenato", "olio di cedro"]], ["Nev.Oxydant", "Nev.Oxydant 5 VOL", "attivatore in crema per tono su tono, ripigmentazione e copertura dei bianchi", ["olio di cotone", "olio di nocciolo di ciliegia", "camomilla"]], ["Nev.Oxydant", "Nev.Oxydant 10 VOL", "attivatore in crema 10 volumi per colorazione e copertura dei bianchi", ["olio di cotone", "olio di nocciolo di ciliegia", "camomilla"]], ["Nev.Oxydant", "Nev.Oxydant 20 VOL", "attivatore in crema 20 volumi per tonalizzare e coprire i bianchi", ["olio di cotone", "olio di nocciolo di ciliegia", "camomilla"]], ["Nev.Oxydant", "Nev.Oxydant 30 VOL", "attivatore in crema 30 volumi per colorazione e copertura dei bianchi", ["olio di cotone", "olio di nocciolo di ciliegia", "camomilla"]], ["Nev.Oxydant", "Nev.Oxydant 40 VOL", "attivatore in crema 40 volumi, il più forte della gamma", ["olio di cotone", "olio di nocciolo di ciliegia", "camomilla"]]], "jalyd": [["Colore", "J The Colour", "colorazione in olio con acidi della frutta e vitamina C", ["vitamina C", "alfaidrossiacidi"]], ["Colore", "Color Head", "colorazione in olio senza ammoniaca", ["argan bio", "macadamia bio", "aloe"]], ["Colore", "Color Cream", "colorazione in crema ad ossidazione con formula Pigment Plus", ["acido di frutta liofilizzato", "collagene"]], ["Colore", "Color & Color", "colorazione in crema che copre il 100% dei capelli bianchi", []], ["Colore", "LightON", "crema che decolora e pigmenta con una sola applicazione", []], ["Colore", "Infinity Ré-vive", "spray colore senza risciacquo che ravviva i riflessi", ["equiseto", "germe di grano", "cheratina"]], ["Prodotti tecnici", "Color Energy", "emulsione ossidante in crema da miscelare alla colorazione", []], ["Prodotti tecnici", "Energy Cream", "addensante neutro per colorazioni in crema o in gel", []], ["Prodotti tecnici", "Joinex", "trattamento protettivo multifunzione che ristruttura la cheratina durante i servizi tecnici", ["18 aminoacidi", "acido jaluronico", "proteine vegetali"]], ["Prodotti tecnici", "Sleek Process", "sistema lisciante per capelli crespi e ribelli", ["acido gliossilico"]], ["Prodotti tecnici", "Twist&Twist", "sistema per la permanente, con liquido ondulante e neutralizzante", []], ["Deco System", "Deco Balayage 7", "decolorante compatto per mano libera, schiarisce fino a 7 livelli", []], ["Deco System", "Deco Protect 9", "polvere decolorante che schiarisce fino a 9 livelli idratando", []], ["Deco System", "Power Blond Blu", "polvere decolorante celeste per un biondo luminosissimo", ["proteine del mais"]], ["Deco System", "Bleaching Sand", "polvere decolorante non volatile al profumo di mela", ["aloe", "calendula"]], ["Deco System", "Flash Lighting System", "schiarente delicato a bassa percentuale di perossido", []], ["Deco System", "Free Hand Blond Hair", "decolorante per schiariture a mano libera", []], ["Deco System", "Sugar Blond Hair", "polvere decolorante per schiariture in salone", []], ["Biocomplex", "Biominoil", "olio mineralizzante che nutre e dà lucentezza", ["alga Wakame", "ginseng"]], ["Biocomplex", "Eleven Fluid", "maschera spray senza risciacquo con più benefici in uno", []], ["Biocomplex", "Hydrating Conditioner", "balsamo idratante per capelli secchi", []], ["Biocomplex", "Istant Repair", "trattamento riparatore rapido per capelli danneggiati", []], ["Biocomplex", "Nourishing Shampoo", "shampoo nutriente per lavaggi frequenti", []], ["Biocomplex", "Restructuring Spray", "spray ristrutturante senza risciacquo", []], ["Biocomplex", "Tonlight Shampoo", "shampoo antigiallo per capelli biondi, grigi o decolorati", []], ["Biocomplex", "Repairing Cream", "maschera in crema ristrutturante per capelli danneggiati", []], ["Biophorma", "Drops of Silk", "gocce setificanti che lucidano le punte", []], ["Biophorma", "Foam Brushing", "mousse per la piega a spazzola con il phon", []], ["Biophorma", "Foam Fix", "mousse fissante per tenere la piega", []], ["Biophorma", "Hair Spray No Gas", "lacca senza gas, a erogazione nebulizzata", []], ["Biophorma", "Power Spray", "lacca spray a tenuta forte", []], ["Biophorma", "Shine Spray Gloss", "spray lucidante per il finish", []], ["Biophorma", "Water Wax", "cera all'acqua per definire le ciocche", []], ["Biophorma", "XGum", "gomma modellante per acconciature definite", []], ["Biophorma", "Curly Chaos", "pasta modellante per ricci e onde", []], ["Biophorma", "Molding", "pasta per modellare e dare texture", []], ["Biophorma", "Straight System Fluid", "fluido lisciante da usare con phon e piastra", []], ["Lady J", "Lady J Shampoo", "shampoo delicato all'estratto di perla", ["estratto di perla"]], ["Lady J", "Lady J Conditioner", "balsamo districante all'estratto di perla", ["estratto di perla"]], ["Lady J", "Curly Fluid", "fluido per definire i ricci", ["estratto di perla"]], ["Lady J", "Scented", "profumo spray per capelli", []], ["Lady J", "X BoTo-c", "trattamento rimpolpante effetto botox per capelli sfibrati", []], ["Intensive", "Retinol-H", "trattamento intensivo per cute e capelli deboli", []], ["Intensive", "Shampoo Energizzante", "shampoo energizzante per capelli deboli", []], ["omeOrganic", "Daily Hair Bath", "bagno delicato per lavaggi frequenti", ["olio di oliva", "olio di Marula"]], ["omeOrganic", "Daily Mask", "maschera per uso frequente", ["olio di oliva", "olio di Marula"]], ["omeOrganic", "Curly Restore", "fluido ristrutturante senza risciacquo per capelli ricci", []], ["omeOrganic", "Solubre Oils", "miscela di oli vegetali preziosi per cute e capelli", []], ["omeOrganic", "Oils & Keratin", "maschera per capelli sfibrati, aridi e danneggiati", ["cheratina"]], ["omeOrganic", "Hydrating Hair Bath", "bagno idratante per capelli secchi", []], ["omeOrganic", "Omeogenesi", "trattamento preventivo anticaduta", ["cellule staminali vegetali di Laminaria Digitata"]]]};
 (function(){
   const GENERIC=["Prodotti tecnici","Colore","Decolorazioni","Styling","Accessori","Cura corpo"];
   for(const b in PRODINFO){
@@ -603,9 +616,29 @@ const PRODINFO = {"cotril":[["Hydra","Hydra Infinity Milk","latte spray tutto in
 /* ===== Generatore ===== */
 const PTYPES=["shampoo","balsamo","maschera","pre-shampoo","lozione","tonico","scrub","peeling","spray","siero","olio","crema","mousse","lacca","gel","cera","pasta","argilla","polvere","colorazione","attivatore","fluido","latte","leave-in","forbici","asciugacapelli","piastra"];
 const ptype = f => { const w=f.toLowerCase(); return PTYPES.find(t=>w.startsWith(t)) || PTYPES.find(t=>w.includes(t)) || "altro"; };
+const PCAT=[
+ ["decolorazione",/decolor|schiar|bleach/],
+ ["ossidante",/ossidant|attivatore|rivelatore|\bvol\b/],
+ ["permanente",/permanente|ondulant|ondulazione/],
+ ["tecnico",/barriera|macchi|smacchi|addensante|porosit|equalizz|sigillant|preparator|ph |residui|protettivo multifunzione|lisciante con shampoo|sistema lisciante/],
+ ["colore",/colorazion|colorante|nuance|riflessi|pigment|tono su tono|spray colore|copre .*bianchi|gloss/],
+ ["attrezzi",/^(forbici|asciugacapelli|piastra)/],
+ ["styling",/lacca|\bgel\b|\bcera\b|pasta|gomma|argilla|colla|mousse (fiss|per la piega|volumizz|modell)|modell|texture|piega|lucidant|finish|volume alle radici|ricci e onde|definire|onde da spiaggia|termoprotett|anticrespo|calore/],
+ ["cute",/cute|forfora|caduta|sebo|scalp|tonico|scrub|peeling|lozione|esfoli/],
+ ["lavaggio",/shampoo|bagno|detergent|cleanser|lavaggi/],
+ ["condizionante",/balsamo|conditioner|districa/]
+];
+const NOUNCAT={shampoo:"lavaggio",bagno:"lavaggio",detergente:"lavaggio",balsamo:"condizionante",lacca:"styling",gel:"styling",cera:"styling",pasta:"styling",gomma:"styling",colla:"styling",lozione:"cute",tonico:"cute",scrub:"cute",peeling:"cute","pre-shampoo":"cute",colorazione:"colore",gloss:"colore",polvere:"decolorazione",decolorante:"decolorazione",schiarente:"decolorazione",attivatore:"ossidante",ossidante:"ossidante",rivelatore:"ossidante",forbici:"attrezzi",asciugacapelli:"attrezzi",piastra:"attrezzi",smacchiatore:"tecnico",addensante:"tecnico",equalizzatore:"tecnico",permanente:"permanente",neutralizzante:"permanente",liquido:"permanente"};
+const PGROUP={lavaggio:"cura",condizionante:"cura",trattamento:"cura",cute:"cura",styling:"styl",attrezzi:"styl",colore:"tec",decolorazione:"tec",ossidante:"tec",permanente:"tec",tecnico:"tec",corpo:"corpo"};
+const pcat = f => { const w=(f||"").toLowerCase(), n=w.split(/[\s,]/)[0]; if(/per il corpo|capelli e corpo|crema corpo|barba/.test(w)) return "corpo"; if(NOUNCAT[n]) return NOUNCAT[n]; const hit=PCAT.find(([,r])=>r.test(w)); return hit?hit[0]:"trattamento"; };
+const stems = t => new Set((t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9%]+/).filter(w=>w.length>=4).map(w=>w.slice(0,5)));
+const simil = (a,b) => { const A=stems(a),B=stems(b); if(!A.size||!B.size) return 0; let n=0; A.forEach(x=>{if(B.has(x))n++}); return n/Math.min(A.size,B.size); };
+const FEM=["maschera","crema","lozione","colorazione","polvere","mousse","lacca","pasta","cera","argilla","miscela","piastra","permanente","gomma","emulsione","colla"];
+const art = f => { const w=f.split(/\s/)[0].toLowerCase(); if(["gocce","forbici"].includes(w)) return "delle "+f; if(FEM.includes(w)) return "una "+f; if(/^(s[^aeiou]|z|ps|gn)/.test(w)) return "uno "+f; return "un "+f; };
 const hsh = s => {let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h};
 const cap = s => s.replace(/^(«?)(.)/,(m,a,b)=>a+b.toUpperCase());
 const hp = (k,arr) => arr[hsh(k)%arr.length];
+const hpick = (k,arr,n) => { const a=[...arr].sort((x,y)=>hsh(k+(x.n||x))-hsh(k+(y.n||y))); return a.slice(0,n); };
 function buildAll(){
   const out=[], seenIds=new Set();
   const allP = b => DB[b].lines.flatMap(L=>(L.p||[]).map(p=>({n:p[0],f:p[1]||null,fl:p[2]||"",att:p[3]||[],L})));
@@ -662,21 +695,22 @@ function buildAll(){
       }
       if(p.f){
         const same=withF.filter(x=>x.L===L&&x!==p);
-        if(fCount[p.f]===1) add(b,"F",p.n,L.n,3,`Quale prodotto ${lab} è «${p.f}»?`,p.n,(same.length>=3?same:withF).map(x=>x.n),`${p.n} (${L.n}): ${p.f}.`);
+        const okF=x=>simil(x.f,p.f)<0.6; if(fCount[p.f]===1) add(b,"F",p.n,L.n,3,`Quale prodotto ${lab} è «${p.f}»?`,p.n,(same.filter(okF).length>=3?same.filter(okF):withF.filter(okF)).map(x=>x.n),`${p.n} (${L.n}): ${p.f}.`);
         if(PRODINFO[b]){
-          const ty=ptype(p.f), others=withF.filter(x=>x!==p&&x.f!==p.f);
-          const sameT=others.filter(x=>ptype(x.f)===ty), diffT=others.filter(x=>ptype(x.f)!==ty);
+          const ty=ptype(p.f), ct=pcat(p.f), others=withF.filter(x=>x!==p&&x.f!==p.f&&simil(x.f,p.f)<0.6);
+          const sameC=others.filter(x=>pcat(x.f)===ct), sameT=others.filter(x=>ptype(x.f)===ty), diffC=others.filter(x=>pcat(x.f)!==ct);
           const q=`A cosa serve «${p.n}» di ${lab}?`, e=`${p.n}${L.g?"":` (${L.n})`}: ${p.f}.`;
-          add(b,"U1",p.n,L.n,1,q,cap(p.f),diffT.map(x=>cap(x.f)),e);
-          add(b,"U2",p.n,L.n,2,q,cap(p.f),others.map(x=>cap(x.f)),e);
-          add(b,"U3",p.n,L.n,3,q,cap(p.f),(sameT.length>=3?sameT:others).map(x=>cap(x.f)),e);
+          add(b,"U1",p.n,L.n,1,q,cap(p.f),diffC.map(x=>cap(x.f)),e);
+          add(b,"U2",p.n,L.n,2,q,cap(p.f),(sameC.length>=2?[...hpick("U2"+p.n,sameC,2),...hpick("U2b"+p.n,diffC,3)]:others).map(x=>cap(x.f)),e);
+          const sameG=others.filter(x=>PGROUP[pcat(x.f)]===PGROUP[ct]);
+          add(b,"U3",p.n,L.n,3,q,cap(p.f),(sameC.length>=3?sameC:sameG.length>=3?sameG:others).map(x=>cap(x.f)),e);
           if(p.att.length){
             const mine=p.att.map(cap), pool=[...new Set(withF.filter(x=>x.att&&x.att.length).flatMap(x=>x.att.map(cap)))].filter(a=>!mine.includes(a));
             add(b,"UA",p.n,L.n,3,`Quale di questi attivi contiene «${p.n}» di ${lab}?`,hp("UA"+p.n,mine),pool,`${p.n} contiene: ${p.att.join(", ")}.`);
           }
         } else add(b,"G",p.n,L.n,2,`Che cos'è «${p.n}» di ${lab}?`,cap(p.f),(same.length>=3?same:withF).map(x=>cap(x.f)),`${p.n} (${L.n}): ${p.f}.`);
-        VF(b,"VF",p.n,L.n,2,`«${p.n}» è descritto come «${p.f}».`,true,`Esatto: ${p.f}.`);
-        const O=hp("VG"+p.n,withF.filter(x=>x.f!==p.f)); VF(b,"VG",p.n,L.n,2,`«${p.n}» è descritto come «${O.f}».`,false,`${p.n} è: ${p.f}. Quella descrizione è di ${O.n}.`);
+        VF(b,"VF",p.n,L.n,2,`«${p.n}» è ${art(p.f)}.`,true,`Esatto: ${p.f}.`);
+        const O=hp("VG"+p.n,withF.filter(x=>x.f!==p.f&&pcat(x.f)!==pcat(p.f)&&simil(x.f,p.f)<0.4)); if(O) VF(b,"VG",p.n,L.n,2,`«${p.n}» è ${art(O.f)}.`,false,`${p.n} è: ${p.f}. Quella descrizione è di ${O.n}.`);
       }
     }
     const pals=B.pal||[], palNames=pals.map(x=>x.n);
@@ -705,6 +739,105 @@ function buildAll(){
 }
 const BANK = buildAll();
 
+/* ===== Consulenza al banco: casi reali, scegli il prodotto giusto =====
+   [caso, prodotto giusto, 3 alternative difficili, prodotti da non usare mai come errore perché anche loro adatti] */
+const SCEN={
+cotril:[
+ ["Ha i capelli castani e dopo qualche lavaggio il colore tira all'arancio.","Cool Brunette Anti-Orange Shampoo",["Icy Blond Purple Shampoo","Colorlife Illuminating and Protective Shampoo","Timeless Anti-age Shampoo"]],
+ ["È castana con riflessi caldi fortissimi e lo shampoo anti-arancio normale non le basta più.","Cool Brunette Intense Anti-Orange Shampoo",["Cool Brunette Anti-Orange Shampoo","Icy Blond Extra Purple Shampoo","Colorlife Illuminating and Protective Shampoo"]],
+ ["È bionda decolorata, il biondo ingiallisce tra un appuntamento e l'altro e vuole uno shampoo da usare spesso.","Icy Blond Purple Shampoo",["Icy Blond Extra Purple Shampoo","Cool Brunette Anti-Orange Shampoo","Colorlife Illuminating and Protective Shampoo"]],
+ ["Ha i capelli biondi molto gialli e le serve il massimo effetto antigiallo.","Icy Blond Extra Purple Shampoo",["Icy Blond Purple Shampoo","Cool Brunette Intense Anti-Orange Shampoo","Icy Blond Purple Conditioner"]],
+ ["È bionda, i capelli sono fragili e si spezzano: vuole rinforzarli con una maschera.","Icy Blond Deep Reinforcing Mask",["Icy Blond Purple Conditioner","Cool Brunette Anti-Orange Mask","Nutro High Nourishing Miracle Mask"],["Regeneration Repairing Treatment"]],
+ ["Ha i capelli secchi e crespi: in salone vuoi fare un impacco nutriente prima dello shampoo.","Nutro Pre-Wash High Nourishing Butter",["Nutro High Nourishing Miracle Mask","Regeneration Preparing Shampoo","Sense Calming Pre-Shampoo"]],
+ ["Vuole un trattamento nutriente da lasciare in posa tutta la notte.","Nutro Overnight High Nourishing Serum",["Regeneration Everyday Repairing Dry Serum","K-Smooth Supreme Serum","Icy Blond Deep Reinforcing Serum"]],
+ ["Dopo tante decolorazioni i capelli sono danneggiati e serve un trattamento riparatore.","Regeneration Repairing Treatment",["Nutro High Nourishing Miracle Mask","Timeless Anti-age Complex","K-Smooth Intense Hydrating Mask"],["Icy Blond Deep Reinforcing Mask"]],
+ ["Ha le doppie punte e vuole sigillarle con un effetto lucido.","Regeneration Mirror Effect Split Ends Spray",["Regeneration Repairing Hair Mist","Colorlife Multi-Benefit Spray","Freedom Refreshing Hair Mist"]],
+ ["Ha i capelli fini e piatti e vuole uno spray che dia volume alle radici.","Volume Roots Spray",["Volume Conditioner","Curl Spray Ravviva Ricci","Regeneration Repairing Hair Mist"],["Texture","Dust","Extra Volume","Splash"]],
+ ["Ha i ricci e nei giorni dopo lo shampoo si afflosciano.","Curl Spray Ravviva Ricci",["Volume Roots Spray","Freedom Refreshing Hair Mist","Colorlife Multi-Benefit Spray"],["Yo","Curl Cream"]],
+ ["Vuole uno shampoo solido per i ricci, comodo da portare in viaggio.","Curl Shampoo Solido",["Volume Shampoo Solido","Curl Shampoo","Freedom Multi-Action Daily Shampoo"]],
+ ["Si è appena fatta il colore e vuole uno shampoo da casa che lo tenga brillante più a lungo.","Colorlife Illuminating and Protective Shampoo",["Sealer Shampoo","Hydra Moisturizing Shampoo","Timeless Anti-age Shampoo"]],
+ ["Ha la cute grassa e i capelli si sporcano dopo un solo giorno.","Balance Sebum Normalizing Shampoo",["Purity Purifying Shampoo For Dry Scalp","Sense Calming Shampoo","Life Anti-Hair Loss Densifying Shampoo"]],
+ ["Perde molti capelli e vuole uno shampoo che aiuti anche a infoltire.","Life Anti-Hair Loss Densifying Shampoo",["Balance Sebum Normalizing Shampoo","Volume Shampoo","Sense Calming Shampoo"]],
+ ["Ha la forfora e la cute grassa.","Purity Purifying Shampoo For Oily Scalp",["Purity Purifying Shampoo For Dry Scalp","Balance Sebum Normalizing Shampoo","Sense Calming Shampoo"]],
+ ["Ha la forfora e la cute secca, che tira.","Purity Purifying Shampoo For Dry Scalp",["Purity Purifying Shampoo For Oily Scalp","Sense Calming Shampoo","Hydra Moisturizing Shampoo"]],
+ ["Ha la cute sensibile, arrossata, che prude spesso.","Sense Calming Shampoo",["Purity Purifying Shampoo For Dry Scalp","Balance Sebum Normalizing Shampoo","Freedom Multi-Action Daily Shampoo"]],
+ ["Parte per il mare e vuole proteggere i capelli dal sole.","Beach Sun Protective Milk",["Firewall","Hydra Infinity Milk","Colorlife Multi-Benefit Spray"]],
+ ["È tornata dal mare con i capelli secchi e stressati dal sole.","Beach After Sun Recovery Mask",["Beach Sun Protective Milk","Hydra Moisturizing Mask","Timeless Anti-age Mask"]],
+ ["Ha fatto la lisciatura alla cheratina e vuole uno shampoo da casa per mantenerla.","K-Smooth Supreme Keratin Shampoo",["K-Smooth Pre-Treatment Shampoo","Regeneration Repairing Shampoo","Hydra Moisturizing Shampoo"]],
+ ["Ha superato i cinquant'anni e i capelli hanno perso tono e lucentezza.","Timeless Anti-age Shampoo",["Volume Shampoo","Hydra Moisturizing Shampoo","Regeneration Repairing Shampoo"]],
+ ["Un cliente va in palestra ogni giorno e vuole un solo prodotto per lavare capelli e corpo.","Freedom Hair & Body Cleanser",["Volume Shampoo","Freedom Multi-Action Daily Shampoo","Balance Sebum Normalizing Shampoo"],["Beach Hair & Body Shampoo"]],
+ ["Esce dal ristorante con i capelli che sanno di fritto.","Freedom Refreshing Hair Mist",["Regeneration Repairing Hair Mist","Colorlife Multi-Benefit Spray","Shine"]],
+ ["Ha i capelli disidratati e vuole un unico latte spray che idrata e aiuta la piega.","Hydra Infinity Milk",["Beach Sun Protective Milk","Firewall","Shine"]],
+ ["Prima della tinta vuoi evitare che la pelle si macchi lungo l'attaccatura.","Barrier Cream",["Densicolor","Stain Remover","Equalizer"],["Scalp Sealer"]],
+ ["Finito il colore, la cliente ha la fronte macchiata di tinta.","Stain Remover",["Barrier Cream","Sealer Shampoo","Equalizer"]],
+ ["Hai appena risciacquato il colore: vuoi togliere i residui e riportare il pH.","Sealer Shampoo",["Preparing Shampoo","Colorlife Illuminating and Protective Shampoo","Equalizer"]],
+ ["La cliente ha la cute delicata e prima della tinta vuoi proteggerla con una miscela sigillante.","Scalp Sealer",["Equalizer","Preparing Shampoo","Densicolor"],["Barrier Cream","Sense Calming Lotion","Sense Calming Pre-Shampoo"]],
+ ["Radici e punte hanno porosità diverse e vuoi uniformarle prima del servizio tecnico.","Equalizer",["Preparing Shampoo","Densicolor","Extreme"]],
+ ["Vuoi rendere la miscela colorante più densa per lavorare a mano libera.","Densicolor",["Equalizer","Oxycream","Sombras"]],
+ ["La cliente vuole colorare i capelli senza ammoniaca.","Glow Zero",["Glow One","Glow Tech","Soon"]],
+ ["Ha pochissimo tempo e le serve una colorazione permanente velocissima.","Soon",["Glow One","Glow Zero","Glow Tech"]],
+ ["È la sua prima colorazione: vuole solo ravvivare il colore, senza schiarire.","Glow Gel",["Glow One","Soon","Glow Tech"],["Glow Cream","Glow Blast"]],
+ ["Vuole un riflesso fantasia pronto all'uso, senza ossidante.","Glow Blast",["Glow Gel","Glow Cream","Glow Zero"],["Make Up Purple Blush","Make Up Red Lipstick","Make Up Shimmer Copper","Make Up Beige Powder","Make Up Coffee Bronzer","Make Up Glowy Golden Blonde","Make Up Sunlight Blonde"]],
+ ["Chiede una colorazione permanente senza resorcina.","Glow Tech",["Glow One","Glow Zero","Soon"]],
+ ["Devi schiarire tantissimo, fino a 9 livelli.","Blue Moon",["White Pearl","Sombras","Glow Gentle Hair Gloss"]],
+ ["Vuoi decolorare a mano libera con una polvere ultra compatta.","Sombras",["Blue Moon","White Pearl","Densicolor"]],
+ ["Vuoi una schiaritura graduale e sotto controllo.","White Pearl",["Blue Moon","Sombras","Glow Gentle Preparing Solution"]],
+ ["Vuole il riccio con una permanente delicata, senza ammoniaca.","Wave",["Curl Cream","Yo","Curl Spray Ravviva Ricci"]],
+ ["Con l'umidità i suoi capelli diventano subito crespi.","Umbrella",["Firewall","Shine","Primer"]],
+ ["Sta per usare la piastra e vuole proteggere i capelli dal calore.","Firewall",["Umbrella","Primer","Shine"]],
+ ["Vuole l'effetto onde da spiaggia.","Ocean",["Texture","Curl Cream","Dust"]],
+ ["Un cliente vuole un look spettinato con finish opaco.","Mud",["Pomade","Helmet","Crystal"],["Clay","Mat","Spider","Work It","Freedom (pasta)","Dust","Texture"]],
+ ["Vuole una lacca forte ma senza gas.","Adrenalin",["Gale","Wind","Volume (lacca)"]]
+],
+nevitaly:[
+ ["Ha la cute grassa: prima dello shampoo vuoi un trattamento che assorba il sebo.","Scalp Balance Pre-wash Clay",["Scalp Purity Pre-wash Peeling","Scalp Respect Peeling","Repair Sublime Pre-wash"]],
+ ["Ha la cute grassa e i capelli prendono subito odore.","Scalp Balance Cleanser",["Scalp Purity Cleanser","Scalp Respect Cleanser","Scalp Soothing Cleanser"]],
+ ["Ha la forfora e la cute impura.","Scalp Purity Cleanser",["Scalp Balance Cleanser","Scalp Soothing Cleanser","Scalp Awake Cleanser"],["Purity & Balance Lotion","Scalp Purity Pre-wash Peeling"]],
+ ["Perde capelli e si vedono zone diradate: serve un trattamento intensivo.","Scalp Awake Superactive Lotion",["Scalp Awake Tonic","Purity & Balance Lotion","Filler Sublime Lotion"],["Scalp Awake Energising Lotion"]],
+ ["Vuole prevenire la caduta stimolando la circolazione della cute.","Scalp Awake Energising Lotion",["Purity & Balance Lotion","Scalp Soothing Tonic","Filler Sublime Lotion"],["Scalp Awake Superactive Lotion","Scalp Awake Tonic"]],
+ ["Ha la cute sensibile e stressata e vuole un tonico calmante.","Scalp Soothing Tonic",["Scalp Awake Tonic","Purity & Balance Lotion","Scalp Awake Energising Lotion"],["Scalp Soothing Cleanser"]],
+ ["Vuoi esfoliare delicatamente la cute ogni quindici giorni.","Scalp Respect Gentle Scrub",["Scalp Balance Pre-wash Clay","Repair Sublime Pre-wash","Scalp Soothing Cleanser"],["Scalp Respect Peeling","Scalp Purity Pre-wash Peeling"]],
+ ["Ha i capelli colorati e il colore sbiadisce presto.","Color Sublime Shampoo",["Blonde Sublime Shampoo","Hydra Source Shampoo","Filler Sublime Shampoo"]],
+ ["Ha i capelli grigi e vuole togliere i riflessi gialli.","Blonde Sublime Shampoo",["Color Sublime Shampoo","Hydra Source Shampoo","Repair Sublime Shampoo"],["Blonde Sublime Conditioner"]],
+ ["Ha i capelli fini: prima dell'asciugatura vuole dargli corpo.","Filler Sublime Lotion",["Hydra Source Leave-in","Curl Sublime Booster","Repair Sublime Bond Locker"],["Filler Sublime Leave-in","Lifting-up Spray","Volume Style Mousse"]],
+ ["Ha i ricci e vuole ravvivarli anche sui capelli asciutti.","Curl Sublime Booster",["Curl Sublime Leave-in","Hydra Source Leave-in","Filler Sublime Leave-in"]],
+ ["Ha i capelli molto danneggiati: vuoi un trattamento da fare prima dello shampoo.","Repair Sublime Pre-wash",["Scalp Balance Pre-wash Clay","Scalp Purity Pre-wash Peeling","Restoring Mask"]],
+ ["Prima dell'asciugatura vuoi districare e fortificare dei capelli danneggiati.","Repair Sublime Bond Locker",["Filler Sublime Lotion","Hydra Source Leave-in","Flawless Spray"]],
+ ["Va al mare e vuole proteggere lunghezze e punte da sole, sale e cloro.","Protective Oil",["Nutricare Oil","Hydra Source Leave-in","Restoring Mask"]],
+ ["Ha i capelli opachi: dopo lo shampoo vuole un fluido che districa e lucida.","Shimmer. Fluid",["Hydra Source Leave-in","Nutricare Oil","Flawless Spray"]],
+ ["Usa la piastra tutti i giorni e vuole uno spray lisciante che protegga dal calore.","Flawless Spray",["Primer Beauty","Fixing Hairspray","Lifting-up Spray"]],
+ ["Vuole uno spray che dia volume leggero alle radici e tenga la piega.","Lifting-up Spray",["Volume Style Mousse","Ever Fixing","Fixing Hairspray"]],
+ ["Vuole una cera all'acqua dal finish lucido.","Water Wax",["Shaping Gel","Nutricare Oil","Primer Beauty"]],
+ ["Vuole un gel a tenuta forte per modellare.","Shaping Gel",["Water Wax","Ever Fixing","Volume Style Mousse"]],
+ ["Vuole una crema pre-styling anticrespo che protegga dal calore.","Primer Beauty",["Flawless Spray","Water Wax","Volume Style Mousse"],["Shimmer. Cream"]],
+ ["Devi fare un tono su tono e vuoi l'attivatore Nevitaly più delicato.","Nev.Oxydant 5 VOL",["Nev.Oxydant 10 VOL","Nev.Oxydant 20 VOL","Nev.Oxydant 40 VOL"]],
+ ["Devi decolorare dei ricci con una polvere all'argilla.","Clay Rapid Lightener",["Ice 9 Tones Lightener","Nev.Oxydant 40 VOL","Synuosa Waving"]],
+ ["Ti serve una decolorazione che schiarisca fino a 9 toni.","Ice 9 Tones Lightener",["Clay Rapid Lightener","Nev.Oxydant 40 VOL","Nev.Oxydant 30 VOL"]],
+ ["Vuole una permanente che dia volume e movimento: con cosa inizi?","Synuosa Waving",["Synuosa Fixing","Clay Rapid Lightener","Curl Sublime Booster"]],
+ ["Hai finito la permanente: con cosa la fissi?","Synuosa Fixing",["Synuosa Waving","Ever Fixing","Fixing Hairspray"]],
+ ["Vuole idratare i capelli ogni giorno con uno spray senza risciacquo.","Hydra Source Leave-in",["Filler Sublime Leave-in","Curl Sublime Leave-in","Shimmer. Fluid"]],
+ ["Vuole un detergente delicato per capelli secchi che vada bene anche per il corpo.","Hair & Body Cleanser",["Hydra Source Shampoo","Scalp Respect Cleanser","Shimmer. Shampoo"]]
+]};
+const CBANK=(()=>{
+  const out=[];
+  for(const b in SCEN){
+    const P=(PRODINFO[b]||[]).map(([L,n,f])=>({L,n,f})), by={};
+    P.forEach(p=>by[p.n]=p);
+    for(const [txt,ans,hard,alt=[]] of SCEN[b]){
+      const A=by[ans]; if(!A){console.warn("Consulenza: prodotto mancante",ans);continue}
+      const ok=hard.filter(n=>by[n]&&n!==ans);
+      const pool=P.filter(p=>p.n!==ans&&p.L!==A.L&&p.f!==A.f&&!alt.includes(p.n));
+      const ty=ptype(A.f);
+      const lv={1:pool.filter(p=>ptype(p.f)!==ty).map(p=>p.n),2:pool.map(p=>p.n),3:ok.length>=3?ok:ok.concat(pool.filter(p=>ptype(p.f)===ty).map(p=>p.n))};
+      for(const d of [1,2,3]){
+        out.push({id:"c"+hsh(b+"|"+d+"|"+txt).toString(36),b,t:"C"+d,s:ans,d,q:`${txt} Quale prodotto scegli?`,right:ans,pool:[...new Set(lv[d])],e:`${ans}: ${A.f}.`,vf:false});
+      }
+    }
+  }
+  return out;
+})();
+
+
 /* ===== Algoritmo anti-ripetizione =====
    Per ogni domanda ricordo: quante volte è uscita, in quale partita, se l'ultima risposta era giusta.
    Ordine di scelta: 1) mai viste  2) sbagliate l'ultima volta (dopo almeno una partita di pausa)  3) viste da più tempo.
@@ -713,7 +846,7 @@ let MEM = {r:0,s:{}};
 try{const m=JSON.parse(localStorage.getItem("giochimarchi-memoria")||"null"); if(m&&m.s) MEM=m}catch(e){}
 const saveMem = () => {try{localStorage.setItem("giochimarchi-memoria",JSON.stringify(MEM))}catch(e){}};
 const mark = (id,ok) => {const m=MEM.s[id]||[0,0,1]; MEM.s[id]=[m[0]+1,MEM.r,ok?1:0]; saveMem()};
-const bankOf = topic => topic==="mix" ? BANK : BANK.filter(x=>x.b===topic);
+const bankOf = topic => { const src=(typeof S!=="undefined"&&S&&S.game==="consulenza")?CBANK:BANK; return topic==="mix" ? src : src.filter(x=>x.b===topic); };
 const seenCount = topic => bankOf(topic).filter(x=>MEM.s[x.id]).length;
 function pickQuestions(topic,n){
   MEM.r++; saveMem();
@@ -726,7 +859,7 @@ function pickQuestions(topic,n){
   const old=cand.filter(x=>MEM.s[x.id]&&!wrong.includes(x)).sort((a,b)=>MEM.s[a.id][1]-MEM.s[b.id][1]).slice(0,n*4);
   const chosen=[], tCount={}, subj=new Set(), bCount={};
   const capB=topic==="mix"?Math.ceil(n/BRANDS.length):n;
-  const capT=x=>(x.vf||x.t==="K"||x.t==="KL")?1:x.t[0]==="U"?3:2;
+  const capT=x=>(x.vf||x.t==="K"||x.t==="KL")?1:x.t[0]==="U"?3:x.t[0]==="C"?8:2;
   for(const tier of [fresh,wrong,old]){
     for(const pass of [0,1,2]){
       for(const x of tier){
@@ -741,17 +874,209 @@ function pickQuestions(topic,n){
   return shuffle(chosen);
 }
 function materialize(x,nOpts){
-  const wrong=x.vf?x.pool:shuffle(x.pool).slice(0,nOpts-1);
+  let wrong=x.vf?x.pool:[];
+  if(!x.vf){ const sh=shuffle(x.pool);
+    for(const c of sh){ if(wrong.length>=nOpts-1) break; if(x.right.split(" ").length<4||(simil(c,x.right)<0.6&&wrong.every(w=>simil(w,c)<0.75))) wrong.push(c); }
+    for(const c of sh){ if(wrong.length>=nOpts-1) break; if(!wrong.includes(c)) wrong.push(c); } }
   const opts=x.vf?["Vero","Falso"]:shuffle([x.right,...wrong]);
-  return {id:x.id,q:x.q,e:x.e,from:DB[x.b].label,opts,right:opts.indexOf(x.right)};
+  return {id:x.id,q:x.q,e:x.e.replace(/\.\.$/,"."),from:DB[x.b].label,opts,right:opts.indexOf(x.right)};
 }
 
 
 const stop = () => {clearInterval(tick);cancelAnimationFrame(raf);V=null;lock=false};
 
+const TEAMC=["#ff5d9e","#41d6f5","#ffcb2e","#3be0a4","#b48cff","#ff8a4c"];
+let aulaN=3, aulaQ=12;
+try{const a=+localStorage.getItem("giochimarchi-aula-squadre");if(a>=2&&a<=6)aulaN=a;const q=+localStorage.getItem("giochimarchi-aula-domande");if([8,12,16,20].includes(q))aulaQ=q}catch(e){}
+const aulaSecs = () => Math.round(LEVELS[level].secs*2);
+function aulaReveal(){ if(S.phase!=="ask") return; clearInterval(tick); S.phase="show"; S.got=[]; fx(true); render(); }
+function aulaNext(){
+  const c=S.queue[S.i], pts=Math.round(100*LEVELS[S.level].mult);
+  S.got.forEach(t=>S.teams[t].p+=pts);
+  S.log.push(S.got.length);
+  if(S.i+1>=S.queue.length){ stop(); S.screen="end"; render(); return; }
+  S.i++; S.phase="ask"; S.got=[]; S.left=S.secs; render();
+}
+function aulaBoard(hl){
+  return `<div class="board">${S.teams.map((t,n)=>`<div style="--tc:${TEAMC[n]}"><small>${esc(t.n)}</small><b>${fmt(t.p)}</b></div>`).join("")}</div>`;
+}
+function aulaView(){
+  const c=S.queue[S.i], show=S.phase==="show";
+  const opts=c.opts.map((o,n)=>`<div class="opt${show?(n===c.right?" ok":" dim"):""}"><span class="k">${"abcd"[n]}</span><span>${esc(o)}</span></div>`).join("");
+  const after=show?`<div class="fb ok"><strong>Risposta: ${"ABCD"[c.right]} · ${esc(c.opts[c.right])}</strong><span>${esc(c.e)}</span></div>
+  <div class="row"><p class="eyebrow">Quali squadre hanno risposto giusto?</p>
+  <div class="teams">${S.teams.map((t,n)=>`<button data-team="${n}" style="--tc:${TEAMC[n]}" aria-pressed="${S.got.includes(n)}">${esc(t.n)}</button>`).join("")}</div></div>
+  <button class="cta" id="anext">${S.i+1>=S.queue.length?"Classifica finale":"Prossima domanda"}</button>`
+  :`<button class="cta" id="areveal">Mostra la risposta</button>`;
+  return `${aulaBoard()}<div class="row"><div class="swatches">${S.queue.map((_,n)=>`<i class="${n<S.i?"ok":n===S.i?"now":""}"></i>`).join("")}</div><div class="timer"><span id="tbar"></span></div></div>
+  <div class="row aulaq ${show?"":"enter"}"><p class="eyebrow">${esc(c.from)} · Domanda ${S.i+1} di ${S.queue.length}</p><h2>${esc(c.q)}</h2><div class="opts">${opts}</div></div>${after}`;
+}
+function aulaEnd(){
+  const rank=S.teams.map((t,n)=>({...t,n2:n})).sort((a,b)=>b.p-a.p), top=rank[0].p, win=rank.filter(t=>t.p===top);
+  const title=top===0?"Nessun punto: si ripassa insieme.":win.length>1?`Pareggio tra ${win.slice(0,-1).map(t=>t.n).join(", ")} e ${win[win.length-1].n}!`:`Vince ${rank[0].n}!`;
+  let pos=0,prev=-1;
+  return `<div class="row enter"><p class="eyebrow">Modalità aula · ${TOPICS[S.topic].name} · ${LEVELS[S.level].name}</p><h2 class="win">${esc(title)}</h2></div>
+  <div class="podium">${rank.map((t,i)=>{if(t.p!==prev){pos=i+1;prev=t.p}return `<div style="--tc:${TEAMC[t.n2]}"><span>${pos}°</span><p>${esc(t.n)}</p><b>${fmt(t.p)}</b></div>`}).join("")}</div>
+  <div class="stats"><div><b>${S.queue.length}</b><small>Domande</small></div><div><b>${S.log.filter(x=>x>0).length}</b><small>Indovinate da qualcuno</small></div><div><b>${S.log.filter(x=>x===0).length}</b><small>Da ripassare</small></div></div>
+  <div class="row"><button class="cta" id="again">Nuova partita</button><button class="cta ghost" id="quit">Cambia argomento o squadre</button><button class="cta ghost" id="home">Scegli un altro gioco</button></div>`;
+}
+
+/* ===== Aula dal vivo: i corsisti rispondono dal telefono (collegamento diretto con PeerJS) ===== */
+const PEERJS="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js", QRJS="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+const PFX="ryancosmesi-aula-", OPTC=["#ff5d9e","#41d6f5","#ffcb2e","#3be0a4"];
+let aulaLive=true; try{aulaLive=localStorage.getItem("giochimarchi-aula-modo")!=="voce"}catch(e){}
+const _js={}; const loadJS=src=>_js[src]||(_js[src]=new Promise((ok,ko)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>{delete _js[src];ko()};document.head.appendChild(t)}));
+const peerOpts=()=>Object.assign({debug:0,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:global.stun.twilio.com:3478"}]}},window.PEER_OPTS||{});
+let LIVE=null, PL=null, ptick=null;
+const joinURL=c=>location.origin+location.pathname+"?aula="+c;
+const canShare=()=>/^https?:$/.test(location.protocol);
+const liveList=()=>S.order.map(id=>({id,...S.players[id]}));
+const onlineN=()=>liveList().filter(p=>p.on).length;
+const answeredN=()=>liveList().filter(p=>p.ans[S.i]).length;
+const ranking=()=>liveList().sort((a,b)=>b.score-a.score);
+function liveClose(bye){ if(!LIVE) return; if(bye) for(const c of LIVE.conns.values()) try{c.send({t:"bye"})}catch(e){} const pr=LIVE.peer; LIVE=null; setTimeout(()=>{try{pr.destroy()}catch(e){}},bye?300:0); }
+function liveState(id){
+  const p=S.players[id]; if(!p) return {t:"wait"};
+  if(S.screen==="end"){const r=ranking();return {t:"end",score:p.score,rank:r.findIndex(x=>x.id===id)+1,of:r.length,top:r.slice(0,3).map(x=>[x.name,x.score])}}
+  if(S.phase==="lobby") return {t:"wait",name:p.name};
+  const c=S.queue[S.i];
+  if(S.phase==="ask") return p.ans[S.i]?{t:"got",i:S.i}:{t:"q",i:S.i,n:S.queue.length,q:c.q,opts:c.opts,left:S.left,secs:S.secs};
+  const r=ranking(), L=p.last||{};
+  return {t:"r",i:S.i,ok:!!L.ok,ans:!!L.ans,gain:L.gain||0,score:p.score,rank:r.findIndex(x=>x.id===id)+1,of:r.length,right:"ABCD"[c.right]+" · "+c.opts[c.right]};
+}
+function liveSend(){ if(!LIVE) return; for(const [id,c] of LIVE.conns) try{c.send(liveState(id))}catch(e){} }
+function liveRender(){ if(S.live&&S.screen!=="home"&&S.screen!=="topics") render(); }
+async function liveHost(topic){
+  stop(); liveClose(true);
+  S={screen:"play",game:"aula",live:true,topic,level,queue:pickQuestions(topic,aulaQ).map(x=>materialize(x,4)),i:-1,phase:"lobby",players:{},order:[],code:"",status:"Preparo l'aula…",secs:aulaSecs(),left:aulaSecs(),counts:[0,0,0,0]};
+  render();
+  try{await Promise.all([loadJS(PEERJS),loadJS(QRJS)])}catch(e){S.status="Non riesco a caricare i componenti dell'aula. Controlla la connessione a internet e riprova.";render();return}
+  const open=n=>{
+    const code=String(100000+Math.floor(Math.random()*900000)), peer=new Peer(PFX+code,peerOpts());
+    const me={peer,conns:new Map()}; LIVE=me;
+    peer.on("open",()=>{if(LIVE!==me)return;S.code=code;S.status="";render()});
+    peer.on("error",err=>{if(LIVE!==me)return; if(err.type==="unavailable-id"&&n<4){peer.destroy();open(n+1)} else if(!S.code||err.type==="network"||err.type==="server-error"){S.status="Collegamento non riuscito ("+err.type+"). Controlla internet e riprova.";render()}});
+    peer.on("disconnected",()=>{if(LIVE===me)setTimeout(()=>{try{if(LIVE===me&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+    peer.on("connection",conn=>{
+      conn.on("data",d=>{if(LIVE===me)hostMsg(conn,d)});
+      conn.on("close",()=>{if(LIVE!==me||!conn.pid)return; if(me.conns.get(conn.pid)===conn){me.conns.delete(conn.pid); if(S.players[conn.pid])S.players[conn.pid].on=false; liveRender()}});
+    });
+  };
+  open(0);
+}
+function hostMsg(conn,d){
+  if(!S.live||!d||typeof d!=="object") return;
+  if(d.t==="join"){
+    const id=String(d.pid||"").slice(0,40), name=String(d.name||"").replace(/\s+/g," ").trim().slice(0,22)||"Ospite";
+    if(!id) return;
+    let p=S.players[id];
+    if(!p){ if(S.order.length>=80){try{conn.send({t:"full"})}catch(e){}return} p=S.players[id]={name,score:0,ans:{},on:true}; S.order.push(id); }
+    p.on=true; conn.pid=id; const old=LIVE.conns.get(id); if(old&&old!==conn) try{old.close()}catch(e){}
+    LIVE.conns.set(id,conn); try{conn.send(liveState(id))}catch(e){} liveRender();
+  } else if(d.t==="a"){
+    const p=S.players[conn.pid], c=S.queue[S.i]; if(!p||S.phase!=="ask"||d.i!==S.i||p.ans[S.i]) return;
+    const o=+d.o; if(!(o>=0&&o<c.opts.length)) return;
+    p.ans[S.i]={o,t:(Date.now()-S.qStart)/1000}; S.counts[o]++;
+    try{conn.send({t:"got",i:S.i})}catch(e){}
+    if(answeredN()>=onlineN()) liveReveal(); else{const el=document.getElementById("nans"); if(el) el.textContent=answeredN()+" di "+onlineN(); else liveRender()}
+  }
+}
+function liveAsk(){ S.phase="ask"; S.counts=[0,0,0,0]; S.left=S.secs; S.qStart=Date.now(); render(); liveSend(); }
+function liveReveal(){
+  if(S.phase!=="ask") return; clearInterval(tick);
+  const c=S.queue[S.i], mult=LEVELS[S.level].mult;
+  for(const p of Object.values(S.players)){ const a=p.ans[S.i], ok=!!a&&a.o===c.right, gain=ok?Math.round((500+500*Math.max(0,1-a.t/S.secs))*mult):0; p.score+=gain; p.last={ok,ans:!!a,gain}; }
+  S.phase="show"; fx(true); render(); liveSend();
+}
+function liveNext(){ if(S.i+1>=S.queue.length){clearInterval(tick);S.screen="end";render();liveSend();return} S.i++; liveAsk(); }
+function liveAgain(){
+  S.queue=pickQuestions(S.topic,aulaQ).map(x=>materialize(x,4)); S.i=-1; S.phase="lobby"; S.screen="play";
+  for(const p of Object.values(S.players)){p.score=0;p.ans={};p.last=null}
+  render(); liveSend();
+}
+function qrSVG(t){ try{const q=qrcode(0,"M");q.addData(t);q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){return ""} }
+function liveView(){
+  const players=liveList();
+  if(S.phase==="lobby"){
+    const url=S.code?joinURL(S.code):"";
+    return `<div class="row enter"><p class="eyebrow">Modalità aula · ${TOPICS[S.topic].name} · ${LEVELS[S.level].name}</p><h1>Entrate nell'<em>aula</em></h1></div>
+    ${S.code?`<div class="qrbox"><div class="qr">${qrSVG(url)}</div><div class="row"><p class="lead">Inquadrate il QR con la fotocamera, oppure aprite il gioco e toccate «Entra in un'aula» con questo codice:</p><div class="code">${S.code.slice(0,3)} ${S.code.slice(3)}</div><p class="url">${esc(url)}</p>${canShare()?"":`<p class="sub2">Attenzione: per far entrare i telefoni apri il gioco dal suo indirizzo internet (la pagina GitHub).</p>`}</div></div>`:`<p class="lead">${esc(S.status)}</p>${S.status.startsWith("Prep")?"":`<button class="cta ghost" id="lretry">Riprova</button>`}`}
+    <div class="row"><p class="eyebrow">Partecipanti collegati: ${onlineN()}</p><div class="chips">${players.map(p=>`<span class="${p.on?"":"off"}">${esc(p.name)}</span>`).join("")||`<span class="off">In attesa…</span>`}</div></div>
+    <button class="cta" id="lstart" ${onlineN()?"":"disabled"}>Inizia la partita · ${S.queue.length} domande</button>`;
+  }
+  const c=S.queue[S.i], show=S.phase==="show", tot=Math.max(1,S.counts.reduce((a,b)=>a+b,0));
+  const head=`<div class="row"><div class="swatches">${S.queue.map((_,n)=>`<i class="${n<S.i?"ok":n===S.i?"now":""}"></i>`).join("")}</div><div class="timer"><span id="tbar"></span></div></div>
+  <div class="row aulaq ${show?"":"enter"}"><p class="eyebrow">${esc(c.from)} · Domanda ${S.i+1} di ${S.queue.length}</p><h2>${esc(c.q)}</h2></div>`;
+  if(!show) return `${head}<div class="opts aulaq">${c.opts.map((o,n)=>`<div class="opt" style="border-left:8px solid ${OPTC[n]}"><span class="k">${"abcd"[n]}</span><span>${esc(o)}</span></div>`).join("")}</div>
+    <div class="row"><p class="eyebrow">Risposte arrivate: <span id="nans">${answeredN()} di ${onlineN()}</span></p><button class="cta ghost" id="lreveal">Mostra subito la risposta</button></div>`;
+  const r=ranking().slice(0,5);
+  return `${head}<div class="bars">${c.opts.map((o,n)=>`<div class="${n===c.right?"ok":""}"><span>${"ABCD"[n]}</span><div><p style="font-weight:${n===c.right?800:500};${n===c.right?"":"opacity:.6"}">${esc(o)}</p><i><b style="width:${S.counts[n]/tot*100}%"></b></i></div><small>${S.counts[n]}</small></div>`).join("")}</div>
+  <div class="fb ok"><strong>Risposta: ${"ABCD"[c.right]} · ${esc(c.opts[c.right])}</strong><span>${esc(c.e)}</span></div>
+  <div class="podium">${r.map((p,i)=>`<div style="--tc:${TEAMC[i%6]}"><span>${i+1}°</span><p>${esc(p.name)}${p.last&&p.last.gain?` <small style="color:var(--good)">+${fmt(p.last.gain)}</small>`:""}</p><b>${fmt(p.score)}</b></div>`).join("")}</div>
+  <button class="cta" id="lnext">${S.i+1>=S.queue.length?"Classifica finale":"Prossima domanda"}</button>`;
+}
+function liveEnd(){
+  const r=ranking(); let pos=0,prev=-1;
+  const title=!r.length||r[0].score===0?"Nessun punto: si ripassa insieme.":`Vince ${r[0].name}!`;
+  return `<div class="row enter"><p class="eyebrow">Modalità aula · ${TOPICS[S.topic].name} · ${LEVELS[S.level].name}</p><h2 class="win">${esc(title)}</h2></div>
+  <div class="podium">${r.map((p,i)=>{if(p.score!==prev){pos=i+1;prev=p.score}return `<div style="--tc:${TEAMC[(pos-1)%6]}"><span>${pos}°</span><p>${esc(p.name)}</p><b>${fmt(p.score)}</b></div>`}).join("")}</div>
+  <div class="row"><button class="cta" id="lagain">Nuova partita con gli stessi partecipanti</button><button class="cta ghost" id="quit">Chiudi l'aula</button></div>`;
+}
+/* --- lato corsista --- */
+function playerInit(code){
+  let pid=""; try{pid=localStorage.getItem("giochimarchi-pid")||""}catch(e){}
+  if(!pid){pid=Math.random().toString(36).slice(2,12);try{localStorage.setItem("giochimarchi-pid",pid)}catch(e){}}
+  let name=""; try{name=localStorage.getItem("giochimarchi-nome-aula")||""}catch(e){}
+  PL={pid,name,code:(code||"").replace(/\D/g,"").slice(0,6),st:{t:"join"}};
+  S={screen:"player"}; render();
+}
+function playerConnect(){
+  PL.st={t:"conn"}; render();
+  loadJS(PEERJS).then(()=>{
+    try{PL.peer&&PL.peer.destroy()}catch(e){}
+    const peer=new Peer(undefined,peerOpts()); PL.peer=peer;
+    const fail=m=>{if(PL&&PL.peer===peer&&PL.st.t!=="end"){PL.st={t:"err",m};render()}};
+    peer.on("error",e=>fail(e.type==="peer-unavailable"?"Aula non trovata: controlla il codice sullo schermo.":"Collegamento non riuscito. Prova a collegarti al Wi-Fi dell'aula e riprova."));
+    peer.on("open",()=>{
+      const conn=peer.connect(PFX+PL.code,{reliable:true}); PL.conn=conn;
+      const to=setTimeout(()=>{if(!conn.open)fail("Non riesco a raggiungere l'aula. Controlla il codice, oppure collegati al Wi-Fi dell'aula e riprova.")},15000);
+      conn.on("open",()=>{clearTimeout(to);conn.send({t:"join",pid:PL.pid,name:PL.name})});
+      conn.on("data",d=>{ if(!PL||PL.peer!==peer||!d) return;
+        if(d.t==="q"&&PL.st.t==="q"&&PL.st.i===d.i) return;
+        if(d.t==="q") PL.deadline=Date.now()+d.left*1000;
+        if(d.t==="r"&&!(PL.st.t==="r"&&PL.st.i===d.i)) fx(d.ok);
+        PL.st=d; render(); });
+      conn.on("close",()=>{ if(PL&&PL.peer===peer&&!["end","bye","err"].includes(PL.st.t)){PL.st={t:"lost"};render()} });
+    });
+  }).catch(()=>{PL.st={t:"err",m:"Connessione a internet assente."};render()});
+}
+function playerView(){
+  const st=PL.st, top=`<div class="bar"><button class="link" id="pexit">Esci</button><span class="barR">${PL.name?`<span class="score">${esc(PL.name)}</span>`:""}</span></div>`;
+  if(st.t==="join") return top+`<div class="row enter"><p class="eyebrow">Modalità aula</p><h1>Entra nell'<em>aula</em></h1><p class="lead">Scrivi il tuo nome e il codice che vedi sullo schermo.</p></div>
+    <div class="row"><input class="inp" id="pname" maxlength="22" placeholder="Il tuo nome" value="${esc(PL.name)}" autocomplete="given-name"><input class="inp" id="pcode" inputmode="numeric" maxlength="7" placeholder="Codice aula (6 cifre)" value="${esc(PL.code)}"><p class="sub2" id="perr"></p><button class="cta" id="pjoin">Entra</button></div>`;
+  if(st.t==="conn") return top+`<div class="row enter"><h2>Mi collego all'aula…</h2><p class="lead">Un attimo.</p></div>`;
+  if(st.t==="err"||st.t==="lost"||st.t==="full") return top+`<div class="row enter"><h2>${st.t==="lost"?"Collegamento perso":st.t==="full"?"Aula al completo":"Non riesco a entrare"}</h2><p class="lead">${esc(st.m||(st.t==="lost"?"Tocca qui sotto per rientrare: il tuo punteggio resta salvato.":"Questa aula ha già il numero massimo di partecipanti."))}</p></div><button class="cta" id="pretry">Riprova</button><button class="cta ghost" id="pback">Cambia nome o codice</button>`;
+  if(st.t==="bye") return top+`<div class="row enter"><h2>Il formatore ha chiuso l'aula.</h2><p class="lead">Grazie per aver giocato.</p></div><button class="cta ghost" id="pexit">Torna ai giochi</button>`;
+  if(st.t==="wait") return top+`<div class="row enter"><p class="eyebrow">Sei dentro</p><h1>Ciao <em>${esc(PL.name)}</em></h1><p class="lead">Guarda lo schermo: la partita sta per iniziare.</p></div>`;
+  if(st.t==="q"){ const two=st.opts.length===2;
+    return top+`<div class="row"><p class="eyebrow">Domanda ${st.i+1} di ${st.n}</p><div class="timer"><span id="tbar"></span></div><h2 style="font-size:1.05rem">${esc(st.q)}</h2></div>
+    <div class="pans ${two?"two":""}">${st.opts.map((o,n)=>`<button data-po="${n}" style="background:${OPTC[n]}"><b>${"ABCD"[n]}</b><span>${esc(o)}</span></button>`).join("")}</div>`; }
+  if(st.t==="got") return top+`<div class="row enter"><p class="pbig">⏳</p><h2 style="text-align:center">${st.late?"Tempo scaduto":"Risposta inviata"}</h2><p class="lead" style="text-align:center;margin:0 auto">Aspetta gli altri e guarda lo schermo.</p></div>`;
+  if(st.t==="r") return top+`<div class="row enter"><div class="fb ${st.ok?"ok":"ko"}" style="align-items:center;text-align:center;padding:22px"><p class="pbig">${st.ok?"✓":"✗"}</p><strong style="font-size:1.4rem">${st.ok?`Esatto, +${fmt(st.gain)}`:st.ans?"Non era questa":"Nessuna risposta"}</strong><span>Giusta: ${esc(st.right)}</span></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr"><div><b>${fmt(st.score)}</b><small>Punti</small></div><div><b>${st.rank}° di ${st.of}</b><small>Posizione</small></div></div></div>`;
+  if(st.t==="end") return top+`<div class="row enter"><p class="eyebrow">Classifica finale</p><div class="big">${st.rank}°</div><h2>${st.rank===1?"Hai vinto!":"su "+st.of+" partecipanti"} · ${fmt(st.score)} punti</h2></div>
+    <div class="podium">${st.top.map((t,i)=>`<div style="--tc:${TEAMC[i]}"><span>${i+1}°</span><p>${esc(t[0])}</p><b>${fmt(t[1])}</b></div>`).join("")}</div>`;
+  return top;
+}
 function begin(topic){
   stop();
   const g=S.game, L=LEVELS[level];
+  if(g==="aula"&&aulaLive){ liveHost(topic); return; }
+  if(g==="aula"){
+    const queue=pickQuestions(topic,aulaQ).map(x=>materialize(x,4));
+    S={screen:"play",game:g,topic,level,queue,i:0,phase:"ask",got:[],log:[],secs:aulaSecs(),left:aulaSecs(),teams:Array.from({length:aulaN},(_,n)=>({n:"Squadra "+"ABCDEF"[n],p:0}))};
+    render(); return;
+  }
   if(QUIZLIKE.includes(g)){
     const queue = pickQuestions(topic,g==="duel"?10:ROUND).map(x=>materialize(x,L.opts));
     S = {screen:"play",game:g,topic,queue,i:0,score:0,streak:0,maxStreak:0,res:[],wrong:[],picked:null,left:L.secs,secs:L.secs,lives:3,scores:[0,0]};
@@ -1071,12 +1396,13 @@ function voloStart(){
 
 /* Schermate comuni */
 function home(){
-  return `<div class="row enter"><p class="eyebrow">7 mini giochi · 3 livelli di difficoltà</p>
+  return `<div class="row enter"><p class="eyebrow">${Object.keys(GAMES).length} mini giochi · 3 livelli di difficoltà</p>
   <h1>Giochi dei <em>Marchi</em></h1>
   <p class="lead">Scegli un gioco, poi l'argomento. Linee e prodotti di Nevitaly, Cotril e Jalyd.</p>
   </div>
   ${tkcardHTML()}
   <div class="topics enter">${Object.keys(GAMES).map((k,n)=>`<button class="topic game" data-game="${k}"><span class="num">${n+1}</span><span class="t"><span class="name">${GAMES[k].name}</span><span class="sub">${GAMES[k].sub}</span></span><span class="best">Gioca</span></button>`).join("")}</div>
+  <button class="cta ghost" id="pentry">Entra in un'aula con il codice</button>
   <p class="note"><button class="link plain" id="snd">Suoni e vibrazione: ${sound?"attivi":"spenti"}</button></p>`;
 }
 function topics(){
@@ -1085,18 +1411,26 @@ function topics(){
   <div class="row enter"><p class="eyebrow">${GAMES[g].name} · Difficoltà</p>
   <div class="seg">${Object.keys(LEVELS).map(k=>`<button data-level="${k}" aria-pressed="${k===level}">${LEVELS[k].name}</button>`).join("")}</div>
   <p class="sub2">${LEVELS[level].sub}. Punteggio ×${String(LEVELS[level].mult).replace(".",",")}</p></div>
+  ${g==="aula"?`<div class="row"><p class="eyebrow">Come rispondono i corsisti</p><div class="seg" style="grid-template-columns:1fr 1fr"><button data-amode="live" aria-pressed="${aulaLive}">Dal loro telefono</button><button data-amode="voce" aria-pressed="${!aulaLive}">A voce, a squadre</button></div></div>`:""}
+  ${g==="aula"&&aulaLive?`<div class="row"><p class="eyebrow">Domande</p><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[8,12,16,20].map(k=>`<button data-nq="${k}" aria-pressed="${k===aulaQ}">${k}</button>`).join("")}</div>
+  <p class="sub2">Proietta lo schermo: comparirà un QR code. I corsisti lo inquadrano, scrivono il nome e rispondono dal telefono. Più sono veloci, più punti fanno. ${aulaSecs()} secondi a domanda.</p></div>`:""}
+  ${g==="aula"&&!aulaLive?`<div class="row"><p class="eyebrow">Squadre</p><div class="seg n5">${[2,3,4,5,6].map(k=>`<button data-teams="${k}" aria-pressed="${k===aulaN}">${k}</button>`).join("")}</div>
+  <p class="eyebrow">Domande</p><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[8,12,16,20].map(k=>`<button data-nq="${k}" aria-pressed="${k===aulaQ}">${k}</button>`).join("")}</div>
+  <p class="sub2">Proietta lo schermo o usa un tablet. Le squadre rispondono a voce o su un foglio, tu mostri la soluzione e segni chi ha indovinato. ${aulaSecs()} secondi a domanda.</p></div>`:""}
   <div class="row"><h2>Scegli l'argomento</h2></div>
-  <div class="topics enter">${Object.keys(TOPICS).map(k=>{const t=TOPICS[k],b=best(g,k);return `<button class="topic" data-topic="${k}" style="--g:${t.g}"><span class="strand"></span><span class="t"><span class="name">${t.name}</span><span class="sub">${BANKGAMES.includes(g)?`${fmt(seenCount(k))} viste su ${fmt(bankOf(k).length)} domande`:t.sub}</span></span>${b&&g!=="duel"?`<span class="best">Record<b>${fmt(b)}</b></span>`:`<span class="best">Gioca</span>`}</button>`}).join("")}</div>
+  <div class="topics enter">${Object.keys(TOPICS).filter(k=>!(g==="consulenza"&&k==="jalyd")).map(k=>{const t=TOPICS[k],b=best(g,k);return `<button class="topic" data-topic="${k}" style="--g:${t.g}"><span class="strand"></span><span class="t"><span class="name">${t.name}</span><span class="sub">${BANKGAMES.includes(g)?`${fmt(seenCount(k))} viste su ${fmt(bankOf(k).length)} domande`:t.sub}</span></span>${b&&g!=="duel"?`<span class="best">Record<b>${fmt(b)}</b></span>`:`<span class="best">Gioca</span>`}</button>`}).join("")}</div>
   ${BANKGAMES.includes(g)?`<p class="note">Ogni partita pesca prima le domande che non hai mai visto, poi quelle che avevi sbagliato. <button class="link plain" id="forget">Azzera la memoria delle domande</button></p>`:""}`;
 }
 function play(){
   const g=S.game;
-  const body = QUIZLIKE.includes(g)?quizView():g==="lampo"?lampoView():g==="coppie"?coppieView():g==="parola"?parolaView():voloView();
+  const body = g==="aula"?(S.live?liveView():aulaView()):QUIZLIKE.includes(g)?quizView():g==="lampo"?lampoView():g==="coppie"?coppieView():g==="parola"?parolaView():voloView();
   const right = g==="coppie"?`${S.moves} mosse`:g==="duel"?`${S.scores[0]} – ${S.scores[1]}`:(S.score||0);
   const chip = (g==="quiz"||g==="surv")&&S.streak>=2?`<span class="chip">Serie di ${S.streak}</span>`:"";
+  if(g==="aula") return `<div class="bar"><button class="link" id="quit">${S.live?"Chiudi l'aula":"Esci"}</button><span class="barR"><span class="score">${LEVELS[S.level].name}</span></span></div>${body}`;
   return `<div class="bar"><button class="link" id="quit">Esci</button><span class="barR">${chip}<span class="score" id="score">${right}</span></span></div>${body}`;
 }
 function end(){
+  if(S.game==="aula") return S.live?liveEnd():aulaEnd();
   const r=S.ratio, g=S.game, rec=best(g,S.topic,S.level);
   const verdict=S.verdict||(r>=1?"Percorso netto. Da formatore.":r>=0.75?"Ottima mano. Conosci bene il catalogo.":r>=0.5?"Buona base. Un altro giro e ci sei.":"C'è da ripassare. Riprova subito.");
   const stats=g==="duel"?S.stats:[...S.stats,[fmt(Math.max(rec,S.score)),"Record"]];
@@ -1110,10 +1444,27 @@ function end(){
 function render(){
   clearInterval(tick);
   if(S.screen!=="prize") cancelAnimationFrame(confRaf);
+  app.classList.toggle("wide",S.game==="aula"&&(S.screen==="play"||S.screen==="end"));
+  clearInterval(ptick);
+  if(S.screen==="player"){ app.classList.remove("wide"); app.innerHTML=playerView();
+    if(PL.st.t==="q"){const bar=document.getElementById("tbar"),i=PL.st.i,secs=PL.st.secs;ptick=setInterval(()=>{const l=Math.max(0,(PL.deadline-Date.now())/1000);bar.style.transform=`scaleX(${l/secs})`;bar.parentNode.classList.toggle("low",l<5);if(l<=0){clearInterval(ptick);if(PL.st.t==="q"&&PL.st.i===i){PL.st={t:"got",i,late:1};render()}}},100)}
+    return; }
   app.innerHTML = S.screen==="home"?home():S.screen==="topics"?topics():S.screen==="prize"?prizeView():S.screen==="play"?play():end();
   setTimeout(()=>window.mountCoins&&window.mountCoins(),0);
   if(S.screen!=="play") return;
   const bar=document.getElementById("tbar");
+  if(S.game==="aula"&&S.live){
+    if(S.phase==="ask"){deadline=Date.now()+S.left*1000;tick=setInterval(()=>{S.left=Math.max(0,(deadline-Date.now())/1000);bar.style.transform=`scaleX(${S.left/S.secs})`;bar.parentNode.classList.toggle("low",S.left<5);if(S.left<=0)liveReveal()},100)}
+    else if(bar) bar.style.transform=S.phase==="show"?"scaleX(0)":"scaleX(1)";
+    return;
+  }
+  if(S.game==="aula"){
+    if(S.phase==="ask"){
+      deadline=Date.now()+S.left*1000;
+      tick=setInterval(()=>{S.left=Math.max(0,(deadline-Date.now())/1000);bar.style.transform=`scaleX(${S.left/S.secs})`;bar.parentNode.classList.toggle("low",S.left<5);if(S.left<=0)aulaReveal()},100);
+    } else bar.style.transform="scaleX(0)";
+    return;
+  }
   if(QUIZLIKE.includes(S.game)){
     if(S.picked===null){
       deadline=Date.now()+S.left*1000;
@@ -1135,6 +1486,25 @@ app.addEventListener("click",e=>{
   if(d.game){S={screen:"topics",game:d.game};render()}
   else if(d.level){level=d.level;try{localStorage.setItem("giochimarchi-livello",level)}catch(e){}render()}
   else if(d.topic) begin(d.topic);
+  else if(d.amode){aulaLive=d.amode==="live";try{localStorage.setItem("giochimarchi-aula-modo",d.amode)}catch(e){}render()}
+  else if(d.po!==undefined){ if(PL&&PL.st.t==="q"&&PL.conn){const i=PL.st.i;try{PL.conn.send({t:"a",i,o:+d.po})}catch(e){}PL.st={t:"got",i};fx(true);render()} }
+  else if(b.id==="pentry") playerInit("");
+  else if(b.id==="pjoin"){const n=document.getElementById("pname").value.replace(/\s+/g," ").trim(),c=document.getElementById("pcode").value.replace(/\D/g,"");const er=document.getElementById("perr");
+    if(n.length<2){er.textContent="Scrivi il tuo nome.";return} if(c.length!==6){er.textContent="Il codice ha 6 cifre: lo trovi sullo schermo.";return}
+    PL.name=n;PL.code=c;try{localStorage.setItem("giochimarchi-nome-aula",n)}catch(e){}playerConnect()}
+  else if(b.id==="pretry") playerConnect();
+  else if(b.id==="pback"){PL.st={t:"join"};render()}
+  else if(b.id==="pexit"){try{PL&&PL.peer&&PL.peer.destroy()}catch(e){}PL=null;try{history.replaceState(null,"",location.pathname)}catch(e){}S={screen:"home"};render()}
+  else if(b.id==="lstart"){S.i=0;liveAsk()}
+  else if(b.id==="lreveal") liveReveal();
+  else if(b.id==="lnext") liveNext();
+  else if(b.id==="lagain") liveAgain();
+  else if(b.id==="lretry") liveHost(S.topic);
+  else if(d.teams){aulaN=+d.teams;try{localStorage.setItem("giochimarchi-aula-squadre",aulaN)}catch(e){}render()}
+  else if(d.nq){aulaQ=+d.nq;try{localStorage.setItem("giochimarchi-aula-domande",aulaQ)}catch(e){}render()}
+  else if(d.team!==undefined){const t=+d.team;S.got=S.got.includes(t)?S.got.filter(x=>x!==t):[...S.got,t];b.setAttribute("aria-pressed",S.got.includes(t))}
+  else if(b.id==="areveal") aulaReveal();
+  else if(b.id==="anext") aulaNext();
   else if(d.opt!==undefined) answer(+d.opt);
   else if(d.vf) lampoAnswer(d.vf);
   else if(b.id==="snd"){sound=!sound;try{localStorage.setItem("giochimarchi-suoni",sound?"si":"no")}catch(e){}if(sound)fx(true);render()}
@@ -1145,8 +1515,8 @@ app.addEventListener("click",e=>{
   else if(b.id==="seeres"){S.screen="end";render()}
   else if(b.id==="reg-edit"){S.editReg=true;const r=document.querySelector(".reg");if(r){r.outerHTML=regFormHTML();document.getElementById("rg-nome")?.focus()}}
   else if(b.id==="forget"){MEM={r:0,s:{}};saveMem();render()}
-  else if(b.id==="quit"){stop();S={screen:"topics",game:S.game};render()}
-  else if(b.id==="home"){stop();S={screen:"home"};render()}
+  else if(b.id==="quit"){stop();liveClose(true);S={screen:"topics",game:S.game};render()}
+  else if(b.id==="home"){stop();liveClose(true);S={screen:"home"};render()}
 });
 app.addEventListener("submit",e=>{
   if(e.target.id!=="regform"||!S.win) return;
@@ -1165,7 +1535,9 @@ document.addEventListener("keydown",e=>{
 });
 svuotaCoda();
 window.addEventListener("online",svuotaCoda);
-function start(data){ if(data&&data.screen&&(data.screen!=="play"&&data.screen!=="end"||data.level&&(data.screen==="end"?data.wrong:data.game==="parola"||data.wrong))) S=data; render(); }
+function start(data){ const qa=new URLSearchParams(location.search).get("aula"); if(qa!==null){playerInit(qa);return}
+  if(data&&(data.live||data.screen==="player")) data=null;
+  if(data&&data.game&&!GAMES[data.game]) data=null; if(data&&data.screen&&(data.screen!=="play"&&data.screen!=="end"||data.level&&(data.screen==="end"?data.wrong:data.game==="parola"||data.wrong))) S=data; render(); }
 window.claude?.hot?.snapshot?.(()=>S.screen==="play"&&!["quiz","surv","duel","parola"].includes(S.game)?{screen:"topics",game:S.game}:S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
