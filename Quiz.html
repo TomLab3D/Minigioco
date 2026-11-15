@@ -322,10 +322,10 @@ nevitaly:[
  {d:2,q:"Come si chiama la proposta di formazione per i saloni?",a:["Best Kept Secret","Master Class Pro","Salon Academy","Color Lab"],e:"La formazione Nevitaly si presenta come «Best Kept Secret»."},
  {d:2,q:"Per quali capelli è pensata la linea Shimmer.?",a:["Opachi e spenti","Ricci e crespi","Grassi","Sottili e radi"],e:"Shimmer. è descritta come un rituale di luce per capelli opachi e spenti."},
  {d:3,q:"Di cosa è priva la decolorazione Nev.Blonde?",a:["Fragranze","Acqua","Pigmenti","Oli"],e:"Nev.Blonde è un sistema di decolorazione efficace e privo di fragranze."},
- {d:3,q:"Quale coppia di prodotti appartiene a Nev.Blonde?",a:["Clay Rapid Lightener e Ice 9 Tones Lightener","Blue Moon e White Pearl","Kontrast e Deco System","Glow Zero e Glow Tech"],e:"Sono i due schiarenti della linea. Blue Moon e White Pearl sono Cotril, Kontrast e Deco System sono Jalyd."},
+ {d:3,q:"Quale coppia di prodotti appartiene a Nev.Blonde?",a:["Clay Rapid Lightener e Ice 9 Tones Lightener","Clay Rapid Lightener e Synuosa Fixing","Ice 9 Tones Lightener e Shimmer. Fluid","Blonde Sublime Shampoo e Ice 9 Tones Lightener"],e:"Sono i due schiarenti della linea Nev.Blonde. Synuosa, Shimmer. e Blonde Sublime sono altre linee."},
  {d:3,q:"Quale servizio da salone propone la linea Shimmer.?",a:["Laminazione","Stiratura alla cheratina","Permanente","Tonalizzazione"],e:"Shimmer. offre un servizio di laminazione efficace dalla prima applicazione."},
- {d:3,q:"Di cosa si prende cura la linea Precious.?",a:["Capelli e corpo","Solo barba","Solo cute","Unghie e mani"],e:"Precious. è un'esperienza sensoriale per capelli e corpo, con Hair & Body Cleanser, Protective Oil e Restoring Mask."},
- {d:3,q:"Che cos'è Synuosa?",a:["Un sistema ondulante","Una colorazione diretta","Uno shampoo antigiallo","Un olio da barba"],e:"Synuosa è un sistema ondulante per tutti i tipi di capelli: sostegno, volume, movimento e forma."}
+ {d:3,q:"Di cosa si prende cura la linea Precious.?",a:["Capelli e corpo","Capelli e barba","Cute e capelli","Solo capelli secchi"],e:"Precious. è un'esperienza sensoriale per capelli e corpo, con Hair & Body Cleanser, Protective Oil e Restoring Mask."},
+ {d:3,q:"Che cos'è Synuosa?",a:["Un sistema ondulante","Un sistema lisciante","Una laminazione","Un trattamento ricostruttore"],e:"Synuosa è un sistema ondulante per tutti i tipi di capelli: sostegno, volume, movimento e forma."}
 ],
 cotril:[
  {d:1,q:"Che tipo di linea è Timeless di Cotril?",a:["Anti-age","Anti-forfora","Solare","Per bambini"],e:"Timeless punta a preservare la bellezza dei capelli contrastandone l'invecchiamento."},
@@ -564,7 +564,7 @@ Q.nevitaly.push(
  {d:3,q:"Quale gamma Nat.Infusion comprende una «Lotion»?",a:["Filler Sublime","Curl Sublime","Hydra Source","Color Sublime"],e:"Filler Sublime: shampoo, conditioner, mask, leave-in e lotion."},
  {d:3,q:"Quale gamma Nat.Infusion comprende un «Booster»?",a:["Curl Sublime","Filler Sublime","Blonde Sublime","Hydra Source"],e:"Curl Sublime chiude con il Booster."},
  {d:3,q:"Quale gamma Nat.Infusion NON ha una maschera?",a:["Blonde Sublime","Hydra Source","Curl Sublime","Color Sublime"],e:"Blonde Sublime ha solo shampoo e conditioner."},
- {d:3,q:"Quante gamme «Sublime» conta Nat.Infusion?",a:["Cinque","Due","Tre","Otto"],e:"Repair, Color, Blonde, Filler e Curl Sublime, più Hydra Source."},
+ {d:3,q:"Quante gamme «Sublime» conta Nat.Infusion?",a:["Cinque","Quattro","Sei","Sette"],e:"Repair, Color, Blonde, Filler e Curl Sublime, più Hydra Source."},
  {d:3,q:"Quale gamma Oilisthic. comprende la «Superactive Lotion»?",a:["Scalp Awake","Scalp Respect","Scalp Purity","Scalp Soothing"],e:"Scalp Awake: Cleanser, Energising Lotion, Superactive Lotion e Tonic."},
  {d:3,q:"Quale gamma Oilisthic. comprende il «Gentle Scrub»?",a:["Scalp Respect","Scalp Awake","Scalp Balance","Scalp Soothing"],e:"Scalp Respect: Gentle Scrub, Cleanser e Peeling."},
  {d:3,q:"Quale gamma Oilisthic. comprende un «Pre-wash Clay»?",a:["Scalp Balance","Scalp Purity","Scalp Awake","Scalp Respect"],e:"Scalp Balance: Pre-wash Clay e Cleanser."},
@@ -630,6 +630,8 @@ const PCAT=[
 ];
 const NOUNCAT={shampoo:"lavaggio",bagno:"lavaggio",detergente:"lavaggio",balsamo:"condizionante",lacca:"styling",gel:"styling",cera:"styling",pasta:"styling",gomma:"styling",colla:"styling",lozione:"cute",tonico:"cute",scrub:"cute",peeling:"cute","pre-shampoo":"cute",colorazione:"colore",gloss:"colore",polvere:"decolorazione",decolorante:"decolorazione",schiarente:"decolorazione",attivatore:"ossidante",ossidante:"ossidante",rivelatore:"ossidante",forbici:"attrezzi",asciugacapelli:"attrezzi",piastra:"attrezzi",smacchiatore:"tecnico",addensante:"tecnico",equalizzatore:"tecnico",permanente:"permanente",neutralizzante:"permanente",liquido:"permanente"};
 const PGROUP={lavaggio:"cura",condizionante:"cura",trattamento:"cura",cute:"cura",styling:"styl",attrezzi:"styl",colore:"tec",decolorazione:"tec",ossidante:"tec",permanente:"tec",tecnico:"tec",corpo:"corpo"};
+const NAMENOUN=[["pre-wash","pre"],["cleanser","shampoo"],["shampoo","shampoo"],["conditioner","balsamo"],["mask","maschera"],["tonic","tonico"],["lotion","lozione"],["peeling","peeling"],["scrub","scrub"],["oil","olio"],["spray","spray"],["hairspray","lacca"],["mousse","mousse"],["gel","gel"],["serum","siero"],["cream","crema"],["leave-in","leave-in"],["fluid","fluido"],["milk","latte"],["clay","argilla"],["wax","cera"],["paste","pasta"],["booster","booster"],["elixir","olio"],["lightener","polvere"]];
+const nnoun = n => { const w=n.toLowerCase(); let best="",pos=-1; for(const [k,v] of NAMENOUN){const i=w.lastIndexOf(k); if(i>pos){pos=i;best=v}} return best; };
 const pcat = f => { const w=(f||"").toLowerCase(), n=w.split(/[\s,]/)[0]; if(/per il corpo|capelli e corpo|crema corpo|barba/.test(w)) return "corpo"; if(NOUNCAT[n]) return NOUNCAT[n]; const hit=PCAT.find(([,r])=>r.test(w)); return hit?hit[0]:"trattamento"; };
 const stems = t => new Set((t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").split(/[^a-z0-9%]+/).filter(w=>w.length>=4).map(w=>w.slice(0,5)));
 const simil = (a,b) => { const A=stems(a),B=stems(b); if(!A.size||!B.size) return 0; let n=0; A.forEach(x=>{if(B.has(x))n++}); return n/Math.min(A.size,B.size); };
@@ -687,7 +689,11 @@ function buildAll(){
         add(b,"H",p.n,L.n,2,`A quale linea ${lab} appartiene «${p.n}»?`,L.n,lineNames,`${short} fa parte di ${L.n}.`);
         add(b,"I",p.n,L.n,2,`Quale di questi fa parte della linea ${L.n}?`,p.n,nonrev.filter(x=>x.L!==L).map(x=>x.n),`${short} fa parte di ${L.n}.`);
         const big=lines.filter(X=>X!==L&&nonrev.filter(x=>x.L===X).length>=3);
-        if(big.length){const X=hp("J"+p.n,big);add(b,"J",p.n,L.n,3,`Quale di questi NON fa parte della linea ${X.n}?`,p.n,nonrev.filter(x=>x.L===X).map(x=>x.n),`${short} è della linea ${L.n}.`)}
+        if(big.length){
+          const pc=p.f?pcat(p.f):"", sc=X=>{const ms=nonrev.filter(x=>x.L===X);return Math.max(...ms.map(m=>simil(p.n,m.n)))*2+(pc?ms.filter(m=>m.f&&pcat(m.f)===pc).length/ms.length:0)+(hsh("J"+p.n+X.n)%100)/1000};
+          const X=[...big].sort((a,c)=>sc(c)-sc(a))[0], score=sc(X);
+          const ms=nonrev.filter(x=>x.L===X).sort((a,c)=>(simil(p.n,c.n)+(c.f&&pcat(c.f)===pc?1:0))-(simil(p.n,a.n)+(a.f&&pcat(a.f)===pc?1:0))).slice(0,5);
+          add(b,"J",p.n,L.n,score>=0.9?3:2,`Quale di questi NON fa parte della linea ${X.n}?`,p.n,ms.map(x=>x.n),`${short} è della linea ${L.n}.`)}
         const sibs=nonrev.filter(x=>x.L===L);
         if(sibs.length>=2){const sib=sibs[(sibs.indexOf(p)+1)%sibs.length];add(b,"P",p.n,L.n,2,`Quale di questi è della stessa linea di «${p.n}»?`,sib.n,nonrev.filter(x=>x.L!==L).map(x=>x.n),`Entrambi fanno parte di ${L.n}.`)}
         VF(b,"VH",p.n,L.n,1,`«${p.n}» fa parte della linea ${L.n}.`,true,`Esatto, è della linea ${L.n}.`);
@@ -695,7 +701,9 @@ function buildAll(){
       }
       if(p.f){
         const same=withF.filter(x=>x.L===L&&x!==p);
-        const okF=x=>simil(x.f,p.f)<0.6; if(fCount[p.f]===1) add(b,"F",p.n,L.n,3,`Quale prodotto ${lab} è «${p.f}»?`,p.n,(same.filter(okF).length>=3?same.filter(okF):withF.filter(okF)).map(x=>x.n),`${p.n} (${L.n}): ${p.f}.`);
+        const okF=x=>simil(x.f,p.f)<0.6, nn=nnoun(p.n), sameN=withF.filter(x=>x!==p&&okF(x)&&nn&&nnoun(x.n)===nn), sameP=withF.filter(x=>x!==p&&okF(x)&&pcat(x.f)===pcat(p.f)&&!sameN.includes(x));
+        let fpool=[...sameN]; for(const src of [sameP,withF.filter(x=>x!==p&&okF(x))]){ if(fpool.length>=3) break; fpool=[...fpool,...hpick("F"+p.n,src.filter(x=>!fpool.includes(x)),3-fpool.length)]; }
+        if(fCount[p.f]===1) add(b,"F",p.n,L.n,3,`Quale prodotto ${lab} è «${p.f}»?`,p.n,fpool.map(x=>x.n),`${p.n} (${L.n}): ${p.f}.`);
         if(PRODINFO[b]){
           const ty=ptype(p.f), ct=pcat(p.f), others=withF.filter(x=>x!==p&&x.f!==p.f&&simil(x.f,p.f)<0.6);
           const sameC=others.filter(x=>pcat(x.f)===ct), sameT=others.filter(x=>ptype(x.f)===ty), diffC=others.filter(x=>pcat(x.f)!==ct);
@@ -703,9 +711,12 @@ function buildAll(){
           add(b,"U1",p.n,L.n,1,q,cap(p.f),diffC.map(x=>cap(x.f)),e);
           add(b,"U2",p.n,L.n,2,q,cap(p.f),(sameC.length>=2?[...hpick("U2"+p.n,sameC,2),...hpick("U2b"+p.n,diffC,3)]:others).map(x=>cap(x.f)),e);
           const sameG=others.filter(x=>PGROUP[pcat(x.f)]===PGROUP[ct]);
-          add(b,"U3",p.n,L.n,3,q,cap(p.f),(sameC.length>=3?sameC:sameG.length>=3?sameG:others).map(x=>cap(x.f)),e);
+          let u3=[...sameT]; for(const src of [sameC,sameG,others]){ if(u3.length>=3) break; u3=[...u3,...hpick("U3"+p.n,src.filter(x=>!u3.includes(x)),3-u3.length)]; }
+          add(b,"U3",p.n,L.n,3,q,cap(p.f),u3.map(x=>cap(x.f)),e);
           if(p.att.length){
-            const mine=p.att.map(cap), pool=[...new Set(withF.filter(x=>x.att&&x.att.length).flatMap(x=>x.att.map(cap)))].filter(a=>!mine.includes(a));
+            const mine=p.att.map(cap), okA=a=>!mine.includes(a)&&mine.every(m=>simil(m,a)<0.5&&!m.toLowerCase().includes(a.toLowerCase())&&!a.toLowerCase().includes(m.toLowerCase()));
+            const near=[...new Set(withF.filter(x=>x!==p&&x.att&&x.att.length&&pcat(x.f)===ct).flatMap(x=>x.att.map(cap)))].filter(okA);
+            const pool=near.length>=4?near:[...near,...[...new Set(withF.filter(x=>x.att&&x.att.length).flatMap(x=>x.att.map(cap)))].filter(a=>okA(a)&&!near.includes(a))].slice(0,Math.max(near.length,6));
             add(b,"UA",p.n,L.n,3,`Quale di questi attivi contiene «${p.n}» di ${lab}?`,hp("UA"+p.n,mine),pool,`${p.n} contiene: ${p.att.join(", ")}.`);
           }
         } else add(b,"G",p.n,L.n,2,`Che cos'è «${p.n}» di ${lab}?`,cap(p.f),(same.length>=3?same:withF).map(x=>cap(x.f)),`${p.n} (${L.n}): ${p.f}.`);
