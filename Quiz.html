@@ -718,6 +718,19 @@ function buildAll(){
             const near=[...new Set(withF.filter(x=>x!==p&&x.att&&x.att.length&&pcat(x.f)===ct).flatMap(x=>x.att.map(cap)))].filter(okA);
             const pool=near.length>=4?near:[...near,...[...new Set(withF.filter(x=>x.att&&x.att.length).flatMap(x=>x.att.map(cap)))].filter(a=>okA(a)&&!near.includes(a))].slice(0,Math.max(near.length,6));
             add(b,"UA",p.n,L.n,3,`Quale di questi attivi contiene «${p.n}» di ${lab}?`,hp("UA"+p.n,mine),pool,`${p.n} contiene: ${p.att.join(", ")}.`);
+            const far=[...new Set(withF.filter(x=>x!==p&&x.att&&x.att.length&&PGROUP[pcat(x.f)]!==PGROUP[ct]).flatMap(x=>x.att.map(cap)))].filter(okA);
+            add(b,"UE",p.n,L.n,2,`Quale di questi attivi si trova in «${p.n}» di ${lab}?`,hp("UE"+p.n,mine),far.length>=3?far:pool,`${p.n} contiene: ${p.att.join(", ")}.`);
+            if(near.length&&mine.length>=3) add(b,"UC",p.n,L.n,3,`Quale di questi attivi NON è contenuto in «${p.n}» di ${lab}?`,hp("UC"+p.n,near),mine,`${p.n} contiene: ${p.att.join(", ")}.`);
+            for(const a of p.att){
+              const A=cap(a), has=x=>x.att&&x.att.some(y=>cap(y)===A||simil(y,a)>=0.6);
+              const holders=withF.filter(has);
+              VF(b,"VU",p.n+a,L.n,2,`«${p.n}» contiene ${a}.`,true,`Esatto: ${p.n} contiene ${p.att.join(", ")}.`);
+              if(holders.length===1){
+                const rivals=withF.filter(x=>x!==p&&!has(x)), sameNn=rivals.filter(x=>nnoun(x.n)===nnoun(p.n)), sameCt=rivals.filter(x=>pcat(x.f)===ct);
+                add(b,"UB",a,L.n,3,`Quale prodotto ${lab} contiene «${a}»?`,p.n,(sameNn.length>=3?sameNn:sameCt.length>=3?sameCt:rivals).map(x=>x.n),`${cap(a)} è in ${p.n}${L.g?"":` (${L.n})`}.`);
+                const O=hp("VW"+a,rivals.filter(x=>pcat(x.f)===ct)); if(O) VF(b,"VW",O.n+a,L.n,2,`«${O.n}» contiene ${a}.`,false,`No: ${a} è in ${p.n}.`);
+              }
+            }
           }
         } else add(b,"G",p.n,L.n,2,`Che cos'è «${p.n}» di ${lab}?`,cap(p.f),(same.length>=3?same:withF).map(x=>cap(x.f)),`${p.n} (${L.n}): ${p.f}.`);
         VF(b,"VF",p.n,L.n,2,`«${p.n}» è ${art(p.f)}.`,true,`Esatto: ${p.f}.`);
