@@ -359,8 +359,6 @@ jalyd:[
  {d:2,q:"Quale olio viene definito «olio miracoloso» nelle colorazioni Jalyd?",a:["Jojoba","Ricino","Oliva","Mandorla"],e:"«Jojoba, olio miracoloso» compare sia in J The Colour sia in Color Cream."},
  {d:3,q:"Come si chiama la formula di pigmenti di Color Cream?",a:["Pigment Plus","Color Lock","Ultra Tone","Chroma Max"],e:"Color Cream usa la formula Pigment Plus, con pigmenti ultra puri."},
  {d:3,q:"Quante tonalità naturali conta Color Head?",a:["8","10","12","24"],e:"Color Head ha 8 tonalità naturali. J The Colour ne ha 10."},
- {d:3,q:"Quanti intensificatori di colore ha Color Head?",a:["7","1","8","10"],e:"8 tonalità naturali, 7 intensificatori e 1 superschiarente."},
- {d:3,q:"Quanti colori concentrati ha J The Colour?",a:["8","7","10","1"],e:"J The Colour: 10 tonalità naturali, 8 colori concentrati, 1 superschiarente."},
  {d:3,q:"Quali acidi lavorano con la vitamina C in J The Colour?",a:["Alfaidrossiacidi","Acidi grassi omega 3","Acido ialuronico","Acido salicilico"],e:"Gli alfaidrossiacidi (AHA), cioè gli acidi della frutta, danno energia e brillantezza al colore."},
  {d:3,q:"Nella cartella Color & Color, che nuance è la 7/833?",a:["Zafferano","Zenzero","Sabbia del Deserto","Dattero"],e:"7/833 è Zafferano. Zenzero è 7/334, Sabbia del Deserto 7/3/3, Dattero 6/76."},
  {d:3,q:"Nella cartella Color & Color, che nuance è la 4/68?",a:["Chiodo di Garofano","Caffè","Castagna","Cioccolato"],e:"4/68 è Chiodo di Garofano. Caffè è 4/3/1, Castagna 5/3/1, Cioccolato 6/3/1."},
@@ -519,8 +517,6 @@ pal:[
 
 /* Domande scritte a mano aggiunte a quelle già presenti in Q */
 Q.cotril.push(
- {d:3,q:"Quante nuance conta Glow One?",a:["106","83","42","46"],e:"Glow One ha 106 nuance."},
- {d:3,q:"Quante nuance conta Glow Tech?",a:["83","106","42","15"],e:"Glow Tech ha 83 nuance."},
  {d:3,q:"Quante nuance conta Glow Gel?",a:["42","83","106","7"],e:"Glow Gel ha 42 nuance, da usare da sole o miscelate."},
  {d:3,q:"Soon conta 9 serie. Quante nuance in totale?",a:["46","42","83","106"],e:"Soon ha 9 serie per 46 nuance."},
  {d:2,q:"Quante nuance ha la colorazione diretta Glow Blast?",a:["15","7","42","46"],e:"Glow Blast ha 15 nuance miscelabili tra loro."},
@@ -529,7 +525,6 @@ Q.cotril.push(
  {d:3,q:"Qual è il rapporto di miscelazione di Glow Gel?",a:["1:1","1:2","1:1,5","1:3"],e:"Glow Gel è una demi-permanente 1:1."},
  {d:3,q:"Qual è il rapporto di miscelazione di Glow Cream?",a:["1:2","1:1","1:1,5","1:3"],e:"Glow Cream si miscela 1:2."},
  {d:3,q:"Fino a che percentuale di capelli bianchi copre Glow Cream?",a:["40%","70%","100%","10%"],e:"Glow Cream copre i primi capelli bianchi, fino al 40%."},
- {d:3,q:"Fino a quanti livelli schiarisce Blue Moon?",a:["9","7","5","4"],e:"Blue Moon schiarisce fino a 9 livelli. White Pearl fino a 7."},
  {d:3,q:"Fino a quanti livelli schiarisce White Pearl?",a:["7","9","5","3"],e:"White Pearl schiarisce in modo progressivo fino a 7 livelli."},
  {d:2,q:"Di cosa è priva la colorazione Glow Zero?",a:["Ammoniaca","Pigmenti","Oli","Proteine"],e:"Glow Zero è una permanente senza ammoniaca e senza p-fenilendiammina."},
  {d:3,q:"Di quale colorazione Glow Tech è il rilancio?",a:["Color Tech","Glow One","Soon","Colorlife"],e:"Glow Tech rilancia Color Tech, senza resorcina."},
@@ -650,7 +645,7 @@ function buildAll(){
     if(P.length<(vf?1:3)) return;
     const id=hsh(b+"|"+t+"|"+key).toString(36);
     if(seenIds.has(id)) return; seenIds.add(id);
-    out.push({id,b,t,s,d,q,right,pool:P,e,vf:!!vf});
+    out.push({id,b,t,s,k:key,d,q,right,pool:P,e,vf:!!vf});
   };
   const VF=(b,t,key,s,d,stmt,truth,e)=>add(b,t,key,s,d,"Vero o falso: "+stmt,truth?"Vero":"Falso",["Vero","Falso"],e,[],1);
   for(const b of BRANDS){
@@ -758,9 +753,154 @@ function buildAll(){
       }
     }
     Q[b].forEach(x=>add(b,"X",x.q,"fatti",x.d,x.q,x.a[0],x.a.slice(1),x.e));
+    techAdd(add,b);
   }
   return out;
 }
+/* ===== Domande tecniche (dati dalle schede prodotto dei siti ufficiali, rilevati a novembre 2026) ===== */
+const TECH = {cotril:[
+ {d:3,q:"Qual è il rapporto di miscelazione standard di Glow One?",a:["1:1,5 (50 ml + 75 ml di Oxycream)","1:1 (50 ml + 50 ml di Oxycream)","1:2 (50 ml + 100 ml di Oxycream)","1:3 (50 ml + 150 ml di Oxycream)"],e:"Glow One standard: 1:1,5 con Oxycream 20, 25, 30 o 40 volumi."},
+ {d:3,q:"Con quale rapporto si miscela Glow Zero?",a:["1:1, con il suo developer a 20/25 volumi","1:1,5, con Oxycream 20 volumi","1:2, con Oxycream 10 volumi","1:1, con Glow Gentle Preparing Solution"],e:"Glow Zero: 50 ml di colore + 50 ml di Glow Zero developer 20/25 volumi."},
+ {d:3,q:"Come si miscelano i Superschiarenti di Glow One?",a:["1:2 con Oxycream 30 o 40 vol","1:1,5 con Oxycream 20 vol","1:1 con Oxycream 40 vol","1:3 con Oxycream 30 vol"],e:"Superblonde: 50 ml di Glow One + 100 ml di Oxycream 30 o 40 volumi."},
+ {d:3,q:"Quante nuance conta Glow One?",a:["98","83","65","46"],e:"Glow One ha 98 nuance; Glow Tech 83, Glow Zero 65, Soon 46."},
+ {d:3,q:"Quante nuance conta Glow Tech?",a:["83","98","65","42"],e:"Glow Tech ha 83 nuance; Glow One 98, Glow Zero 65, Glow Gel e Glow Cream 42."},
+ {d:3,q:"Quante nuance conta Glow Zero?",a:["65","83","46","42"],e:"Glow Zero ha 65 nuance, miscelabili anche con le altre colorazioni Cotril."},
+ {d:3,q:"Qual è il tempo di posa standard di Glow One?",a:["25-35 minuti","10 minuti","30-40 minuti","45-50 minuti"],e:"Glow One standard: 25-35 minuti; i Superschiarenti 45-50 minuti."},
+ {d:3,q:"Qual è il tempo di posa di Glow Zero (nuance standard)?",a:["30-40 minuti","25-35 minuti","10 minuti","45-50 minuti"],e:"Glow Zero: 30-40 minuti; Superblonde 45-50 minuti."},
+ {d:3,q:"Fino a quanto si allunga la posa di Glow Tech con un'alta percentuale di bianchi?",a:["40 minuti","35 minuti","50 minuti","60 minuti"],e:"Glow Tech: 30-35 minuti, fino a 40 con molti capelli bianchi."},
+ {d:3,q:"Quale di queste sostanze Glow Tech dichiara di NON contenere?",a:["Resorcina","Ammoniaca","Polvere di madreperla","Idrolizzato di quinoa"],e:"Glow Tech è senza resorcina, con un contenuto calibrato di ammoniaca; contiene madreperla e quinoa."},
+ {d:3,q:"Da cosa è libera la formula di Glow Zero, oltre all'ammoniaca?",a:["PPD e glutine","Resorcina e siliconi","Profumo e conservanti","Pigmenti ossidativi"],e:"Glow Zero è senza ammoniaca, senza PPD e senza glutine."},
+ {d:3,q:"Quale attivo biologico certificato contiene Glow Zero?",a:["Mirtillo nero","Olio di semi di papavero","Polvere di perla","Olio di Tsubaki"],e:"Glow Zero: mirtillo nero bio, arancia, clementina e foglie d'olivo bio, proteine di riso."},
+ {d:3,q:"Quale burro contiene Glow One?",a:["Burro di nocciole piemontesi biologiche","Burro di karitè","Burro di cacao","Burro di mango"],e:"Glow One: olio di semi di papavero, burro di nocciole piemontesi bio e blend di amminoacidi."},
+ {d:3,q:"Come si chiama la molecola di Glow Tech che mantiene colore e lucentezza?",a:["Color Saver","Color Guard","Metal Detox","Shine Complex"],e:"Glow Tech contiene la molecola Color Saver, con idrolizzati di amaranto e quinoa."},
+ {d:3,q:"Con quale Oxycream si ottiene la massima copertura con Glow Cream?",a:["15 vol (4,5%)","10 vol (3%)","20 vol (6%)","5 vol (1,5%)"],e:"Glow Cream: 10 vol per il tono su tono, 15 vol per la massima copertura."},
+ {d:3,q:"Quanti volumi ha Glow Gentle Preparing Solution?",a:["6 vol (1,8%)","10 vol (3%)","5 vol (1,5%)","20 vol (6%)"],e:"Il rivelatore di Glow Gel è a 6 volumi, cioè 1,8%."},
+ {d:3,q:"Diluizione massima con Glow Gentle Hair Gloss: quanta nuance si usa?",a:["15 ml (con 45 ml di gloss e 60 ml di Preparing Solution)","30 ml (con 30 ml di gloss e 60 ml di Preparing Solution)","45 ml (con 15 ml di gloss e 60 ml di Preparing Solution)","60 ml (senza gloss)"],e:"Massima diluizione: 15 ml di nuance, 45 ml di Hair Gloss, 60 ml di Preparing Solution."},
+ {d:3,q:"Fino a quale percentuale si può aggiungere Densicolor alla crema colorante?",a:["10%","5%","25%","50%"],e:"Densicolor personalizza la viscosità fino a un massimo del 10% della crema colorante."},
+ {d:3,q:"Con Glow One, a quali nuance si può aggiungere Densicolor?",a:["Solo ai Superschiarenti","A tutte le nuance","Solo alle nuance Naturali","Solo ai correttori"],e:"Con Glow One, Densicolor si aggiunge solo ai Superschiarenti."},
+ {d:3,q:"Quante gocce di Scalp Sealer si aggiungono a 50 g di colore?",a:["10","5","20","30"],e:"Esempio della scheda: 50 g di colore + 10 gocce di Scalp Sealer, poi l'ossidante."},
+ {d:3,q:"Come si conclude il servizio con Glow Blast?",a:["Si emulsiona e si risciacqua senza shampoo finale","Shampoo Sealer due volte","Si lascia agire tutta la notte","Si fissa con Oxycream 5 vol"],e:"Dopo 5-20 minuti di posa Glow Blast si emulsiona e si risciacqua senza shampoo."},
+ {d:3,q:"Da quale altezza di tono si usa Glow Blast sui capelli decolorati?",a:["Da altezza di tono 5","Solo da altezza 10","Da altezza 1","Da altezza 8"],e:"Sui decolorati Glow Blast tonalizza partendo da un'altezza di tono 5."},
+ {d:3,q:"Quante nuance ha Glow Blast?",a:["15","8","42","28"],e:"Glow Blast ha 15 nuance a pigmento diretto, miscelabili con Glow Blast Clear."},
+ {d:3,q:"Quale di questi oli è tra gli attivi di Glow Blast?",a:["Olio di Sapote","Olio di Crambe abyssinica","Olio di pequi","Olio di semi di papavero"],e:"Glow Blast: olio di Tsubaki, blend di aminoacidi, olio di Marula e olio di Sapote."},
+ {d:3,q:"Fino a quanti livelli schiarisce Blue Moon?",a:["9","7","5","4"],e:"Blue Moon schiarisce fino a 9 livelli; White Pearl e Sombras fino a 7."},
+ {d:3,q:"Di che colore è la polvere di Blue Moon e a cosa serve?",a:["Blu, controlla i toni caldi","Viola, toglie il giallo","Bianca, schiaritura controllata","Verde, neutralizza il rosso"],e:"Il pigmento blu di Blue Moon controlla i toni caldi e rende visibile la schiaritura."},
+ {d:3,q:"Qual è la diluizione di Sombras?",a:["Da 1:1 a 1:2","Solo 1:2","Da 1:1,5 a 1:2","1:3"],e:"Sombras: da 1:1 a 1:2. White Pearl da 1:1,5 a 1:2, Blue Moon 1:2."},
+ {d:3,q:"Per quale tecnica è pensato White Pearl?",a:["Schiaritura in cartina su capelli medio-fini o trattati","Mano libera su capelli scuri spessi","Decapaggio rapido in 10 minuti","Tonalizzazione dopo la decolorazione"],e:"White Pearl è ideale in cartina, su capelli medio-fini o trattati e per pose lunghe."},
+ {d:3,q:"Entro quali tempi di posa lavorano Blue Moon, White Pearl e Sombras?",a:["Da 10 a 50 minuti","Da 5 a 20 minuti","Da 30 a 40 minuti","Da 45 a 60 minuti"],e:"Tutte e tre le polveri Cotril: posa da 10 a 50 minuti in base al capello."},
+ {d:3,q:"Quale volume di Oxycream è indicato per capelli difficili e grossi?",a:["25 volumi","20 volumi","30 volumi","15 volumi"],e:"Oxycream 25 volumi: 2 livelli di schiaritura, ideale per capelli difficili e grossi."},
+ {d:3,q:"Cosa fa Oxycream 5 volumi?",a:["Solo deposito di colore","Deposito e 1 livello di schiaritura","2 livelli di schiaritura","3-4 livelli di schiaritura"],e:"5 vol: solo deposito; 10 e 15 vol: deposito e 1 livello; 20 vol: 1-2 livelli."},
+ {d:3,q:"Con 40 volumi e i superschiarenti, fino a quanti livelli si schiarisce con Oxycream?",a:["5","3","4","9"],e:"Oxycream 40 vol: 3-4 livelli, fino a 5 con superschiarenti e biondissimi."},
+ {d:3,q:"Quale Oxycream aumenta l'intensità del colore con 1 livello di schiaritura?",a:["15 volumi","5 volumi","25 volumi","40 volumi"],e:"Oxycream 15 vol: deposito di colore e 1 livello, ideale per aumentare l'intensità."},
+ {d:3,q:"Da cosa è priva la permanente Wave?",a:["Ammoniaca e acido tioglicolico","Cisteina e proteine","Profumo e coloranti","Siliconi e parabeni"],e:"Wave è senza ammoniaca e acido tioglicolico; contiene proteine vegetali e cisteina."},
+ {d:3,q:"Wave Variante 2 (capelli sensibilizzati): quanto dura la posa?",a:["6 minuti, controllo dopo 2","15-20 minuti, controllo ogni 5","10-15 minuti, controllo ogni 3-4","25 minuti, senza controllo"],e:"Variante 0 naturali 15-20', Variante 1 trattati 10-15', Variante 2 sensibilizzati 6'."},
+ {d:3,q:"Per quali capelli è la Variante 1 di Wave?",a:["Capelli trattati","Capelli naturali","Capelli sensibilizzati","Capelli ricci"],e:"Wave: Variante 0 naturali, 1 trattati, 2 sensibilizzati."},
+ {d:3,q:"Quanto dura l'effetto di K-Smooth Long Lasting Smoothing Fluid?",a:["Fino a 3 mesi","Fino a 2 settimane","Fino a 6 mesi","Fino a 10 lavaggi"],e:"K-Smooth: capelli disciplinati fino a 3 mesi, senza SLES, SLS e formaldeide."},
+ {d:3,q:"Quale fungo contiene K-Smooth Long Lasting Smoothing Fluid?",a:["Trametes versicolor","Reishi","Shiitake","Chaga"],e:"Il fungo Trametes versicolor rinforza e protegge il capello."},
+ {d:3,q:"Come si applica K-Smooth Pre-Treatment Shampoo?",a:["Sui capelli bagnati senza aggiungere acqua, posa qualche minuto","Su capelli asciutti con il pennello","Diluito 1:1 con acqua","Dopo la piastra, senza risciacquo"],e:"Ha pH basico: si applica senza aggiungere acqua e si lascia in posa qualche minuto."},
+ {d:3,q:"Che pH ha K-Smooth Pre-Treatment Shampoo?",a:["Basico","Acido","Neutro 7.0","Fisiologico 5.5"],e:"Il pre-trattamento K-Smooth è a pH basico, per preparare la fibra."},
+ {d:3,q:"Come resta in posa Regeneration Repairing Intensive Fluid?",a:["10 minuti con Hair Turban, senza calore","20 minuti sotto il casco caldo","5 minuti a 45°","Tutta la notte"],e:"Fluido a pH acido: pennello su lunghezze e punte, 10 minuti con Treatments Hair Turban senza calore."},
+ {d:3,q:"Timeless Anti-age Complex: come si fa la posa?",a:["10 minuti sotto calore a circa 45°","20 minuti a freddo","5 minuti senza cuffia","30 minuti sotto il casco a 60°"],e:"Sei sezioni, cuffia o asciugamano caldo, 10 minuti sotto fonte di calore a circa 45°."},
+ {d:3,q:"Life Anti-Hair Loss Intensive Scalp Lotion: qual è la fase intensiva?",a:["1 fiala al giorno per 8 settimane","1 fiala al giorno per 12 settimane","3 fiale a settimana per 4 settimane","1 fiala a settimana per 3 mesi"],e:"Intensivo 1 fiala al giorno per 8 settimane, poi 3 fiale a settimana per 6 settimane."},
+ {d:3,q:"Quante settimane dura il trattamento Life Densifying Intensive Scalp Lotion?",a:["12 settimane, 1 fiala al giorno","8 settimane, 1 fiala al giorno","6 settimane, 3 fiale a settimana","4 settimane, 2 fiale a settimana"],e:"Life Densifying: astuccio da 14 fiale, 1 al giorno per 12 settimane."},
+ {d:3,q:"Quante erbe medicinali ci sono nel complesso di Life Anti-Hair Loss Lotion?",a:["11","7","12","5"],e:"Contiene un complesso di 11 erbe medicinali, rinforzante e stimolante."},
+ {d:3,q:"Come si applica Sense Calming Lotion?",a:["A giorni alterni per un mese, a 2 cm dalla cute, senza massaggiare","Ogni giorno per 12 settimane, massaggiando","Una volta a settimana sotto calore","Solo prima dello shampoo, 10 minuti"],e:"Sense Calming Lotion (pH 5.5-6.0): giorni alterni per un mese, sezioni di 3 cm, senza massaggiare."},
+ {d:3,q:"Ogni quanti centimetri si fanno le sezioni con Sos Scalp Detoxifying Clay?",a:["3 cm","1 cm","5 cm","10 cm"],e:"Si applica col pennello su cute umida, sezioni distanti 3 cm, posa 5-10 minuti."},
+ {d:3,q:"Quale estratto fermentato contiene la linea Purity?",a:["Starmerella bombicola","Lactobacillus","Saccharomyces","Bifidobacterium"],e:"Purity riequilibra il microbiota con l'estratto fermentato di Starmerella bombicola."},
+ {d:3,q:"Quale Make Up ha pH 4.5-5.0?",a:["Purple Blush","Red Lipstick","Beige Powder","Shimmer Copper"],e:"Purple Blush ha pH 4.5-5.0; Red Lipstick, Beige Powder e Shimmer Copper 7.0-7.5."},
+ {d:3,q:"Quale Make Up ha pH 6.0-6.5?",a:["Coffee Bronzer","Glowy Golden Blonde","Purple Blush","Red Lipstick"],e:"Coffee Bronzer: pH 6.0-6.5, con estratto di mandorla."},
+ {d:3,q:"Quale estratto contiene Make Up Red Lipstick?",a:["Ciliegia","Mirtillo","Miele","Mandorla"],e:"Red Lipstick: olio di pequi, proteine vegetali ed estratto di ciliegia."},
+ {d:3,q:"Quale estratto contiene Make Up Glowy Golden Blonde?",a:["Miele","Miglio","Noce","Arancia"],e:"Glowy Golden Blonde: estratto di miele, setificante e addolcente."},
+ {d:3,q:"Quale estratto contiene Make Up Sunlight Blonde?",a:["Miglio","Miele","Ciliegia","Noce"],e:"Sunlight Blonde: estratto di miglio, rinforzante ed elasticizzante."},
+ {d:3,q:"Quale olio hanno in comune tutte le maschere Make Up?",a:["Olio di pequi","Olio di Marula","Olio di Tsubaki","Olio di argan"],e:"Tutte le Make Up hanno olio di pequi e proteine vegetali, più un estratto diverso per nuance."},
+ {d:3,q:"Contro cosa protegge il Metal Detox della linea Hydra?",a:["Metalli pesanti e inquinanti","Raggi UV","Calore della piastra","Cloro della piscina"],e:"Hydra: Hydra Complex, Metal Detox e acque attive di fragola e melograno."},
+ {d:3,q:"Cosa contrasta il Rice Complex della linea Freedom?",a:["La luce blu","Il calcare","Il sebo","La forfora"],e:"Freedom: Rice Complex contro la luce blu, chelante naturale per i metalli pesanti, tè nero contro gli odori."},
+ {d:3,q:"Quanti lavaggi dura l'effetto specchio di Regeneration Mirror Effect Split Ends Spray?",a:["3/4 lavaggi","1 lavaggio","8/10 lavaggi","Fino a 3 mesi"],e:"Lucentezza immediata per 3/4 lavaggi; si applica a sezioni di 4 cm."},
+ {d:3,q:"A quanti flaconi da 250 ml equivale uno shampoo solido Cotril da 80 g?",a:["2","1","4","3"],e:"Volume e Curl Shampoo Solido: 80 g, pari a 2 flaconi da 250 ml."},
+ {d:3,q:"Quanto resta in posa Curl Maschera Monouso?",a:["15 minuti, o tutta la notte sui ricci secchi","3 minuti","5-7 minuti","1 minuto"],e:"Curl Maschera Monouso (35 g): 15 minuti, oppure tutta la notte per ricci secchi e crespi."},
+ {d:3,q:"Quanto resta in posa Beach After Sun Recovery Mask?",a:["1 minuto","5-10 minuti","15 minuti","3-5 minuti"],e:"Beach After Sun Mask: dopo Beach Hair & Body Shampoo, 1 minuto di posa."},
+ {d:3,q:"Da cosa protegge l'olio incapsulato di Beach After Sun Recovery Mask?",a:["UV-A, salsedine e vento","Cloro e calcare","Calore della piastra","Smog e luce blu"],e:"Contiene alga rossa, acqua di cocco, fico d'India fermentato e olio incapsulato anti UV-A, sale e vento."},
+ {d:3,q:"Quale vitamina contiene Barrier Cream?",a:["Vitamina F","Vitamina C","Vitamina B6","Vitamina A"],e:"Barrier Cream crea un film antimacchia; contiene vitamina F, nutriente e rigenerante."},
+ {d:3,q:"Cosa contiene Sealer Shampoo per proteggere il colore?",a:["Filtro solare UVA-UVB","Pigmento viola","Acido gliossilico","Carbone attivo"],e:"Sealer Shampoo ristabilisce il pH e contiene filtro UVA-UVB, proteine vegetali e amminoacidi."},
+ {d:3,q:"Quanto dura la posa di Nutro Miracle Potion?",a:["3 minuti","10 minuti","Tutta la notte","5-10 minuti"],e:"Una fiala da 12 ml, 3 minuti; sui capelli molto aridi non si risciacqua e si mette la maschera."},
+ {d:3,q:"Qual è la posa di Icy Blond Purple Shampoo?",a:["1-5 minuti","5-10 minuti","10 minuti","Nessuna"],e:"Icy Blond Purple Shampoo: 1-5 minuti; Extra Purple 2-5; Conditioner 3-5; Mask 5-10."},
+ {d:3,q:"Quale peptide contiene Freedom Refreshing Hair Mist per neutralizzare gli odori?",a:["Peptide di Moringa","Peptide di soia","Peptide di riso","Peptide di quinoa"],e:"La Hair Mist aggiunge il peptide di Moringa al Rice Complex e al tè nero."},
+ {d:3,q:"Quale di questi prodotti Cotril ha pH 7.0-7.5?",a:["Regeneration Preparing Shampoo","Balance Sebum Normalizing Shampoo","Sense Calming Lotion","Purity Anti-Dandruff Micro-Peeling"],e:"Regeneration Preparing Shampoo è a pH 7.0-7.5; gli shampoo cute stanno a 5.0-5.5."},
+ {d:2,q:"Quale colorazione Cotril è senza ammoniaca?",a:["Glow Zero","Glow One","Glow Tech","Soon"],e:"Glow Zero è la permanente senza ammoniaca, PPD e glutine."},
+ {d:2,q:"Quale decolorante Cotril è a mano libera?",a:["Sombras","Blue Moon","White Pearl","Glow Gentle Hair Gloss"],e:"Sombras: polvere bianca ultra compatta per la mano libera, fino a 7 livelli."}
+],
+nevitaly:[
+ {d:3,q:"Quanti toni schiarisce Clay Rapid Lightener in 25 minuti?",a:["5","3","7","9"],e:"Clay Rapid: fino a 5 toni in 25 minuti e fino a 7 toni in 40 minuti."},
+ {d:3,q:"Fino a quanti toni schiarisce Clay Rapid Lightener in 40 minuti?",a:["7","5","9","4"],e:"Clay Rapid arriva a 7 toni in 40 minuti; Ice 9 Tones fino a 9."},
+ {d:3,q:"Di che colore è la polvere di Clay Rapid Lightener?",a:["Viola","Blu","Bianca","Verde"],e:"Clay Rapid è una polvere decolorante viola, compatta e non volatile."},
+ {d:3,q:"Con quali volumi di Nev.Oxydant si usano i decoloranti Nev.Blonde?",a:["Da 5 a 30 volumi","Solo 40 volumi","Da 20 a 40 volumi","Solo 10 volumi"],e:"Clay Rapid e Ice 9 Tones si miscelano con Nev.Oxydant da 5 a 30 volumi."},
+ {d:3,q:"Quanto resta in posa un decolorante Nev.Blonde?",a:["Da 30 a 40 minuti","Da 10 a 50 minuti","Fino a 20 minuti","Da 45 a 60 minuti"],e:"Nev.Blonde: posa da 30 a 40 minuti, su capelli asciutti, mai sotto fonti di calore."},
+ {d:3,q:"Come si chiama l'attivo biotecnologico dei decoloranti Nev.Blonde?",a:["Blonde Ialo Builder","DualRich Bond","Re-Plex","K-Plex Complex"],e:"Blonde Ialo Builder contiene acido ialuronico fermentato e protegge il capello."},
+ {d:3,q:"Per quali tecniche è indicato Clay Rapid Lightener?",a:["Foil, free hand, capelli ricci e decappaggi","Solo tonalizzazione","Solo schiariture in radice","Solo balayage su capelli bianchi"],e:"Clay Rapid, con caolino, è ideale per foil, free hand, ricci e decappaggi."},
+ {d:3,q:"Quante nuance ha la colorazione Niu_Tech?",a:["100","Oltre 80","28","65"],e:"Niu_Tech ha 100 nuance; Floressence oltre 80; Shine_On 28 incluso il Clear."},
+ {d:3,q:"Quante nuance ha Shine_On?",a:["28, incluso il Clear","100","Oltre 80","15"],e:"Shine_On è la demi-permanente a pH bilanciato: 28 nuance con il Clear."},
+ {d:3,q:"Qual è il rapporto di miscelazione di Niu_Tech per schiarire 4 o più toni?",a:["1:2","1:1,5","1:1","1:3"],e:"Niu_Tech e Floressence: 1:1,5 con Nev.Oxydant, 1:2 per schiariture di 4+ toni."},
+ {d:3,q:"Quale colorazione permanente Nevitaly è senza ammoniaca?",a:["Floressence","Niu_Tech","Nev.Blonde","Synuosa"],e:"Floressence è la permanente in crema senza ammoniaca; Shine_On è demi-permanente."},
+ {d:3,q:"Con quale Nev.Oxydant si usa Shine_On?",a:["5 vol, rapporto 1:1,5","20 vol, rapporto 1:1","40 vol, rapporto 1:2","10 vol, rapporto 1:3"],e:"Shine_On si miscela 1:1,5 con Nev.Oxydant 5 volumi."},
+ {d:3,q:"Come si chiama il sistema di Niu_Tech che rinforza durante la colorazione?",a:["DUALRICH_BOND","Blonde Ialo Builder","Color Guard","Re-Plex"],e:"Niu_Tech: estratto di melograno, olio di fico d'India e sistema DUALRICH_BOND."},
+ {d:3,q:"Quale estratto «ricco di collagene» contiene Floressence?",a:["Loto bianco","Melograno","Passiflora","Mirra"],e:"Floressence: estratto di Loto Bianco, infuso di camomilla e olio di nocciolo di ciliegia."},
+ {d:3,q:"Quali di questi attivi contiene Shine_On?",a:["Passiflora, miglio e vite rossa","Melograno e fico d'India","Loto bianco e camomilla","Lici e semi di lino"],e:"Shine_On: aminoacidi vegetali, passiflora, miglio e frutti di vite rossa."},
+ {d:3,q:"Da cosa è priva la formula di Niu_Tech, secondo Nevitaly?",a:["PPD, resorcina e oli minerali","Ammoniaca e profumo","Siliconi e solfati","Conservanti e coloranti"],e:"Niu_Tech è vegana, senza PPD, resorcina e oli minerali."},
+ {d:3,q:"Cosa NON contiene Nev.Oxydant?",a:["Paraffina e profumazioni aggiunte","Perossido di idrogeno","Olio di cotone","Olio di nocciolo di ciliegia"],e:"Nev.Oxydant è vegano, senza paraffina né profumi aggiunti, con oli di cotone, ciliegia e camomilla."},
+ {d:3,q:"Su quale principio attivo si basa Synuosa Waving?",a:["Cisteamina","Acido tioglicolico","Ammoniaca","Acido gliossilico"],e:"Synuosa Waving è una lozione ondulante a base di cisteamina, con olio di argan."},
+ {d:3,q:"Qual è la posa massima di Synuosa Waving?",a:["20 minuti","10 minuti","40 minuti","5 minuti"],e:"Synuosa Waving: fino a un massimo di 20 minuti in base al capello."},
+ {d:3,q:"Come si usa Synuosa Fixing sui capelli medio-lunghi?",a:["10 minuti con i bigodini, poi altri 5 sulle lunghezze","5 minuti senza bigodini","20 minuti sotto il casco","Solo 2 minuti in radice"],e:"Fixing: 10 minuti con bigodini avvolti, poi su medio-lunghi si riapplica e si attendono altri 5 minuti."},
+ {d:3,q:"Ogni quanto si usa Scalp Respect Peeling?",a:["Una volta al mese, 3-5 minuti","Ogni giorno","Due volte a settimana, 10 minuti","Ogni 15 giorni, 20 minuti"],e:"Scalp Respect Peeling: prima della detersione, posa 3-5 minuti, una volta al mese."},
+ {d:3,q:"Ogni quanto si usa Scalp Respect Gentle Scrub?",a:["Una volta ogni 15 giorni","Ogni giorno","Una volta al mese","Tre volte a settimana"],e:"Il Gentle Scrub si massaggia prima del lavaggio una volta ogni 15 giorni."},
+ {d:3,q:"Quali acidi contiene Scalp Respect Peeling oltre al glicolico?",a:["Mandelico e malico","Ialuronico e citrico","Lattico e ascorbico","Tioglicolico e gliossilico"],e:"Scalp Respect Peeling: acido glicolico, mandelico e malico, acetil glucosamina, bisabololo."},
+ {d:3,q:"Ogni quanto si applica Purity & Balance Lotion?",a:["2 volte a settimana","Ogni giorno","Una volta al mese","A giorni alterni per 12 settimane"],e:"Una fiala da 5 ml sul cuoio capelluto umido, 2 volte a settimana."},
+ {d:3,q:"Quante pump di Scalp Soothing Tonic si vaporizzano sul cuoio capelluto?",a:["6/8","1/2","10/15","20"],e:"Scalp Soothing Tonic: 6/8 pump, poi massaggio fino ad assorbimento."},
+ {d:3,q:"Quanto resta in posa Scalp Balance Pre-wash Clay?",a:["10 minuti, su cute asciutta e non lavata","3-5 minuti su cute bagnata","30 minuti sotto calore","Tutta la notte"],e:"Scalp Balance Pre-wash Clay: caolino sebo-assorbente, 10 minuti prima dello shampoo."},
+ {d:3,q:"Quante fiale contiene Scalp Awake Superactive Lotion?",a:["16 da 5 ml","10 da 5 ml","12 da 6 ml","14 da 6 ml"],e:"Superactive Lotion 16x5 ml; Energising Lotion 10x5 ml."},
+ {d:3,q:"Quale gamma Nat.Infusion NON contiene tè?",a:["Curl Sublime","Repair Sublime","Hydra Source","Filler Sublime"],e:"Curl Sublime usa olio di babassu, fico, proteine di soia e zenzero, senza tè."},
+ {d:3,q:"Quale tè c'è nella gamma Repair Sublime?",a:["Tè verde","Tè nero","Tè bianco","Tè rosso"],e:"Repair Sublime usa il tè verde; Hydra Source, Color, Blonde e Filler Sublime il tè nero."},
+ {d:3,q:"Come si usa Repair Sublime Pre-wash?",a:["15-20 g, 10 minuti con calore o turbante caldo","5 g, 2 minuti a freddo","Tutta la notte senza risciacquo","30 g, 30 minuti sotto il casco"],e:"Pre-wash: 15-20 g su capelli umidi, 10 minuti con calore o turbante caldo."},
+ {d:3,q:"Quale resina profumata hanno tutti i prodotti Filler Sublime?",a:["Mirra","Incenso","Benzoino","Ambra"],e:"Filler Sublime: olio di argan, estratto di mirra e tè nero."},
+ {d:3,q:"Quale olio caratterizza la gamma Curl Sublime?",a:["Olio di babassu","Olio di argan","Olio di marula","Olio di jojoba"],e:"Curl Sublime: babassu, estratto di fico, proteine di soia, zenzero."},
+ {d:3,q:"Quale prodotto Nevitaly dichiara il 99% di ingredienti biodegradabili?",a:["Curl Sublime Shampoo","Filler Sublime Lotion","Scalp Balance Cleanser","Hydra Source Shampoo"],e:"Curl Sublime Shampoo: 99% biodegradabile; Filler Sublime Lotion 98%, Scalp Balance Cleanser 97%."},
+ {d:3,q:"Quale prodotto Nevitaly dichiara l'80% di ingredienti di origine naturale?",a:["Shimmer. Cream","Shimmer. Shampoo","Ever Fixing","Scalp Soothing Cleanser"],e:"Shimmer. Cream: 80%; Ever Fixing 84%, Scalp Soothing Cleanser 88%, Shimmer. Shampoo 95%."},
+ {d:3,q:"Quale filtro contiene Precious. Protective Oil?",a:["Filtro UV contro sole, sale e cloro","Filtro anti luce blu","Filtro anticalcare","Nessun filtro"],e:"Protective Oil: patchouli, argan, semi di lino e filtro UV."},
+ {d:3,q:"Quale acido contiene Flawless Spray?",a:["Acido gliossilico","Acido ialuronico","Acido salicilico","Acido glicolico"],e:"Flawless Spray: acido gliossilico ed estratto di castagna idrolizzato, 10-15 pump."},
+ {d:3,q:"Che effetto dichiara Shimmer. Fluid?",a:["Instant lamination","Lisciatura 3 mesi","Ondulazione permanente","Tonalizzazione argento"],e:"Shimmer. Fluid: laminazione istantanea con lici, semi di lino e bamboo."},
+ {d:3,q:"Quali estratti contiene Lifting-up Spray?",a:["Quercia marina, tè verde e vite rossa","Babassu e fico","Mirra e argan","Loto bianco e camomilla"],e:"Lifting-up Spray si vaporizza sulle radici: quercia marina, tè verde, vite rossa."},
+ {d:3,q:"Quali oli contiene Nutricare Oil?",a:["Camomilla e nocciolo di albicocca","Argan e jojoba","Marula e babassu","Patchouli e lino"],e:"Nutricare Oil: olio di camomilla e olio di nocciolo di albicocca, 1-2 erogazioni."},
+ {d:3,q:"Quanto resta in posa Shimmer. Mask?",a:["5-10 minuti","1 minuto","20 minuti","Tutta la notte"],e:"Shimmer. Mask: su capelli tamponati, 5-10 minuti, poi risciacquo."},
+ {d:2,q:"Quale decolorante Nevitaly arriva a 9 toni?",a:["Ice 9 Tones Lightener","Clay Rapid Lightener","Shine_On","Synuosa Waving"],e:"Ice 9 Tones schiarisce fino a 9 toni; Clay Rapid fino a 7."}
+],
+jalyd:[
+ {d:3,q:"Quanti intensificatori di colore ha Color Head?",a:["7","8","5","10"],e:"Color Head ha 7 intensificatori (IC1-IC8) e 1 superschiarente."},
+ {d:3,q:"Quante tonalità naturali ha J The Colour?",a:["10","8","12","6"],e:"J The Colour: 10 tonalità naturali, 8 colori concentrati, 1 superschiarente."},
+ {d:3,q:"Quanti colori concentrati ha J The Colour?",a:["8","7","10","4"],e:"J The Colour ha 8 colori concentrati; Color Head ha 7 intensificatori."},
+ {d:3,q:"Fino a quanti toni schiariscono Color Head e J The Colour?",a:["4","2","6","9"],e:"Entrambe schiariscono il colore naturale fino a quattro toni."},
+ {d:3,q:"Quale combinazione di attivi caratterizza J The Colour?",a:["Alfaidrossiacidi e vitamina C","Cheratina e collagene","Argan e macadamia bio","Acido ialuronico e aloe"],e:"J The Colour unisce alfaidrossiacidi e vitamina C, con olio di jojoba."},
+ {d:3,q:"Quali estratti bio 100% organici contiene Color Head?",a:["Argan e macadamia","Vitamina C e alfaidrossiacidi","Loto e camomilla","Mirtillo e arancia"],e:"Color Head: estratti di jojoba e aloe, argan e macadamia bio 100% organici."},
+ {d:3,q:"Cosa fa Kontrast di Color & Color?",a:["Decolora e colora in un solo gesto","Toglie le macchie dalla cute","Addensa la miscela colorante","Neutralizza la permanente"],e:"Kontrast crea mèches colorate su capelli scuri naturali e colorati in un unico passaggio."},
+ {d:3,q:"Quale intensificatore di Color Head corrisponde al grigio?",a:["IC8","IC1","IC5","IC3"],e:"Color Head: IC1 cenere, IC2 dorato, IC3 mogano, IC4 rame, IC5 viola, IC6 rosso, IC8 grigio."}
+]};
+/* domande generate da tabelle: pH, posa, naturalità e biodegradabilità */
+const TECH_TAB = {
+ pH:{cotril:{"Balance Sebum Normalizing Shampoo":"5.0 – 5.5","Balance Sebum Normalizing Scalp Lotion":"4.5 – 5.0","Purity Anti-Dandruff Micro-Peeling":"4.5 – 5.0","Purity Anti-Dandruff Scalp Lotion":"4.5 – 5.0","Purity Purifying Shampoo For Oily Scalp":"5.0 – 5.5","Purity Purifying Shampoo For Dry Scalp":"5.0 – 5.5","Sense Calming Shampoo":"5.0 – 5.5","Sense Calming Lotion":"5.5 – 6.0","Sense Calming Pre-Shampoo":"4.5 – 5.0","Sos Scalp Detoxifying Clay":"6.0 – 7.0","Life Anti-Hair Loss Densifying Shampoo":"5.0 – 5.5","Life Anti-Hair Loss Intensive Scalp Lotion":"4.5 – 5.0","Life Densifying Intensive Scalp Lotion":"4.5 – 5.0","Regeneration Preparing Shampoo":"7.0 – 7.5","Make Up Beige Powder":"7.0 – 7.5","Make Up Shimmer Copper":"7.0 – 7.5","Make Up Coffee Bronzer":"6.0 – 6.5","Make Up Glowy Golden Blonde":"7.0 – 7.5","Make Up Red Lipstick":"7.0 – 7.5","Make Up Purple Blush":"4.5 – 5.0"}},
+ posa:{cotril:{"Cool Brunette Anti-Orange Mask":"2-3 minuti","Cool Brunette Intense Anti-Orange Mask":"2-5 minuti","Cool Brunette Intense Anti-Orange Shampoo":"2-5 minuti","Icy Blond Purple Shampoo":"1-5 minuti","Icy Blond Deep Reinforcing Mask":"5-10 minuti","Icy Blond Purple Conditioner":"3-5 minuti","Nutro Pre-Wash High Nourishing Butter":"10 minuti","Nutro High Nourishing Miracle Mask":"5-10 minuti","Regeneration Repairing Treatment":"5-7 minuti","Curl Conditioner":"5-7 minuti","Hydra Moisturizing Mask":"3-5 minuti","K-Smooth Supreme Keratin Mask":"5 minuti","K-Smooth Intense Hydrating Mask":"5 minuti","Timeless Anti-age Mask":"10 minuti","Sos Scalp Detoxifying Clay":"5-10 minuti","Make Up Coffee Bronzer":"5-20 minuti","Beach After Sun Recovery Mask":"1 minuto"},
+       nevitaly:{"Scalp Respect Peeling":"3-5 minuti","Scalp Balance Pre-wash Clay":"10 minuti","Repair Sublime Pre-wash":"10 minuti","Shimmer. Mask":"5-10 minuti"}},
+ nat:{nevitaly:{"Scalp Respect Gentle Scrub":95,"Scalp Respect Cleanser":91,"Scalp Respect Peeling":91,"Scalp Awake Cleanser":91,"Scalp Awake Energising Lotion":96,"Scalp Awake Superactive Lotion":93,"Scalp Awake Tonic":96,"Scalp Purity Pre-wash Peeling":96,"Scalp Purity Cleanser":91,"Scalp Balance Pre-wash Clay":95,"Scalp Balance Cleanser":97,"Purity & Balance Lotion":96,"Scalp Soothing Cleanser":88,"Scalp Soothing Tonic":94,"Hydra Source Shampoo":92,"Hydra Source Mask":95,"Hydra Source Leave-in":96,"Repair Sublime Pre-wash":94,"Repair Sublime Shampoo":95,"Repair Sublime Mask":93,"Repair Sublime Bond Locker":91,"Color Sublime Shampoo":92,"Color Sublime Conditioner":97,"Color Sublime Mask":95,"Blonde Sublime Shampoo":92,"Blonde Sublime Conditioner":97,"Filler Sublime Shampoo":95,"Filler Sublime Conditioner":97,"Filler Sublime Mask":93,"Filler Sublime Leave-in":96,"Filler Sublime Lotion":96,"Curl Sublime Shampoo":91,"Curl Sublime Conditioner":94,"Curl Sublime Mask":94,"Curl Sublime Leave-in":96,"Curl Sublime Booster":93,"Hair & Body Cleanser":97,"Restoring Mask":97,"Shimmer. Shampoo":95,"Shimmer. Cream":80,"Flawless Spray":97,"Primer Beauty":91,"Lifting-up Spray":95,"Ever Fixing":84,"Shaping Gel":92}},
+ bio:{nevitaly:{"Scalp Respect Gentle Scrub":85,"Scalp Respect Cleanser":95,"Scalp Respect Peeling":85,"Scalp Awake Cleanser":96,"Scalp Awake Energising Lotion":80,"Scalp Awake Superactive Lotion":91,"Scalp Purity Cleanser":94,"Scalp Balance Pre-wash Clay":90,"Scalp Balance Cleanser":97,"Purity & Balance Lotion":89,"Scalp Soothing Tonic":89,"Hydra Source Shampoo":97,"Hydra Source Mask":91,"Hydra Source Leave-in":86,"Repair Sublime Pre-wash":87,"Repair Sublime Shampoo":92,"Repair Sublime Mask":87,"Repair Sublime Bond Locker":86,"Color Sublime Shampoo":95,"Color Sublime Conditioner":92,"Color Sublime Mask":88,"Blonde Sublime Shampoo":95,"Blonde Sublime Conditioner":97,"Filler Sublime Shampoo":92,"Filler Sublime Conditioner":96,"Filler Sublime Mask":90,"Filler Sublime Leave-in":89,"Filler Sublime Lotion":98,"Curl Sublime Shampoo":99,"Curl Sublime Conditioner":96,"Curl Sublime Mask":98,"Curl Sublime Leave-in":89,"Hair & Body Cleanser":97,"Restoring Mask":92,"Shimmer. Shampoo":92,"Flawless Spray":91,"Ever Fixing":85}}
+};
+function techAdd(add,B){
+  (TECH[B]||[]).forEach(x=>add(B,"XT",x.q,"tecnico",x.d,x.q,x.a[0],x.a.slice(1),x.e));
+  const tab=(kind,t,qf,fmtv,ef,poolf)=>{ for(const b of Object.keys(TECH_TAB[kind]).filter(x=>x===B)){ const m=TECH_TAB[kind][b], vals=[...new Set(Object.values(m).map(fmtv))];
+    for(const [n,v] of Object.entries(m)){ const r=fmtv(v); add(b,t,n,n,3,qf(n),r,poolf(vals.filter(x=>x!==r),v),ef(n,r)); } } };
+  tab("pH","TP",n=>`Quale pH dichiara Cotril per «${n}»?`,v=>"pH "+v,(n,r)=>`${n}: ${r}.`,(o)=>[...o,"pH 3.0 – 3.5","pH 8.0 – 8.5"].slice(0,6));
+  tab("posa","TM",n=>`Qual è il tempo di posa indicato per «${n}»?`,v=>v,(n,r)=>`${n}: ${r} di posa.`,(o)=>[...new Set([...o,"1 minuto","2-3 minuti","15 minuti","20 minuti"])]);
+  const near=(o,v)=>o.sort((a,b)=>Math.abs(parseInt(a)-v)-Math.abs(parseInt(b)-v)).slice(0,5);
+  tab("nat","TN",n=>`Che percentuale di ingredienti di origine naturale (ISO 16128) dichiara «${n}»?`,v=>v+"%",(n,r)=>`${n}: ${r} di ingredienti di origine naturale (ISO 16128).`,near);
+  tab("bio","TB",n=>`Che percentuale di ingredienti biodegradabili (OECD 301/310) dichiara «${n}»?`,v=>v+"%",(n,r)=>`${n}: ${r} di ingredienti biodegradabili.`,near);
+}
+
 const BANK = buildAll();
 
 /* ===== Consulenza al banco: casi reali, scegli il prodotto giusto =====
@@ -872,29 +1012,44 @@ const saveMem = () => {try{localStorage.setItem("giochimarchi-memoria",JSON.stri
 const mark = (id,ok) => {const m=MEM.s[id]||[0,0,1]; MEM.s[id]=[m[0]+1,MEM.r,ok?1:0]; saveMem()};
 const bankOf = topic => { const src=(typeof S!=="undefined"&&S&&S.game==="consulenza")?CBANK:BANK; return topic==="mix" ? src : src.filter(x=>x.b===topic); };
 const seenCount = topic => bankOf(topic).filter(x=>MEM.s[x.id]).length;
+/* soggetto di ogni domanda (il prodotto o la linea di cui parla), per non ripeterlo */
+const SUBJ_NAMES=(()=>{const a=new Set();for(const b of BRANDS){for(const L of DB[b].lines){a.add(L.n);for(const p of (L.p||[]))a.add(Array.isArray(p)?p[0]:p.n||p)}}Object.values(PRODINFO).forEach(r=>r.forEach(x=>a.add(x[1])));return [...a].filter(x=>typeof x==="string"&&x.length>2).sort((x,y)=>y.length-x.length)})();
+const subjOf=x=>{ if(x.sj) return x.sj; const t=x.q+" "+(x.vf?"":x.right); const f=SUBJ_NAMES.find(n=>t.includes(n)); return x.sj=x.b+":"+(f||x.s); };
 function pickQuestions(topic,n){
-  MEM.r++; saveMem();
+  MEM.r++; MEM.p=MEM.p||{};
   const l=LEVELS[level].n, all=bankOf(topic);
   let cand=all.filter(x=>x.d===l);
   if(cand.length<n*2) cand=all.filter(x=>Math.abs(x.d-l)<=1);
   cand=shuffle(cand);
+  const recent=x=>{const r=MEM.p[subjOf(x)];return r&&MEM.r-r<=2};
   const fresh=cand.filter(x=>!MEM.s[x.id]);
-  const wrong=cand.filter(x=>{const m=MEM.s[x.id];return m&&!m[2]&&MEM.r-m[1]>1});
-  const old=cand.filter(x=>MEM.s[x.id]&&!wrong.includes(x)).sort((a,b)=>MEM.s[a.id][1]-MEM.s[b.id][1]).slice(0,n*4);
-  const chosen=[], tCount={}, subj=new Set(), bCount={};
-  const capB=topic==="mix"?Math.ceil(n/BRANDS.length):n;
-  const capT=x=>(x.vf||x.t==="K"||x.t==="KL")?1:x.t[0]==="U"?3:x.t[0]==="C"?8:2;
-  for(const tier of [fresh,wrong,old]){
-    for(const pass of [0,1,2]){
-      for(const x of tier){
-        if(chosen.length>=n) break;
-        if(chosen.includes(x)) continue;
-        if(pass<2&&(tCount[x.t]||0)>=capT(x)) continue;
-        if(pass<1&&(subj.has(x.b+x.s)||(bCount[x.b]||0)>=capB)) continue;
-        chosen.push(x); tCount[x.t]=(tCount[x.t]||0)+1; subj.add(x.b+x.s); bCount[x.b]=(bCount[x.b]||0)+1;
-      }
-    }
-  }
+  const wrong=cand.filter(x=>{const m=MEM.s[x.id];return m&&!m[2]&&MEM.r-m[1]>1}).sort((a,b)=>MEM.s[a.id][1]-MEM.s[b.id][1]);
+  const old=cand.filter(x=>MEM.s[x.id]&&!wrong.includes(x)).sort((a,b)=>MEM.s[a.id][1]-MEM.s[b.id][1]).slice(0,n*6);
+  const chosen=[], tCount={}, subj=new Set(), bCount={}; let vfN=0, wrongN=0;
+  const brands=new Set(cand.map(x=>x.b)).size, capB=topic==="mix"?Math.ceil(n/Math.max(1,brands)):n;
+  const vfMax=l===3?1:2, wrongMax=Math.ceil(n/4);
+  const capT=x=>(x.vf||x.t==="K"||x.t==="KL")?1:x.t==="XT"?3:x.t[0]==="U"?3:x.t[0]==="C"?8:2;
+  const tryAdd=(x,pass)=>{
+    if(chosen.length>=n||chosen.includes(x)) return;
+    const sj=subjOf(x);
+    if(pass<4&&subj.has(sj)) return;                       // mai due domande sullo stesso prodotto nella stessa partita
+    if(pass<4&&x.vf&&vfN>=vfMax) return;                   // pochi vero/falso
+    if(pass<1&&recent(x)) return;                           // prodotto visto nelle ultime 2 partite
+    if(pass<2&&(tCount[x.t]||0)>=capT(x)) return;           // varietà di tipi di domanda
+    if(pass===2&&(tCount[x.t]||0)>=capT(x)+1) return;
+    if(pass<3&&(bCount[x.b]||0)>=capB) return;              // equilibrio tra i marchi
+    chosen.push(x); tCount[x.t]=(tCount[x.t]||0)+1; subj.add(sj); bCount[x.b]=(bCount[x.b]||0)+1; if(x.vf)vfN++;
+  };
+  if(l===3){ const HARD=new Set(["XT","X","TP","TM","TN","TB","UB","UC","D","J","S2"]), hardCap={XT:4,X:2,TN:2,TB:2,TP:2,TM:2,UB:2,UC:2,D:1,J:1,S2:1}, want=Math.round(n*0.7);
+    let u3n=0; for(const tier of [wrong,fresh,old]) for(const x of tier){ if(u3n>=2) break; if(x.t!=="U3") continue; const k=chosen.length; tryAdd(x,0); if(chosen.length>k) u3n++; }
+    const wantH=chosen.length+want;
+    for(const tier of [wrong,fresh,old]) for(const x of tier){ if(chosen.length>=wantH) break; if(!HARD.has(x.t)) continue; if((tCount[x.t]||0)>=hardCap[x.t]) continue; tryAdd(x,0); }
+    for(const tier of [wrong,fresh,old]) for(const x of tier){ if(chosen.length>=wantH) break; if(!HARD.has(x.t)) continue; if((tCount[x.t]||0)>=hardCap[x.t]+1) continue; tryAdd(x,1); } }
+  for(const x of wrong){ if(wrongN>=wrongMax) break; const k=chosen.length; tryAdd(x,1); if(chosen.length>k) wrongN++; }  // ripasso degli errori
+  for(const pass of [0,1,2,3,4]) for(const tier of [fresh,old,wrong]) for(const x of tier) tryAdd(x,pass);
+  for(const x of chosen) MEM.p[subjOf(x)]=MEM.r;
+  const keep=Object.entries(MEM.p).filter(([,r])=>MEM.r-r<=3); MEM.p=Object.fromEntries(keep);
+  saveMem();
   return shuffle(chosen);
 }
 function materialize(x,nOpts){
@@ -945,20 +1100,26 @@ function aulaEnd(){
   <div class="row"><button class="cta" id="again">Nuova partita</button><button class="cta ghost" id="quit">Cambia argomento o squadre</button><button class="cta ghost" id="home">Scegli un altro gioco</button></div>`;
 }
 
-/* ===== Aula dal vivo: i corsisti rispondono dal telefono (collegamento diretto con PeerJS) ===== */
-const PEERJS="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js", QRJS="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+/* ===== Aula dal vivo: i corsisti rispondono dal telefono (collegamento tramite Firebase) ===== */
+const QRJS="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
 const PFX="ryancosmesi-aula-", OPTC=["#ff5d9e","#41d6f5","#ffcb2e","#3be0a4"];
 let aulaLive=true; try{aulaLive=localStorage.getItem("giochimarchi-aula-modo")!=="voce"}catch(e){}
 const _js={}; const loadJS=src=>_js[src]||(_js[src]=new Promise((ok,ko)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>{delete _js[src];ko()};document.head.appendChild(t)}));
-const peerOpts=()=>Object.assign({debug:0,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:global.stun.twilio.com:3478"}]}},window.PEER_OPTS||{});
+/* collegamento tramite Firebase Realtime Database (funziona anche in 4G/5G) */
+const FB=(window.FB_URL||"https://aula-ryan-cosmesi-default-rtdb.europe-west1.firebasedatabase.app")+"/aule/";
+const fbURL=p=>FB+p+".json";
+const fbReq=(m,p,v)=>fetch(fbURL(p),{method:m,body:v===undefined?undefined:JSON.stringify(v)}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()});
+const fbGet=p=>fbReq("GET",p), fbPut=(p,v)=>fbReq("PUT",p,v), fbPatch=(p,v)=>fbReq("PATCH",p,v), fbDel=p=>fbReq("DELETE",p);
+function fbListen(p,cb,onErr){ const es=new EventSource(fbURL(p)); const h=e=>{try{const d=JSON.parse(e.data); if(d) cb(e.type,d.path,d.data)}catch(x){}}; es.addEventListener("put",h); es.addEventListener("patch",h); es.addEventListener("cancel",()=>onErr&&onErr()); es.onerror=()=>{ if(es.readyState===2&&onErr) onErr(); }; return es; }
 let LIVE=null, PL=null, ptick=null;
 const joinURL=c=>location.origin+location.pathname+"?aula="+c;
 const canShare=()=>/^https?:$/.test(location.protocol);
 const liveList=()=>S.order.map(id=>({id,...S.players[id]}));
-const onlineN=()=>liveList().filter(p=>p.on).length;
+const onlineN=()=>liveList().filter(p=>p.on&&Date.now()-(p.seen||0)<35000).length;
 const answeredN=()=>liveList().filter(p=>p.ans[S.i]).length;
 const ranking=()=>liveList().sort((a,b)=>b.score-a.score);
-function liveClose(bye){ if(!LIVE) return; if(bye) for(const c of LIVE.conns.values()) try{c.send({t:"bye"})}catch(e){} const pr=LIVE.peer; LIVE=null; setTimeout(()=>{try{pr.destroy()}catch(e){}},bye?300:0); }
+function liveClose(bye){ if(!LIVE) return; const L=LIVE; LIVE=null; clearInterval(L.iv); try{L.es.close()}catch(e){}
+  if(bye){ const m={}; S.order&&S.order.forEach(id=>m[id]={t:"bye"}); fbPatch(L.code+"/st",m).catch(()=>{}).finally(()=>setTimeout(()=>fbDel(L.code).catch(()=>{}),4000)); } }
 function liveState(id){
   const p=S.players[id]; if(!p) return {t:"wait"};
   if(S.screen==="end"){const r=ranking();return {t:"end",score:p.score,rank:r.findIndex(x=>x.id===id)+1,of:r.length,top:r.slice(0,3).map(x=>[x.name,x.score])}}
@@ -968,42 +1129,53 @@ function liveState(id){
   const r=ranking(), L=p.last||{};
   return {t:"r",i:S.i,ok:!!L.ok,ans:!!L.ans,gain:L.gain||0,score:p.score,rank:r.findIndex(x=>x.id===id)+1,of:r.length,right:"ABCD"[c.right]+" · "+c.opts[c.right]};
 }
-function liveSend(){ if(!LIVE) return; for(const [id,c] of LIVE.conns) try{c.send(liveState(id))}catch(e){} }
+function liveSend(){ if(!LIVE||!S.order.length) return; const m={}; S.order.forEach(id=>m[id]=liveState(id)); fbPatch(LIVE.code+"/st",m).catch(()=>{}); }
+function liveSendOne(id){ if(LIVE) fbPut(LIVE.code+"/st/"+id,liveState(id)).catch(()=>{}); }
 function liveRender(){ if(S.live&&S.screen!=="home"&&S.screen!=="topics") render(); }
 async function liveHost(topic){
   stop(); liveClose(true);
   S={screen:"play",game:"aula",live:true,topic,level,queue:pickQuestions(topic,aulaQ).map(x=>materialize(x,4)),i:-1,phase:"lobby",players:{},order:[],code:"",status:"Preparo l'aula…",secs:aulaSecs(),left:aulaSecs(),counts:[0,0,0,0]};
   render();
-  try{await Promise.all([loadJS(PEERJS),loadJS(QRJS)])}catch(e){S.status="Non riesco a caricare i componenti dell'aula. Controlla la connessione a internet e riprova.";render();return}
-  const open=n=>{
-    const code=String(100000+Math.floor(Math.random()*900000)), peer=new Peer(PFX+code,peerOpts());
-    const me={peer,conns:new Map()}; LIVE=me;
-    peer.on("open",()=>{if(LIVE!==me)return;S.code=code;S.status="";render()});
-    peer.on("error",err=>{if(LIVE!==me)return; if(err.type==="unavailable-id"&&n<4){peer.destroy();open(n+1)} else if(!S.code||err.type==="network"||err.type==="server-error"){S.status="Collegamento non riuscito ("+err.type+"). Controlla internet e riprova.";render()}});
-    peer.on("disconnected",()=>{if(LIVE===me)setTimeout(()=>{try{if(LIVE===me&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
-    peer.on("connection",conn=>{
-      conn.on("data",d=>{if(LIVE===me)hostMsg(conn,d)});
-      conn.on("close",()=>{if(LIVE!==me||!conn.pid)return; if(me.conns.get(conn.pid)===conn){me.conns.delete(conn.pid); if(S.players[conn.pid])S.players[conn.pid].on=false; liveRender()}});
-    });
-  };
-  open(0);
+  const mine=S;
+  try{await loadJS(QRJS)}catch(e){}
+  let code="";
+  try{ for(let n=0;n<5&&!code;n++){ const c=String(100000+Math.floor(Math.random()*900000)); if(await fbGet(c+"/created")===null) code=c; }
+    if(!code) throw new Error("codice");
+    await fbPut(code,{created:Date.now(),topic,level,n:S.queue.length});
+  }catch(e){ if(S===mine){S.status="Non riesco a creare l'aula. Controlla la connessione a internet e riprova.";render()} return; }
+  if(S!==mine) return;
+  const me={code}; LIVE=me; S.code=code; S.status="";
+  me.es=fbListen(code+"/in",(type,path,data)=>{ if(LIVE===me) hostIn(path,data); },()=>{ if(LIVE===me){S.status="Collegamento interrotto: riprova.";liveRender()} });
+  me.iv=setInterval(()=>{ if(LIVE!==me) return; if(S.phase==="lobby") liveRender(); else if(S.phase==="ask"){ const el=document.getElementById("nans"); if(el) el.textContent=answeredN()+" di "+onlineN(); if(onlineN()&&answeredN()>=onlineN()) liveReveal(); } },5000);
+  render();
 }
-function hostMsg(conn,d){
-  if(!S.live||!d||typeof d!=="object") return;
-  if(d.t==="join"){
-    const id=String(d.pid||"").slice(0,40), name=String(d.name||"").replace(/\s+/g," ").trim().slice(0,22)||"Ospite";
-    if(!id) return;
-    let p=S.players[id];
-    if(!p){ if(S.order.length>=80){try{conn.send({t:"full"})}catch(e){}return} p=S.players[id]={name,score:0,ans:{},on:true}; S.order.push(id); }
-    p.on=true; conn.pid=id; const old=LIVE.conns.get(id); if(old&&old!==conn) try{old.close()}catch(e){}
-    LIVE.conns.set(id,conn); try{conn.send(liveState(id))}catch(e){} liveRender();
-  } else if(d.t==="a"){
-    const p=S.players[conn.pid], c=S.queue[S.i]; if(!p||S.phase!=="ask"||d.i!==S.i||p.ans[S.i]) return;
-    const o=+d.o; if(!(o>=0&&o<c.opts.length)) return;
-    p.ans[S.i]={o,t:(Date.now()-S.qStart)/1000}; S.counts[o]++;
-    try{conn.send({t:"got",i:S.i})}catch(e){}
-    if(answeredN()>=onlineN()) liveReveal(); else{const el=document.getElementById("nans"); if(el) el.textContent=answeredN()+" di "+onlineN(); else liveRender()}
+function hostIn(path,data){
+  if(!S.live) return;
+  const seg=(path||"/").split("/").filter(Boolean);
+  if(!seg.length){ if(data&&typeof data==="object") for(const [id,rec] of Object.entries(data)) hostRec(id,rec); return; }
+  const id=seg[0];
+  if(seg.length===1) hostRec(id,data);
+  else { const r={}; r[seg[1]]=data; hostRec(id,r); }
+}
+function hostRec(idRaw,rec){
+  if(!rec||typeof rec!=="object") return;
+  const id=String(idRaw).slice(0,40); let p=S.players[id], changed=false;
+  if(rec.name!==undefined&&!p){
+    if(S.order.length>=80){ fbPut(LIVE.code+"/st/"+id,{t:"full"}).catch(()=>{}); return; }
+    p=S.players[id]={name:String(rec.name).replace(/\s+/g," ").trim().slice(0,22)||"Ospite",score:0,ans:{},on:true,seen:Date.now()}; S.order.push(id); changed=true; liveSendOne(id);
+  } else if(rec.name!==undefined&&p){ p.on=true; p.seen=Date.now(); liveSendOne(id); changed=true; }
+  if(!p) return;
+  p.seen=Date.now(); if(!p.on){p.on=true;changed=true}
+  for(const [k,v] of Object.entries(rec)){
+    const m=/^a(\d+)$/.exec(k); if(!m||!v) continue;
+    const i=+m[1], c=S.queue[S.i]; if(i!==S.i||S.phase!=="ask"||p.ans[i]) continue;
+    const o=+v.o; if(!(o>=0&&o<c.opts.length)) continue;
+    const t=Math.min(S.secs,Math.max(0,+v.el||0, (Date.now()-S.qStart)/1000-3));
+    p.ans[i]={o,t}; S.counts[o]++; fbPut(LIVE.code+"/st/"+id,{t:"got",i}).catch(()=>{});
+    if(answeredN()>=onlineN()) { liveReveal(); return; }
+    const el=document.getElementById("nans"); if(el) el.textContent=answeredN()+" di "+onlineN();
   }
+  if(changed&&S.phase==="lobby") liveRender();
 }
 function liveAsk(){ S.phase="ask"; S.counts=[0,0,0,0]; S.left=S.secs; S.qStart=Date.now(); render(); liveSend(); }
 function liveReveal(){
@@ -1054,25 +1226,30 @@ function playerInit(code){
   PL={pid,name,code:(code||"").replace(/\D/g,"").slice(0,6),st:{t:"join"}};
   S={screen:"player"}; render();
 }
-function playerConnect(){
-  PL.st={t:"conn"}; render();
-  loadJS(PEERJS).then(()=>{
-    try{PL.peer&&PL.peer.destroy()}catch(e){}
-    const peer=new Peer(undefined,peerOpts()); PL.peer=peer;
-    const fail=m=>{if(PL&&PL.peer===peer&&PL.st.t!=="end"){PL.st={t:"err",m};render()}};
-    peer.on("error",e=>fail(e.type==="peer-unavailable"?"Aula non trovata: controlla il codice sullo schermo.":"Collegamento non riuscito. Prova a collegarti al Wi-Fi dell'aula e riprova."));
-    peer.on("open",()=>{
-      const conn=peer.connect(PFX+PL.code,{reliable:true}); PL.conn=conn;
-      const to=setTimeout(()=>{if(!conn.open)fail("Non riesco a raggiungere l'aula. Controlla il codice, oppure collegati al Wi-Fi dell'aula e riprova.")},15000);
-      conn.on("open",()=>{clearTimeout(to);conn.send({t:"join",pid:PL.pid,name:PL.name})});
-      conn.on("data",d=>{ if(!PL||PL.peer!==peer||!d) return;
-        if(d.t==="q"&&PL.st.t==="q"&&PL.st.i===d.i) return;
-        if(d.t==="q") PL.deadline=Date.now()+d.left*1000;
-        if(d.t==="r"&&!(PL.st.t==="r"&&PL.st.i===d.i)) fx(d.ok);
-        PL.st=d; render(); });
-      conn.on("close",()=>{ if(PL&&PL.peer===peer&&!["end","bye","err"].includes(PL.st.t)){PL.st={t:"lost"};render()} });
-    });
-  }).catch(()=>{PL.st={t:"err",m:"Connessione a internet assente."};render()});
+function playerStop(){ if(!PL) return; clearInterval(PL.hb); try{PL.es&&PL.es.close()}catch(e){} PL.es=null; }
+async function playerConnect(){
+  playerStop(); PL.st={t:"conn"}; PL.got=false; render();
+  const me=PL, base=PL.code+"/in/"+PL.pid;
+  try{
+    if(await fbGet(PL.code+"/created")===null){ if(PL===me){PL.st={t:"err",m:"Aula non trovata: controlla il codice sullo schermo."};render()} return; }
+    await fbPatch(base,{name:PL.name,hb:Date.now()});
+  }catch(e){ if(PL===me){PL.st={t:"err",m:"Collegamento non riuscito. Controlla la connessione a internet e riprova."};render()} return; }
+  if(PL!==me) return;
+  PL.hb=setInterval(()=>fbPatch(base,{hb:Date.now()}).catch(()=>{}),10000);
+  PL.es=fbListen(PL.code+"/st/"+PL.pid,(type,path,data)=>{
+    if(PL!==me) return;
+    if(path!=="/"){ return; }
+    let d=type==="patch"?Object.assign({},PL.st,data):data;
+    if(d===null){ if(PL.got){PL.st={t:"bye"};playerStop();render()} return; }
+    if(!d||!d.t) return; PL.got=true;
+    if(d.t==="q"&&PL.st.t==="q"&&PL.st.i===d.i) return;
+    if(d.t==="got"&&PL.st.t==="got"&&PL.st.i===d.i) return;
+    if(d.t==="q") PL.deadline=Date.now()+d.left*1000, PL.qAt=Date.now();
+    if(d.t==="r"&&!(PL.st.t==="r"&&PL.st.i===d.i)) fx(d.ok);
+    if(d.t==="bye"||d.t==="full") playerStop();
+    PL.st=d; render();
+  },()=>{ if(PL===me&&!["end","bye","err"].includes(PL.st.t)){PL.st={t:"lost"};render()} });
+  setTimeout(()=>{ if(PL===me&&PL.st.t==="conn"){PL.st={t:"wait"};render()} },4000);
 }
 function playerView(){
   const st=PL.st, top=`<div class="bar"><button class="link" id="pexit">Esci</button><span class="barR">${PL.name?`<span class="score">${esc(PL.name)}</span>`:""}</span></div>`;
@@ -1106,7 +1283,9 @@ function begin(topic){
     S = {screen:"play",game:g,topic,queue,i:0,score:0,streak:0,maxStreak:0,res:[],wrong:[],picked:null,left:L.secs,secs:L.secs,lives:3,scores:[0,0]};
   } else if(g==="lampo"){
     const seen=x=>MEM.s[x.id]?1:0;
-    LP = shuffle(bankOf(topic).filter(x=>x.vf&&(L.n>1||x.d===1))).sort((a,b)=>seen(a)-seen(b));
+    const vfs=shuffle(bankOf(topic).filter(x=>x.vf&&(L.n>1||x.d===1))).sort((a,b)=>seen(a)-seen(b));
+    const T=vfs.filter(x=>x.right==="Vero"), F=vfs.filter(x=>x.right!=="Vero"); LP=[]; let lastS="";
+    while(T.length||F.length){ const src=!T.length?F:!F.length?T:(Math.random()<.5?T:F); let k=src.findIndex(x=>subjOf(x)!==lastS); if(k<0)k=0; const x=src.splice(k,1)[0]; LP.push(x); lastS=subjOf(x); }
     S = {screen:"play",game:g,topic,n:0,ok:0,score:0,wrong:[],flash:null,last:"",total:L.lt,pen:L.pen,dl:Date.now()+L.lt*1000};
   } else if(g==="coppie"){
     const ps = byLevel(poolOf(PAIRS,topic),L.pairs,o=>o.x[2]);
@@ -1443,7 +1622,7 @@ function topics(){
   <p class="sub2">Proietta lo schermo o usa un tablet. Le squadre rispondono a voce o su un foglio, tu mostri la soluzione e segni chi ha indovinato. ${aulaSecs()} secondi a domanda.</p></div>`:""}
   <div class="row"><h2>Scegli l'argomento</h2></div>
   <div class="topics enter">${Object.keys(TOPICS).filter(k=>!(g==="consulenza"&&k==="jalyd")).map(k=>{const t=TOPICS[k],b=best(g,k);return `<button class="topic" data-topic="${k}" style="--g:${t.g}"><span class="strand"></span><span class="t"><span class="name">${t.name}</span><span class="sub">${BANKGAMES.includes(g)?`${fmt(seenCount(k))} viste su ${fmt(bankOf(k).length)} domande`:t.sub}</span></span>${b&&g!=="duel"?`<span class="best">Record<b>${fmt(b)}</b></span>`:`<span class="best">Gioca</span>`}</button>`}).join("")}</div>
-  ${BANKGAMES.includes(g)?`<p class="note">Ogni partita pesca prima le domande che non hai mai visto, poi quelle che avevi sbagliato. <button class="link plain" id="forget">Azzera la memoria delle domande</button></p>`:""}`;
+  `;
 }
 function play(){
   const g=S.game;
@@ -1511,14 +1690,14 @@ app.addEventListener("click",e=>{
   else if(d.level){level=d.level;try{localStorage.setItem("giochimarchi-livello",level)}catch(e){}render()}
   else if(d.topic) begin(d.topic);
   else if(d.amode){aulaLive=d.amode==="live";try{localStorage.setItem("giochimarchi-aula-modo",d.amode)}catch(e){}render()}
-  else if(d.po!==undefined){ if(PL&&PL.st.t==="q"&&PL.conn){const i=PL.st.i;try{PL.conn.send({t:"a",i,o:+d.po})}catch(e){}PL.st={t:"got",i};fx(true);render()} }
+  else if(d.po!==undefined){ if(PL&&PL.st.t==="q"){const i=PL.st.i,el=(Date.now()-(PL.qAt||Date.now()))/1000;fbPut(PL.code+"/in/"+PL.pid+"/a"+i,{o:+d.po,el}).catch(()=>{});PL.st={t:"got",i};fx(true);render()} }
   else if(b.id==="pentry") playerInit("");
   else if(b.id==="pjoin"){const n=document.getElementById("pname").value.replace(/\s+/g," ").trim(),c=document.getElementById("pcode").value.replace(/\D/g,"");const er=document.getElementById("perr");
     if(n.length<2){er.textContent="Scrivi il tuo nome.";return} if(c.length!==6){er.textContent="Il codice ha 6 cifre: lo trovi sullo schermo.";return}
     PL.name=n;PL.code=c;try{localStorage.setItem("giochimarchi-nome-aula",n)}catch(e){}playerConnect()}
   else if(b.id==="pretry") playerConnect();
   else if(b.id==="pback"){PL.st={t:"join"};render()}
-  else if(b.id==="pexit"){try{PL&&PL.peer&&PL.peer.destroy()}catch(e){}PL=null;try{history.replaceState(null,"",location.pathname)}catch(e){}S={screen:"home"};render()}
+  else if(b.id==="pexit"){playerStop();PL=null;try{history.replaceState(null,"",location.pathname)}catch(e){}S={screen:"home"};render()}
   else if(b.id==="lstart"){S.i=0;liveAsk()}
   else if(b.id==="lreveal") liveReveal();
   else if(b.id==="lnext") liveNext();
